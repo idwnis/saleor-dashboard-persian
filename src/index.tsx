@@ -42,6 +42,7 @@ import ErrorPage from "./components/ErrorPage/ErrorPage";
 import ExitFormDialogProvider from "./components/Form/ExitFormDialogProvider";
 import { legacyRedirects } from "./components/LegacyRedirects";
 import { LocaleProvider } from "./components/Locale/Locale";
+import { registerPersianFont } from "./components/Locale/persianFont";
 import { NavigatorSearchProvider } from "./components/NavigatorSearch/NavigatorSearchProvider";
 import {
   NotificationProvider,
@@ -140,6 +141,7 @@ const handleLegacyTheming = (): void => {
 };
 
 handleLegacyTheming();
+registerPersianFont();
 
 const App = (): React.ReactNode => (
   <ApolloProvider client={apolloClient}>

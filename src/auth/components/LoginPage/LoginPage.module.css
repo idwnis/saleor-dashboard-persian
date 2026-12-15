@@ -61,6 +61,7 @@
 }
 
 .actionButton:hover:not(:disabled) .submitArrow {
+  /* rtl:ignore -- the icon is already mirrored in right-to-left, so this nudge flips with it */
   transform: translateX(3px);
 }
 

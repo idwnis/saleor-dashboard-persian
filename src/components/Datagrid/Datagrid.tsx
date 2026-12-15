@@ -738,7 +738,9 @@ export const Datagrid = ({
                 {selection?.rows && selection?.rows.length > 0 && selectionActionsComponent && (
                   <div className={classes.actionBtnBar}>{selectionActionsComponent}</div>
                 )}
-                <div className={classes.editorContainer} ref={editorContainerRef}>
+                {/* The grid is drawn on a canvas that only supports left-to-right layout; keep it that
+                    way in right-to-left languages. Persian text in cells still reads correctly. */}
+                <div className={classes.editorContainer} ref={editorContainerRef} dir="ltr">
                   <Box
                     backgroundColor="default1"
                     borderTopWidth={showTopBorder ? 1 : 0}

@@ -37,7 +37,7 @@
    Use size="small" actions in headerEnd so the band stays title-only height.
    `DetailSettingsCard` coerces macaw Button / ButtonGroupWithDropdown to small. */
 .headerWithEnd {
-  padding-right: var(--mu-spacing-4);
+  padding-inline-end: var(--mu-spacing-4);
 }
 
 .headerMain {

@@ -3,9 +3,42 @@ import react from "@vitejs/plugin-react-swc";
 import { CodeInspectorPlugin } from "code-inspector-plugin";
 import { copyFileSync, mkdirSync } from "fs";
 import path from "path";
+import postcssRTLCSS from "postcss-rtlcss";
+import { Mode } from "postcss-rtlcss/options";
 import nodePolyfills from "rollup-plugin-polyfill-node";
 import { defineConfig, loadEnv, searchForWorkspaceRoot } from "vite";
 import { createHtmlPlugin } from "vite-plugin-html";
+
+// Right-to-left (Persian, Arabic): adds [dir="rtl"] versions of left/right CSS rules.
+// "override" leaves the left-to-right CSS exactly as it was.
+const rtlOverride = postcssRTLCSS({ mode: Mode.override });
+// Macaw's CSS is one class per property (paddingLeft, paddingRight, ...). "override" would reset
+// the opposite side in each class and two classes on one element would cancel out, so Macaw gets
+// separate left-to-right and right-to-left rules instead. :where() keeps each class's specificity
+// as it was, so nothing changes for left-to-right languages.
+const rtlCombined = postcssRTLCSS({
+  mode: Mode.combined,
+  ltrPrefix: ':where(html:not([dir="rtl"]))',
+  rtlPrefix: ':where([dir="rtl"])',
+});
+const rtlStyles = {
+  postcssPlugin: "postcss-rtlcss-saleor",
+  Once(root, helpers) {
+    const file = root.source?.input?.file ?? "";
+
+    // The data grid (Glide) draws on a canvas and stays left-to-right.
+    if (file.includes("@glideapps")) {
+      return;
+    }
+
+    // "@saleor/macaw-ui-next" is installed as "@saleor/macaw-ui" 3.x, so match both names.
+    if (/[\\/]@saleor[\\/]macaw-ui[\\/]/.test(file)) {
+      return rtlCombined.Once(root, helpers);
+    }
+
+    return rtlOverride.Once(root, helpers);
+  },
+};
 
 const copyNoopSW = () => ({
   name: "copy-noop-sw",
@@ -269,6 +302,12 @@ export default defineConfig(({ command, mode }) => {
       },
     },
     plugins,
+    css: {
+      postcss: {
+        // Mirrors the layout for right-to-left languages; see rtlStyles above.
+        plugins: [rtlStyles],
+      },
+    },
     esbuild: { jsx: "automatic" },
   };
 });

@@ -3,6 +3,8 @@ import useLocalStorage from "@dashboard/hooks/useLocalStorage";
 import { createContext, type ReactNode, useEffect, useRef, useState } from "react";
 import { IntlProvider, ReactIntlErrorCode } from "react-intl";
 
+import { TextDirectionProvider } from "./TextDirectionProvider";
+
 export enum Locale {
   AR = "ar",
   AZ = "az",
@@ -180,7 +182,7 @@ const LocaleProvider = ({ children }: { children: ReactNode }) => {
           setLocale,
         }}
       >
-        {children}
+        <TextDirectionProvider locale={locale}>{children}</TextDirectionProvider>
       </RawLocaleProvider>
     </IntlProvider>
   );
