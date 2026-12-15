@@ -1,137 +1,170 @@
-<img width="1920" height="1080" alt="Saleor Dashboard 25/26" src="https://github.com/user-attachments/assets/c9705611-2729-4e65-ae35-22081f03c569" />
-
 <div align="center">
-  <h1>Saleor Dashboard</h1>
+
+# Saleor Dashboard – Persian & RTL
+
+### پنل مدیریت فروشگاه Saleor با زبان فارسی و چیدمان راست‌به‌چپ
+
+**The [Saleor](https://github.com/saleor/saleor) admin panel, fully translated into Persian (Farsi) with a mirrored right-to-left layout.**
+
+[![React 18](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Saleor 3.23](https://img.shields.io/badge/Saleor-3.23-111111)](https://github.com/saleor/saleor)
+[![Persian: 5,112/5,112 messages](https://img.shields.io/badge/Persian-5%2C112%2F5%2C112_messages-239F40)](locale/fa.json)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-blue)](LICENSE)
+
+[English](#english) · [فارسی](#فارسی) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Known limits](#known-limits)
+
+<img src="docs/persian/product.png" alt="Product editing page in Persian, laid out right to left" width="100%" />
+
 </div>
 
-<div align="center">
-  <p>A GraphQL-powered, single-page dashboard application for <a href="https://github.com/saleor/saleor">Saleor</a>.</p>
-</div>
+> [!NOTE]
+> This is an unofficial community fork of [saleor/saleor-dashboard](https://github.com/saleor/saleor-dashboard). It is not made or endorsed by Saleor Commerce. The original project's documentation is kept in [README.upstream.md](README.upstream.md).
 
-<div align="center">
- Get to know Saleor: <br>
-  <a href="https://saleor.io/cloud/talk-to-us?utm_source=github&utm_medium=readme&utm_campaign=repo_dashboard">Talk to a human</a>
-  <span> | </span>
-  <a href="https://cloud.saleor.io/signup?utm_source=github&utm_medium=readme&utm_campaign=repo_dashboard">Talk to the API</a>
-</div>
+<a id="english"></a>
 
-<br>
+## What this fork adds
 
-<div align="center">
-  <a href="https://saleor.io/">🏠 Website</a>
-  <span> • </span>
-  <a href="https://docs.saleor.io/">📚 Docs</a>
-  <span> • </span>
-  <a href="https://saleor.io/blog/">📰 Blog</a>
-  <span> • </span>
-  <a href="https://twitter.com/getsaleor">🐦 Twitter</a>
-  <span> • </span>
-  <a href="https://saleor.io/discord">💬 Discord</a>
-</div>
+|                       | Original dashboard | This fork                                                                                      |
+| --------------------- | ------------------ | ---------------------------------------------------------------------------------------------- |
+| **Persian messages**  | 1,113 of 5,112     | All 5,112                                                                                      |
+| **Layout in Persian** | Left-to-right      | Right-to-left: sidebar, forms, menus, arrows and icons                                         |
+| **Persian font**      | None               | [Vazirmatn](https://github.com/rastikerdar/vazirmatn), mixed cleanly with Inter for Latin text |
 
-<div align="center">
-   <span> • </span>
-  <a href="https://githubbox.com/saleor/saleor-dashboard">🔎 Explore Code</a>
-</div>
+Arabic gets the mirrored layout too. Left-to-right languages keep their original layout.
 
-## Prerequisites
+## Screenshots
 
-- Node.js v24
-- A running instance of [Saleor](https://github.com/saleor/saleor/)
-- PNPM package manager - preferably installed via [corepack](https://pnpm.io/installation#using-corepack)
-- Docker, to run the E2E suite (it starts its own Saleor)
+|                          Products                           |                         Orders                          |
+| :---------------------------------------------------------: | :-----------------------------------------------------: |
+| <img src="docs/persian/products.png" alt="Product list" />  | <img src="docs/persian/orders.png" alt="Order list" />  |
+|                        **Settings**                         |                       **Sign in**                       |
+| <img src="docs/persian/settings.png" alt="Settings page" /> | <img src="docs/persian/login.png" alt="Sign-in page" /> |
 
-## Development
+The products and customers shown are sample data from Saleor's demo store.
 
-1. Clone the repository:
+## Quick start
+
+You need **Node.js 24**, **pnpm**, and a running [Saleor](https://github.com/saleor/saleor) API.
 
 ```bash
-git clone https://github.com/saleor/saleor-dashboard.git
-```
-
-2. Enter the project directory:
-
-```bash
-cd saleor-dashboard
-```
-
-3. Install the dependencies:
-
-```bash
+git clone https://github.com/idwnis/saleor-dashboard-persian.git
+cd saleor-dashboard-persian
+cp .env.template .env
 pnpm install
 ```
 
-4. Configure the env vars as described in [docs/configuration.md](docs/configuration.md).
+Set these values in `.env`:
 
-5. Start the development server with:
+```bash
+API_URL=http://localhost:8000/graphql/   # keep the slash at the end
+LOCALE_CODE=FA                           # open in Persian by default
+```
+
+Then start it:
 
 ```bash
 pnpm run dev
 ```
 
-> Note:
-> If you see CORS errors, check [CORS configuration](https://docs.saleor.io/setup/configuration#allowed_client_hosts) of your Saleor instance or CORS settings in the Cloud Console.
+Open <http://localhost:9000>. If the browser reports CORS errors, add this address to [`ALLOWED_CLIENT_HOSTS`](https://docs.saleor.io/setup/configuration#allowed_client_hosts) in Saleor.
 
-## Named URLs with portless (optional)
+**Switching language:** each staff member can choose a language in the preferences on their own staff profile page. The browser remembers that choice, and it takes priority over `LOCALE_CODE`.
 
-[portless](https://portless.sh) serves the dev server on a stable `https://dashboard.localhost` instead of `http://localhost:9000`. Useful when you run several checkouts or worktrees at once — each one gets its own URL instead of fighting over port 9000.
-
-The repo is already configured (`portless.json`), but portless itself is not a dependency — install it globally:
+### Docker
 
 ```bash
-npm install -g portless
+docker build --tag saleor-dashboard-persian .
+docker run --publish 8080:80 \
+  --env "API_URL=https://your-saleor.example/graphql/" \
+  --env "LOCALE_CODE=FA" \
+  saleor-dashboard-persian
 ```
 
-Then, instead of `pnpm run dev`:
+Open <http://localhost:8080>. All other settings are in [docs/configuration.md](docs/configuration.md).
+
+## How it works
+
+The dashboard is styled in three different ways, and each one needs its own way of mirroring:
+
+| Styles                   | How they are mirrored                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| CSS Modules              | At build time, by `postcss-rtlcss` in [`vite.config.js`](vite.config.js)                                       |
+| Macaw UI (Saleor's kit)  | At build time, as separate left-to-right and right-to-left rules                                               |
+| Older Material UI styles | In the browser, by `jss-rtl` in [`TextDirectionProvider.tsx`](src/components/Locale/TextDirectionProvider.tsx) |
+
+[`persianFont.ts`](src/components/Locale/persianFont.ts) registers Vazirmatn for Persian characters only, so browsers download it only when Persian text appears. Translations are in [`locale/fa.json`](locale/fa.json).
+
+To see every change, [compare this fork with the original](https://github.com/saleor/saleor-dashboard/compare/main...idwnis:saleor-dashboard-persian:main).
+
+## Known limits
+
+- **Tables stay left-to-right.** The data grid is drawn on a canvas that has no right-to-left mode. Persian text inside the cells reads correctly.
+- **Date pickers use the Western calendar.** Dates shown in tables do use the Persian calendar, for example ۲۴ آذر ۱۴۰۵.
+- **Some numbers use Latin digits**, such as order numbers.
+- **Not every screen was checked.** Sign-in, home, products, orders, vouchers and settings were opened in a real browser. If another page looks wrong, please [report it](https://github.com/idwnis/saleor-dashboard-persian/issues).
+
+Type checks, the language and data grid tests, and the production build pass. The full test suite was not run.
+
+## Contributing
+
+Better Persian wording, RTL fixes and bug reports are all welcome in [issues](https://github.com/idwnis/saleor-dashboard-persian/issues) and pull requests. Before opening a pull request, run `pnpm run check-types` and `pnpm test`.
+
+<a id="فارسی"></a>
+
+<div dir="rtl">
+
+## فارسی
+
+این پروژه نسخهٔ فارسی و راست‌به‌چپ پنل مدیریت [Saleor](https://github.com/saleor/saleor) است. در نسخهٔ اصلی فقط بخشی از متن‌ها ترجمه شده بود؛ اینجا هر ۵۱۱۲ پیام فارسی شده‌اند.
+
+### امکانات
+
+- ترجمهٔ کامل پنل مدیریت
+- چیدمان راست‌به‌چپ برای منوی کناری، فرم‌ها، دکمه‌ها و آیکن‌ها
+- فونت وزیرمتن برای متن فارسی، در کنار Inter برای متن لاتین
+- نمایش تاریخ شمسی در جدول‌ها
+
+### راه‌اندازی
+
+به Node.js نسخهٔ ۲۴، ابزار pnpm و یک سرور Saleor در حال اجرا نیاز دارید.
+
+</div>
 
 ```bash
-portless
+git clone https://github.com/idwnis/saleor-dashboard-persian.git
+cd saleor-dashboard-persian
+cp .env.template .env
+pnpm install
+pnpm run dev
 ```
 
-The first run asks for your password once, to bind port 443 and trust a local CA. It runs the `dev` script and prints the URL. In a git worktree the branch name is prepended, e.g. `https://my-branch.dashboard.localhost`.
+<div dir="rtl">
 
-`pnpm run dev` keeps working as before — portless is opt-in.
+پیش از اجرای `pnpm run dev`، این مقدارها را در فایل `.env` تنظیم کنید:
 
-## Testing
-
-Unit and component tests need nothing running:
+</div>
 
 ```bash
-pnpm test                         # everything
-pnpm run test:quiet <file_path>   # one file
+API_URL=http://localhost:8000/graphql/
+LOCALE_CODE=FA
 ```
 
-The E2E suite brings up its own Saleor in Docker, seeds it, builds the dashboard from your
-working tree and drives it in a browser — no Saleor Cloud, no credentials, nothing to
-configure:
+<div dir="rtl">
 
-```bash
-pnpm e2e         # against the latest stable Saleor (3.23)
-pnpm e2e:main    # against Saleor's unreleased main branch
-pnpm e2e:all     # both
-pnpm e2e --ui    # ...and anything else Playwright understands
-pnpm e2e:fresh   # start over from an empty database
-pnpm e2e:down    # stop the stacks when you are done
-```
+سپس نشانی <http://localhost:9000> را باز کنید. هر کاربر می‌تواند زبان را از بخش تنظیمات شخصی در صفحهٔ پروفایل خود تغییر دهد.
 
-The dashboard supports both Saleor generations at once, and which one a build speaks to is
-decided at build time, so each target is a separate Saleor _and_ a separate bundle. The
-first run pulls an image, migrates and seeds — a few minutes; afterwards a run reaches the
-first test in seconds. The database is restored before every test, so a failing test
-reproduces on its own.
+### محدودیت‌ها
 
-See [e2e/README.md](e2e/README.md) for the seeds, the actors and how to port a spec.
+- جدول‌ها چپ‌به‌راست می‌مانند، ولی متن فارسی داخل آن‌ها درست خوانده می‌شود.
+- انتخابگر تاریخ هنوز از تقویم میلادی استفاده می‌کند.
 
-> Note:
-> `e2e-legacy/` is the previous suite, which runs against a provisioned Saleor Cloud
-> instance (`pnpm run e2e:legacy`). It is frozen — new tests belong in `e2e/`.
+اگر ترجمهٔ بهتری سراغ دارید یا ایرادی دیدید، لطفاً یک [issue](https://github.com/idwnis/saleor-dashboard-persian/issues) باز کنید.
 
-## Docs
+</div>
 
-- [Configuration ⚙️](docs/configuration.md)
-- [Error tracking ⚠️](docs/error-tracking.md)
-- [Running tests 🏁](docs/running-tests.md)
-- [Usage with Docker 🐳](docs/docker.md)
-- [Sentry adapter 🗼](docs/sentry-adapter.md)
-- [Deployment 🌐](docs/deployment.md)
-- [Developing with stable and staging Saleor graphql.schema](docs/multi-schema.md)
+## License and credits
+
+The dashboard is built by [Saleor Commerce](https://github.com/saleor) and released under the [BSD 3-Clause License](LICENSE). This fork keeps the same license.
+
+Persian text is set in [Vazirmatn](https://github.com/rastikerdar/vazirmatn) by Saber Rastikerdar. Saleor is a trademark of its owner, used here only to say where the project comes from.
