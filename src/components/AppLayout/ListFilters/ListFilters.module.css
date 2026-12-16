@@ -44,9 +44,15 @@
   margin-inline-start: auto;
 }
 
+/* The side padding of a bar that brings its own layout. */
+.side {
+  padding-inline: var(--mu-spacing-6);
+}
+
 @media (max-width: 768px) {
   .root,
-  .row {
+  .row,
+  .side {
     padding-inline: var(--mu-spacing-3);
   }
 

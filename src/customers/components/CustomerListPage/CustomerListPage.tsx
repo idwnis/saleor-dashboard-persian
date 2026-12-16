@@ -142,14 +142,16 @@ export const CustomerListPage = ({
             <Box className={listFilters.bar}>
               <Box className={listFilters.filters}>
                 <ExpressionFilters />
-                <ListSearchInput
-                  initialSearch={initialSearch}
-                  placeholder={intl.formatMessage({
-                    id: "bVjFta",
-                    defaultMessage: "Search customers",
-                  })}
-                  onSearchChange={onSearchChange}
-                />
+                <Box className={listFilters.search}>
+                  <ListSearchInput
+                    initialSearch={initialSearch}
+                    placeholder={intl.formatMessage({
+                      id: "bVjFta",
+                      defaultMessage: "Search customers",
+                    })}
+                    onSearchChange={onSearchChange}
+                  />
+                </Box>
               </Box>
               <Box className={listFilters.actions}>
                 {canEditCustomers && selectedCustomerIds.length > 0 && (

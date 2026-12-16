@@ -277,7 +277,7 @@ export const ProductContextSwitcher = ({
   }, [setSearch]);
 
   return (
-    <Box __minWidth="220px">
+    <Box __minWidth="min(220px, 38vw)">
       <DynamicCombobox
         data-test-id="translation-product-context-switcher"
         label={intl.formatMessage(messages.translating)}

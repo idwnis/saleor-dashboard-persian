@@ -82,7 +82,7 @@ const ShippingZonesListPage = ({
         paddingX={6}
         marginY={2}
       >
-        <Box __width="320px">
+        <Box __width="320px" __maxWidth="100%">
           <SearchInput
             initialSearch={initialSearch}
             placeholder={intl.formatMessage(messages.searchShippingZones)}

@@ -23,7 +23,7 @@ const LanguageSwitch = (props: LanguageSwitchProps) => {
   return (
     <Combobox
       // Hacky, because minWidth was not applied properly. We set min width to ensure it's not cut
-      __minWidth={200}
+      __minWidth="min(200px, 36vw)"
       {...rest}
       value={currentLanguage}
       label={intl.formatMessage({

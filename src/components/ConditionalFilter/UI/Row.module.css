@@ -112,3 +112,22 @@
   cursor: not-allowed;
   opacity: 0.5;
 }
+
+/* One field per line on phones, with the remove button next to the first one. */
+@media (max-width: 768px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+
+  .row > * {
+    grid-column: 1 / -1;
+  }
+
+  .row > :first-child {
+    grid-column: 1;
+  }
+
+  .row > :last-child {
+    grid-area: 1 / 2;
+  }
+}
