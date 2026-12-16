@@ -15,7 +15,7 @@ const mirrorCss = postcssRTLCSS({
 export const rtlStyles = {
   postcssPlugin: "postcss-rtlcss-saleor",
   Once(root, helpers) {
-    // The data grid (Glide) draws on a canvas and stays left-to-right.
+    // The data grid (Glide) only knows left-to-right. The whole grid is flipped instead; see Datagrid/rtl.
     if (root.source?.input?.file?.includes("@glideapps")) {
       return;
     }
