@@ -1,3 +1,4 @@
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { Box, List, Popover, sprinkles, Text, useTheme } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import { type KeyboardEvent, type MouseEvent, useRef, useState } from "react";
@@ -103,7 +104,7 @@ export const RailGroup = ({ menuItem, icon }: RailGroupProps) => {
         )}
       </RailItem>
       <Popover.Content
-        side="right"
+        side={getPageSide("right")}
         align="start"
         sideOffset={RAIL_OVERLAY_OFFSET}
         alignOffset={-8}

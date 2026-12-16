@@ -114,7 +114,7 @@ export const AssignedAttributesCard = ({
           >
             <FormattedMessage id="uxPpRx" defaultMessage="Assign attribute" description="button" />
           </ButtonGroupWithDropdown>
-          <Box position="absolute" __top="-4px" __right="-4px">
+          <Box position="absolute" __top="-4px" style={{ insetInlineEnd: "-4px" }}>
             <Ripple model={rippleTypePageCreateAttribute} />
           </Box>
         </Box>

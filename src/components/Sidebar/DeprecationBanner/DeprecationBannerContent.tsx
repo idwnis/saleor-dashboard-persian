@@ -1,4 +1,5 @@
 import { navigationLucideIconProps } from "@dashboard/components/icons";
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { Box, Text, Tooltip } from "@saleor/macaw-ui-next";
 import { TriangleAlert } from "lucide-react";
 import { FormattedDate, FormattedMessage, useIntl } from "react-intl";
@@ -77,7 +78,7 @@ export const DeprecationBannerIcon = ({ upgradeDate }: DeprecationBannerContentP
             <TriangleAlert {...navigationLucideIconProps} aria-hidden />
           </Box>
         </Tooltip.Trigger>
-        <Tooltip.Content side="right" sideOffset={RAIL_OVERLAY_OFFSET}>
+        <Tooltip.Content side={getPageSide("right")} sideOffset={RAIL_OVERLAY_OFFSET}>
           <Box __maxWidth="240px">
             <Text size={2} color="critical2">
               {message}

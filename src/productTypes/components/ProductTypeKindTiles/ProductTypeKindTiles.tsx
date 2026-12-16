@@ -1,4 +1,5 @@
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
+import { getArrowKeyStep } from "@dashboard/components/Locale/textDirection";
 import { ProductTypeKindEnum } from "@dashboard/graphql";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
@@ -115,20 +116,16 @@ export const ProductTypeKindTiles = ({
       return;
     }
 
-    if (
-      event.key !== "ArrowRight" &&
-      event.key !== "ArrowDown" &&
-      event.key !== "ArrowLeft" &&
-      event.key !== "ArrowUp"
-    ) {
+    const step = getArrowKeyStep(event.key);
+
+    if (step === null) {
       return;
     }
 
     event.preventDefault();
 
     const currentIndex = options.findIndex(option => option.value === value);
-    const delta = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
-    const nextIndex = (currentIndex + delta + options.length) % options.length;
+    const nextIndex = (currentIndex + step + options.length) % options.length;
 
     selectKind(options[nextIndex].value);
   };

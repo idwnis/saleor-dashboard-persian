@@ -133,7 +133,7 @@ const AttributeListPage = ({
                     },
                   ]}
                 />
-                <Box position="absolute" __top="-4px" __right="-4px">
+                <Box position="absolute" __top="-4px" style={{ insetInlineEnd: "-4px" }}>
                   <Ripple model={rippleAttributeListGroupByType} />
                 </Box>
               </Box>

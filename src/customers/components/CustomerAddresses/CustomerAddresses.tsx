@@ -38,7 +38,7 @@ const AddressBlock = ({ label, address }: AddressBlockProps): React.ReactNode =>
         <AddressFormatter address={address} />
         <Box
           position="absolute"
-          __right={0}
+          style={{ insetInlineEnd: 0 }}
           __top={0}
           className={styles.copyButton}
           pointerEvents={copied ? "auto" : undefined}

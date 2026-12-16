@@ -191,7 +191,7 @@ export const IssueBadge = ({ count, type }: IssueBadgeProps) => {
           fontWeight="medium"
           __position="absolute"
           __top="-4px"
-          __right="-6px"
+          style={{ insetInlineEnd: "-6px" }}
           __fontSize="10px"
           data-test-id="product-doctor-issue-badge-count"
         >

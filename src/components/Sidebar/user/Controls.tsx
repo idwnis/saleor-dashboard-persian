@@ -114,7 +114,7 @@ export const FeedbackButton = ({ variant = "button" }: { variant?: "button" | "r
           <FormattedMessage {...feedbackMessage} />
         </Tooltip.Content>
       </Tooltip>
-      <Box position="absolute" __top="-4px" __right="-4px" __zIndex="1">
+      <Box position="absolute" __top="-4px" style={{ insetInlineEnd: "-4px" }} __zIndex="1">
         <Ripple model={rippleGlobalFeedback} />
       </Box>
     </Box>

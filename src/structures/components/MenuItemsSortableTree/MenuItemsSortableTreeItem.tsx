@@ -100,7 +100,7 @@ export const MenuItemsSortableTreeItem = ({
           <Box
             position="absolute"
             __top="-10px"
-            __right="-10px"
+            style={{ insetInlineEnd: "-10px" }}
             width={6}
             height={6}
             display="flex"

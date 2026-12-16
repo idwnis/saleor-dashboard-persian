@@ -1,3 +1,4 @@
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { Box, Text, Tooltip } from "@saleor/macaw-ui-next";
 import type * as React from "react";
 
@@ -24,7 +25,7 @@ export const ChannelAvailabilityStatusTooltip = ({
         {children}
       </Box>
     </Tooltip.Trigger>
-    <Tooltip.Content side="right">
+    <Tooltip.Content side={getPageSide("right")}>
       <Tooltip.Arrow />
       <Box display="flex" flexDirection="column" gap={1}>
         <Text size={2} fontWeight="medium">

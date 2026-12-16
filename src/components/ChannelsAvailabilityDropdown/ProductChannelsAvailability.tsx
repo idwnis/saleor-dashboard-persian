@@ -1,3 +1,4 @@
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { Box, Tooltip } from "@saleor/macaw-ui-next";
 import { memo, useMemo } from "react";
 import { useIntl } from "react-intl";
@@ -47,7 +48,7 @@ export const ProductChannelsAvailability = memo(
           </Box>
         </Tooltip.Trigger>
         <Tooltip.Content
-          side="left"
+          side={getPageSide("left")}
           align="center"
           sideOffset={4}
           className={styles.tooltipContent}

@@ -1,3 +1,4 @@
+import { getTextDirection } from "@dashboard/components/Locale/textDirection";
 import { type EditorConfig } from "@editorjs/editorjs";
 import { defineMessages, type IntlShape } from "react-intl";
 
@@ -104,6 +105,8 @@ export const getEditorI18n = (intl: IntlShape): EditorConfig["i18n"] => {
     intl.formatMessage(richTextEditorMessages[key]);
 
   return {
+    // Editor.js has its own right-to-left layout for its toolbar and menus.
+    direction: getTextDirection(intl.locale),
     messages: {
       ui: {
         blockTunes: {

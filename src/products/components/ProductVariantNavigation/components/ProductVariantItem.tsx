@@ -127,7 +127,7 @@ const VariantItemContent = ({
   return (
     <Box
       ref={rowRef}
-      style={style}
+      style={{ ...style, borderInlineStartWidth: 2 }}
       className={clsx(
         dragState === "source" && styles.source,
         dragState === "lifted" && styles.lifted,
@@ -138,7 +138,6 @@ const VariantItemContent = ({
       // Passing undefined here shows the accent border for the active item
       // that changes color in dark and light mode
       __borderColor={borderLeftColor}
-      __borderLeftWidth={2}
       data-variant-id={variant.id}
       data-test-pending={isPending ? "true" : undefined}
       aria-busy={isPending || undefined}

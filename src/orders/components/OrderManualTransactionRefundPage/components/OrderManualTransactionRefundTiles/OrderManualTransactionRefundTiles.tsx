@@ -1,3 +1,4 @@
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { type TransactionItemFragment } from "@dashboard/graphql";
 import { TileHeaderMoney } from "@dashboard/orders/components/OrderTransactionRefundPage/components/OrderTransactionTiles/TileHeaderMoney";
 import { OrderTransactionTile } from "@dashboard/orders/components/OrderTransactionTile";
@@ -77,7 +78,7 @@ export const OrderManualTransactionRefundTiles = ({
                           </Box>
                         </RadioGroup.Item>
                       </Tooltip.Trigger>
-                      <Tooltip.Content side="left">
+                      <Tooltip.Content side={getPageSide("left")}>
                         {!isRefundable && (
                           <>
                             <Tooltip.Arrow />

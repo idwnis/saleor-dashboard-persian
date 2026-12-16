@@ -33,6 +33,7 @@ describe("useDrawerSwipe", () => {
 
   afterEach(() => {
     jest.useRealTimers();
+    document.documentElement.removeAttribute("dir");
   });
 
   it("follows a leftward swipe and slides the drawer away once released past the threshold", () => {
@@ -57,6 +58,32 @@ describe("useDrawerSwipe", () => {
 
     // Assert
     expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it("closes towards the right edge in right-to-left layouts", () => {
+    // Arrange
+    document.documentElement.dir = "rtl";
+
+    const onDismiss = jest.fn();
+    const panel = createPanel();
+    const { result } = renderHook(() => useDrawerSwipe({ onDismiss }));
+    const { onPointerDown, onPointerMove, onPointerUp } = result.current.swipeHandlers;
+
+    // Act
+    onPointerDown(pointerAt(panel, { x: 100, time: 0 }));
+    onPointerMove(pointerAt(panel, { x: 160, time: 300 }));
+    onPointerMove(pointerAt(panel, { x: 220, time: 600 }));
+
+    // Assert
+    expect(panel.style.transform).toBe("translateX(120px)");
+
+    // Act
+    onPointerUp(pointerAt(panel, { x: 220, time: 650 }));
+    act(() => jest.runAllTimers());
+
+    // Assert
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+    expect(panel.style.transform).toBe("translateX(260px)");
   });
 
   it("settles back open after a short, slow swipe", () => {

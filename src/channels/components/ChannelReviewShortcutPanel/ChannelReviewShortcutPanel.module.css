@@ -26,6 +26,7 @@
 
 .item:hover:not(:disabled) .chevron {
   color: var(--mu-colors-text-default1);
+  /* rtl:ignore -- the icon is already mirrored in right-to-left, so this nudge flips with it */
   transform: translateX(3px);
 }
 

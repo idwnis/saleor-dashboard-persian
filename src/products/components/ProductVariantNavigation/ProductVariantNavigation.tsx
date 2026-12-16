@@ -391,7 +391,7 @@ export const ProductVariantNavigation = ({
                 paddingY={2}
                 borderLeftStyle="solid"
                 __borderColor="transparent"
-                __borderLeftWidth={2}
+                style={{ borderInlineStartWidth: 2 }}
               >
                 <Box width={6} flexShrink="0" />
                 <Skeleton __width={40} __height={40} borderRadius={2} flexShrink="0" />
