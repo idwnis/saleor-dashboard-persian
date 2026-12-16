@@ -1,6 +1,8 @@
 import "@glideapps/glide-data-grid/dist/index.css";
 
 import { useRowAnchorHandler } from "@dashboard/components/Datagrid/hooks/useRowAnchorHandler";
+import { useTextDirection } from "@dashboard/components/Locale/textDirectionContext";
+import { useMediaQuery } from "@dashboard/hooks/useMediaQuery";
 import { type NavigatorOpts } from "@dashboard/hooks/useNavigator";
 import { getCellAction } from "@dashboard/products/components/ProductListDatagrid/datagrid";
 import DataEditor, {
@@ -8,15 +10,18 @@ import DataEditor, {
   CompactSelection,
   type DataEditorProps,
   type DataEditorRef,
+  type DrawCustomCellCallback,
   type DrawHeaderCallback,
   type EditableGridCell,
   getMiddleCenterBias,
   type GridCell,
+  GridCellKind,
   type GridColumn,
   type GridMouseEventArgs,
   type GridSelection,
   type HeaderClickedEventArgs,
   type Item,
+  type Rectangle,
   type Theme,
 } from "@glideapps/glide-data-grid";
 import { type GetRowThemeCallback } from "@glideapps/glide-data-grid/dist/ts/data-grid/data-grid-render";
@@ -29,6 +34,7 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -57,6 +63,9 @@ import { useRowHover } from "./hooks/useRowHover";
 import { useScrollRight } from "./hooks/useScrollRight";
 import { type TooltipSide, useTooltipContainer } from "./hooks/useTooltipContainer";
 import { getForwardedWheelDelta } from "./rowAnchorWheel";
+import { hideTextDirection, keepCanvasReadable } from "./rtl/mirroredCanvas";
+import { getMirroredBounds, mirrorGridEvents, UPRIGHT_ATTRIBUTE } from "./rtl/mirroredEvents";
+import mirrorStyles from "./rtl/mirroredGrid.module.css";
 import useStyles, {
   cellHeight,
   rowActionBarWidth as defaultRowActionBarWidth,
@@ -147,6 +156,15 @@ interface DatagridProps {
   trailingGhostRow?: boolean | "fullscreen";
 }
 
+const PHONE_QUERY = "(max-width: 768px)";
+
+const MIRRORED_SIDE: Record<TooltipSide, TooltipSide> = {
+  top: "top",
+  bottom: "bottom",
+  left: "right",
+  right: "left",
+};
+
 export const Datagrid = ({
   availableColumns,
   emptyText,
@@ -200,6 +218,9 @@ export const Datagrid = ({
   ...datagridProps
 }: DatagridProps): ReactElement => {
   const classes = useStyles({ actionButtonPosition });
+  const isRtl = useTextDirection() === "rtl";
+  // A pinned column would leave no room to scroll the others.
+  const isPhone = useMediaQuery(PHONE_QUERY);
   const { themeValues, theme } = useTheme();
   const datagridTheme = useDatagridTheme(readonly, readonly);
   const finalTheme = useMemo(
@@ -219,6 +240,22 @@ export const Datagrid = ({
   );
   const editor = useRef<DataEditorRef | null>(null);
   const editorContainerRef = useRef<HTMLDivElement | null>(null);
+  const [gridHost, setGridHost] = useState<HTMLDivElement | null>(null);
+
+  // Before Glide adds its own listeners, which happens in an ordinary effect.
+  useLayoutEffect(
+    function mirrorEventsInRtl() {
+      return isRtl && gridHost ? mirrorGridEvents(gridHost) : undefined;
+    },
+    [gridHost, isRtl],
+  );
+
+  // Where a cell is on the page: Glide does not know that its grid is flipped in RTL.
+  const toPageBounds = useCallback(
+    <T extends { bounds: Rectangle }>(args: T): T =>
+      isRtl ? { ...args, bounds: getMirroredBounds(gridHost, args.bounds) } : args,
+    [gridHost, isRtl],
+  );
   const customRenderers = useCustomCellRenderers();
   const { scrolledToRight } = useScrollRight();
   const fullScreenClasses = useFullScreenStyles(classes);
@@ -244,21 +281,28 @@ export const Datagrid = ({
   // Wheel lands on the overlay, not the grid. Forward axes the scroller can
   // move; leave the rest to the page. Always hide afterwards — page or grid
   // scroll moves the row out from under the cursor, and a parked href is stale.
-  const handleRowAnchorWheel = useCallback((event: WheelEvent) => {
-    const scroller = editorContainerRef.current?.querySelector<HTMLElement>(".dvn-scroller");
-    const delta = scroller ? getForwardedWheelDelta(scroller, event) : null;
+  const handleRowAnchorWheel = useCallback(
+    (event: WheelEvent) => {
+      const scroller = editorContainerRef.current?.querySelector<HTMLElement>(".dvn-scroller");
+      const delta = scroller ? getForwardedWheelDelta(scroller, event) : null;
 
-    if (scroller && delta) {
-      scroller.scrollBy({ left: delta.left, top: delta.top, behavior: "auto" });
-      event.preventDefault();
-    }
+      if (scroller && delta) {
+        scroller.scrollBy({
+          left: isRtl ? -delta.left : delta.left,
+          top: delta.top,
+          behavior: "auto",
+        });
+        event.preventDefault();
+      }
 
-    const anchor = event.currentTarget;
+      const anchor = event.currentTarget;
 
-    if (anchor instanceof HTMLAnchorElement) {
-      hideRowAnchorElement(anchor);
-    }
-  }, []);
+      if (anchor instanceof HTMLAnchorElement) {
+        hideRowAnchorElement(anchor);
+      }
+    },
+    [isRtl],
+  );
   const { rowAnchorRef, setRowAnchorRef, setAnchorPosition } = useRowAnchor({
     getRowAnchorUrl: rowAnchor,
     rowMarkers,
@@ -285,7 +329,9 @@ export const Datagrid = ({
     onRowHover: setAnchorPosition,
   });
   const handleItemHovered = useCallback(
-    (args: GridMouseEventArgs) => {
+    (gridArgs: GridMouseEventArgs) => {
+      const args = gridArgs.kind === "out-of-bounds" ? gridArgs : toPageBounds(gridArgs);
+
       handleRowHover(args);
 
       if (!getCellTooltipContent) {
@@ -302,12 +348,25 @@ export const Datagrid = ({
       const content = getCellTooltipContent(colIndex, rowIndex);
 
       if (content) {
-        scheduleTooltip(content, args.bounds, args.location, cellTooltipSide, "center");
+        scheduleTooltip(
+          content,
+          args.bounds,
+          args.location,
+          isRtl ? MIRRORED_SIDE[cellTooltipSide] : cellTooltipSide,
+          "center",
+        );
       } else {
         clearTooltip();
       }
     },
-    [cellTooltipSide, clearTooltip, getCellTooltipContent, handleRowHover, scheduleTooltip],
+    [
+      cellTooltipSide,
+      clearTooltip,
+      getCellTooltipContent,
+      handleRowHover,
+      scheduleTooltip,
+      toPageBounds,
+    ],
   );
 
   useEffect(() => {
@@ -346,6 +405,7 @@ export const Datagrid = ({
     }
   }, [recentlyAddedColumn, availableColumns, editor]);
   usePortalClasses({ className: classes.portal });
+  usePortalClasses({ className: mirrorStyles.portal });
 
   // Macaw DynamicCombobox lists portal to document.body; Glide would treat those
   // clicks as “outside” and close the editor before onChange. Returning false
@@ -489,12 +549,20 @@ export const Datagrid = ({
         return;
       }
 
-      handleRowHover(args);
+      handleRowHover(toPageBounds(args));
       activateRowAnchor(rowAnchorRef.current, {
         openInNewTab: Boolean(args.metaKey || args.ctrlKey),
       });
     },
-    [rowMarkers, onRowClick, handleRowHover, rowAnchorRef, shouldSuppressClick, availableColumns],
+    [
+      rowMarkers,
+      onRowClick,
+      handleRowHover,
+      rowAnchorRef,
+      shouldSuppressClick,
+      availableColumns,
+      toPageBounds,
+    ],
   );
   const handleGridSelectionChange = (gridSelection: GridSelection) => {
     const selectedRows = Array.from(gridSelection.rows);
@@ -577,7 +645,7 @@ export const Datagrid = ({
         const content = getColumnTooltipContent(colIndex);
 
         if (content) {
-          setTooltip(content, event.bounds, [colIndex, -1]);
+          setTooltip(content, toPageBounds(event).bounds, [colIndex, -1]);
         } else {
           clearTooltip();
         }
@@ -587,13 +655,17 @@ export const Datagrid = ({
         onHeaderClicked(colIndex, event);
       }
     },
-    [clearTooltip, getColumnTooltipContent, onHeaderClicked, setTooltip],
+    [clearTooltip, getColumnTooltipContent, onHeaderClicked, setTooltip, toPageBounds],
   );
   const drawHeader: DrawHeaderCallback = useCallback(
     args => {
       const { ctx, rect, isSelected, spriteManager, theme, column } = args;
       const columnMeta = availableColumns.find(col => col.id === column.id);
       const isRightAligned = columnMeta?.headerAlign === "right";
+
+      if (isRtl) {
+        keepCanvasReadable(ctx, args.rect);
+      }
 
       if (isSelected) {
         ctx.fillStyle = themeValues.colors.background.default1;
@@ -643,7 +715,39 @@ export const Datagrid = ({
 
       return false;
     },
-    [themeValues, availableColumns],
+    [themeValues, availableColumns, isRtl],
+  );
+  const drawCellInRtl: DrawCustomCellCallback = useCallback(args => {
+    const { cell, ctx, rect, theme } = args;
+
+    keepCanvasReadable(ctx, rect);
+
+    if (cell.kind !== GridCellKind.Text || cell.contentAlign || cell.allowWrapping) {
+      return false;
+    }
+
+    const text = hideTextDirection(cell.displayData);
+
+    if (text === cell.displayData) {
+      return false;
+    }
+
+    // Glide's own drawing would put Persian text at the wrong end of the flipped cell.
+    ctx.fillStyle = theme.textDark;
+    ctx.fillText(
+      text,
+      rect.x + theme.cellHorizontalPadding,
+      rect.y + rect.height / 2 + getMiddleCenterBias(ctx, theme),
+    );
+
+    return true;
+  }, []);
+  const gridColumns = useMemo(
+    () =>
+      isRtl
+        ? availableColumns.map(column => ({ ...column, title: hideTextDirection(column.title) }))
+        : availableColumns,
+    [availableColumns, isRtl],
   );
   const handleRemoveRows = useCallback(
     (rowsToRemove: number[]) => {
@@ -659,7 +763,9 @@ export const Datagrid = ({
     [dataRowsTotal, onRowsRemoved, selection, setSelectionState, showTrailingGhost],
   );
   const handleColumnResize = useCallback(
-    (column: GridColumn, newSize: number) => {
+    (gridColumn: GridColumn, newSize: number) => {
+      const column = availableColumns.find(({ id }) => id === gridColumn.id) ?? gridColumn;
+
       if (tooltip) {
         clearTooltip();
       }
@@ -670,7 +776,7 @@ export const Datagrid = ({
 
       onColumnResize(column, newSize);
     },
-    [clearTooltip, onColumnResize, tooltip],
+    [availableColumns, clearTooltip, onColumnResize, tooltip],
   );
   const handleColumnMoved = useCallback(
     (startIndex: number, endIndex: number) => {
@@ -738,8 +844,7 @@ export const Datagrid = ({
                 {selection?.rows && selection?.rows.length > 0 && selectionActionsComponent && (
                   <div className={classes.actionBtnBar}>{selectionActionsComponent}</div>
                 )}
-                {/* The grid is drawn on a canvas that only supports left-to-right layout; keep it that
-                    way in right-to-left languages. Persian text in cells still reads correctly. */}
+                {/* Glide only knows left-to-right. Right-to-left is a flipped grid, see ./rtl. */}
                 <div className={classes.editorContainer} ref={editorContainerRef} dir="ltr">
                   <Box
                     backgroundColor="default1"
@@ -747,92 +852,98 @@ export const Datagrid = ({
                     borderTopStyle="solid"
                     borderColor="default1"
                   />
-                  <DataEditor
-                    width="100%"
-                    experimental={experimental}
-                    {...datagridProps}
-                    customRenderers={customRenderers}
-                    verticalBorder={verticalBorder}
-                    headerIcons={headerIcons}
-                    drawHeader={drawHeader}
-                    theme={finalTheme}
-                    drawFocusRing={false}
-                    rowMarkerTheme={rowMarkerTheme}
-                    className={clsx(classes.datagrid, "dashboard-datagrid")}
-                    getCellContent={handleGetCellContent}
-                    onCellEdited={handleOnCellEdited}
-                    columns={availableColumns}
-                    rows={displayRows}
-                    freezeColumns={freezeColumns}
-                    smoothScrollX={smoothScrollX}
-                    rowMarkers={rowMarkers}
-                    rowSelect="multi"
-                    rowSelectionMode="multi"
-                    rangeSelect="multi-rect"
-                    columnSelect={columnSelect}
-                    getCellsForSelection
-                    onColumnMoved={handleColumnMoved}
-                    onColumnResize={handleColumnResize}
-                    onHeaderClicked={handleHeaderClicked}
-                    onCellClicked={handleCellClick}
-                    onCellActivated={onCellActivated}
-                    onGridSelectionChange={handleGridSelectionChange}
-                    onItemHovered={handleItemHovered}
-                    getRowThemeOverride={handleGetThemeOverride}
-                    gridSelection={selection}
-                    rowHeight={rowHeight}
-                    headerHeight={headerHeight}
-                    ref={editor}
-                    onPaste
-                    isOutsideClick={isMacawPortalOutsideClick}
-                    rightElementProps={{
-                      sticky: true,
-                    }}
-                    rightElement={
-                      <div
-                        className={clsx(classes.rowActionBar, {
-                          [classes.rowActionBarScrolledToRight]: scrolledToRight,
-                          [classes.rowActionvBarWithItems]: hasMenuItem,
-                        })}
-                        style={{ width: rowActionBarWidth }}
-                      >
+                  <div ref={setGridHost} className={clsx(isRtl && mirrorStyles.flipped)}>
+                    <DataEditor
+                      key={isRtl ? "rtl" : "ltr"}
+                      width="100%"
+                      experimental={experimental}
+                      {...datagridProps}
+                      customRenderers={customRenderers}
+                      verticalBorder={verticalBorder}
+                      headerIcons={headerIcons}
+                      drawHeader={drawHeader}
+                      drawCell={isRtl ? drawCellInRtl : undefined}
+                      theme={finalTheme}
+                      drawFocusRing={false}
+                      rowMarkerTheme={rowMarkerTheme}
+                      className={clsx(classes.datagrid, "dashboard-datagrid")}
+                      getCellContent={handleGetCellContent}
+                      onCellEdited={handleOnCellEdited}
+                      columns={gridColumns}
+                      rows={displayRows}
+                      freezeColumns={isPhone ? 0 : freezeColumns}
+                      smoothScrollX={smoothScrollX}
+                      rowMarkers={rowMarkers}
+                      rowSelect="multi"
+                      rowSelectionMode="multi"
+                      rangeSelect="multi-rect"
+                      columnSelect={columnSelect}
+                      getCellsForSelection
+                      onColumnMoved={handleColumnMoved}
+                      onColumnResize={handleColumnResize}
+                      onHeaderClicked={handleHeaderClicked}
+                      onCellClicked={handleCellClick}
+                      onCellActivated={onCellActivated}
+                      onGridSelectionChange={handleGridSelectionChange}
+                      onItemHovered={handleItemHovered}
+                      getRowThemeOverride={handleGetThemeOverride}
+                      gridSelection={selection}
+                      rowHeight={rowHeight}
+                      headerHeight={headerHeight}
+                      ref={editor}
+                      onPaste
+                      isOutsideClick={isMacawPortalOutsideClick}
+                      rightElementProps={{
+                        sticky: true,
+                      }}
+                      rightElement={
                         <div
-                          className={clsx(classes.rowActionBarShadow, {
-                            [classes.rowActionBarShadowActive]: !scrolledToRight && hasMenuItem,
+                          {...{ [UPRIGHT_ATTRIBUTE]: "" }}
+                          dir={isRtl ? "rtl" : undefined}
+                          className={clsx(classes.rowActionBar, isRtl && mirrorStyles.flipped, {
+                            [classes.rowActionBarScrolledToRight]: scrolledToRight,
+                            [classes.rowActionvBarWithItems]: hasMenuItem,
                           })}
-                        />
-                        <div
-                          className={clsx(classes.columnPicker, {
-                            [classes.columnPickerBackground]: !hasMenuItem,
-                          })}
+                          style={{ width: rowActionBarWidth }}
                         >
-                          {renderColumnPicker ? renderColumnPicker() : null}
-                        </div>
-                        {hasColumnGroups && (
                           <div
-                            className={clsx(classes.rowAction, classes.rowColumnGroup, {
-                              [classes.rowActionScrolledToRight]: scrolledToRight,
+                            className={clsx(classes.rowActionBarShadow, {
+                              [classes.rowActionBarShadowActive]: !scrolledToRight && hasMenuItem,
                             })}
                           />
-                        )}
-                        {hasMenuItem &&
-                          Array(displayRows)
-                            .fill(0)
-                            .map((_, index) =>
-                              renderRowActions ? (
-                                renderRowActions(index)
-                              ) : (
-                                <RowActions
-                                  key={`row-actions-${index}`}
-                                  menuItems={menuItems(index)}
-                                  disabled={index >= dataRowsTotal - added.length}
-                                />
-                              ),
-                            )}
-                      </div>
-                    }
-                    rowMarkerWidth={rowMarkerWidth ?? DEFAULT_ROW_MARKER_WIDTH}
-                  />
+                          <div
+                            className={clsx(classes.columnPicker, {
+                              [classes.columnPickerBackground]: !hasMenuItem,
+                            })}
+                          >
+                            {renderColumnPicker ? renderColumnPicker() : null}
+                          </div>
+                          {hasColumnGroups && (
+                            <div
+                              className={clsx(classes.rowAction, classes.rowColumnGroup, {
+                                [classes.rowActionScrolledToRight]: scrolledToRight,
+                              })}
+                            />
+                          )}
+                          {hasMenuItem &&
+                            Array(displayRows)
+                              .fill(0)
+                              .map((_, index) =>
+                                renderRowActions ? (
+                                  renderRowActions(index)
+                                ) : (
+                                  <RowActions
+                                    key={`row-actions-${index}`}
+                                    menuItems={menuItems(index)}
+                                    disabled={index >= dataRowsTotal - added.length}
+                                  />
+                                ),
+                              )}
+                        </div>
+                      }
+                      rowMarkerWidth={rowMarkerWidth ?? DEFAULT_ROW_MARKER_WIDTH}
+                    />
+                  </div>
                 </div>
               </>
             ) : (
@@ -856,7 +967,7 @@ export const Datagrid = ({
         {rowAnchor && (
           <a
             ref={setRowAnchorRef}
-            className={classes.rowAnchor}
+            className={clsx(classes.rowAnchor, mirrorStyles.rowAnchor)}
             data-test-id="datagrid-row-anchor"
             tabIndex={-1}
             aria-hidden={true}

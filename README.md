@@ -9,7 +9,7 @@
 [![React 18](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Saleor 3.23](https://img.shields.io/badge/Saleor-3.23-111111)](https://github.com/saleor/saleor)
-[![Persian: 5,112/5,112 messages](https://img.shields.io/badge/Persian-5%2C112%2F5%2C112_messages-239F40)](locale/fa.json)
+[![Persian: 5,113/5,113 messages](https://img.shields.io/badge/Persian-5%2C112%2F5%2C112_messages-239F40)](locale/fa.json)
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-blue)](LICENSE)
 
 [English](#english) · [فارسی](#فارسی) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Known limits](#known-limits)
@@ -27,7 +27,7 @@
 
 |                       | Original dashboard | This fork                                                                                      |
 | --------------------- | ------------------ | ---------------------------------------------------------------------------------------------- |
-| **Persian messages**  | 1,113 of 5,112     | All 5,112                                                                                      |
+| **Persian messages**  | 1,113 of 5,113     | All 5,113                                                                                      |
 | **Layout in Persian** | Left-to-right      | Right-to-left: sidebar, forms, menus, arrows and icons                                         |
 | **Persian font**      | None               | [Vazirmatn](https://github.com/rastikerdar/vazirmatn), mixed cleanly with Inter for Latin text |
 
@@ -87,11 +87,12 @@ Open <http://localhost:8080>. All other settings are in [docs/configuration.md](
 
 The dashboard is styled in several ways, and each one needs its own way of mirroring:
 
-| Styles                                  | How they are mirrored                                                                                                       |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| CSS Modules and Macaw UI (Saleor's kit) | At build time, by `postcss-rtlcss` in [`vite.config.js`](vite.config.js), as separate left-to-right and right-to-left rules |
-| Older Material UI styles                | In the browser, by `jss-rtl` in [`TextDirectionProvider.tsx`](src/components/Locale/TextDirectionProvider.tsx)              |
-| Spacing written inside components       | With CSS logical properties such as `marginInlineStart`                                                                     |
+| Styles                                  | How they are mirrored                                                                                                        |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| CSS Modules and Macaw UI (Saleor's kit) | At build time, by `postcss-rtlcss` in [`vite.config.js`](vite.config.js), as separate left-to-right and right-to-left rules  |
+| Older Material UI styles                | In the browser, by `jss-rtl` in [`TextDirectionProvider.tsx`](src/components/Locale/TextDirectionProvider.tsx)               |
+| Spacing written inside components       | With CSS logical properties such as `marginInlineStart`                                                                      |
+| Tables (drawn on a canvas)              | The whole grid is flipped, then text, pictures and clicks are flipped back, in [`Datagrid/rtl`](src/components/Datagrid/rtl) |
 
 [`persianFont.ts`](src/components/Locale/persianFont.ts) registers Vazirmatn for Persian characters only, so browsers download it only when Persian text appears. Translations are in [`locale/fa.json`](locale/fa.json).
 
@@ -99,7 +100,6 @@ To see every change, [compare this fork with the original](https://github.com/sa
 
 ## Known limits
 
-- **Tables stay left-to-right.** The data grid is drawn on a canvas that has no right-to-left mode. Persian text inside the cells reads correctly.
 - **Date pickers use the Western calendar.** Dates shown in tables do use the Persian calendar, for example ۲۴ آذر ۱۴۰۵.
 - **Some numbers use Latin digits**, such as order numbers.
 - **Some dialogs and forms were not checked.** 43 main screens are opened in Persian in a real browser and checked for errors, layout overflow and mirrored spacing. Pop-up dialogs and less common forms are not covered. If something looks wrong, please [report it](https://github.com/idwnis/saleor-dashboard-persian/issues).
@@ -116,12 +116,12 @@ Better Persian wording, RTL fixes and bug reports are all welcome in [issues](ht
 
 ## فارسی
 
-این پروژه نسخهٔ فارسی و راست‌به‌چپ پنل مدیریت [Saleor](https://github.com/saleor/saleor) است. در نسخهٔ اصلی فقط بخشی از متن‌ها ترجمه شده بود؛ اینجا هر ۵۱۱۲ پیام فارسی شده‌اند.
+این پروژه نسخهٔ فارسی و راست‌به‌چپ پنل مدیریت [Saleor](https://github.com/saleor/saleor) است. در نسخهٔ اصلی فقط بخشی از متن‌ها ترجمه شده بود؛ اینجا هر ۵۱۱۳ پیام فارسی شده‌اند.
 
 ### امکانات
 
 - ترجمهٔ کامل پنل مدیریت
-- چیدمان راست‌به‌چپ برای منوی کناری، فرم‌ها، دکمه‌ها و آیکن‌ها
+- چیدمان راست‌به‌چپ برای منوی کناری، فرم‌ها، جدول‌ها، دکمه‌ها و آیکن‌ها
 - فونت وزیرمتن برای متن فارسی، در کنار Inter برای متن لاتین
 - نمایش تاریخ شمسی در جدول‌ها
 
@@ -156,7 +156,6 @@ LOCALE_CODE=FA
 
 ### محدودیت‌ها
 
-- جدول‌ها چپ‌به‌راست می‌مانند، ولی متن فارسی داخل آن‌ها درست خوانده می‌شود.
 - انتخابگر تاریخ هنوز از تقویم میلادی استفاده می‌کند.
 
 اگر ترجمهٔ بهتری سراغ دارید یا ایرادی دیدید، لطفاً یک [issue](https://github.com/idwnis/saleor-dashboard-persian/issues) باز کنید.

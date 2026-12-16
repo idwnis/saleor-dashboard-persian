@@ -4,6 +4,7 @@ import rtl from "jss-rtl";
 import { type ReactNode, useEffect } from "react";
 
 import { getTextDirection } from "./textDirection";
+import { TextDirectionContext } from "./textDirectionContext";
 
 // Legacy Material-UI styles (makeStyles) are written with left/right. In right-to-left languages
 // this JSS instance mirrors them. CSS Modules and Macaw classes are mirrored at build time by
@@ -31,10 +32,16 @@ export const TextDirectionProvider = ({ locale, children }: TextDirectionProvide
   if (direction === "rtl") {
     return (
       <StylesProvider jss={rtlJss} sheetsManager={rtlSheetsManager}>
-        <ThemeProvider theme={toRtlTheme}>{children}</ThemeProvider>
+        <ThemeProvider theme={toRtlTheme}>
+          <TextDirectionContext.Provider value={direction}>
+            {children}
+          </TextDirectionContext.Provider>
+        </ThemeProvider>
       </StylesProvider>
     );
   }
 
-  return <>{children}</>;
+  return (
+    <TextDirectionContext.Provider value={direction}>{children}</TextDirectionContext.Provider>
+  );
 };

@@ -1,0 +1,37 @@
+/*
+ * Positions here are measured from the left edge of the window in every language, so none of them
+ * may be mirrored at build time.
+ */
+
+.flipped {
+  /* rtl:ignore */
+  transform: scaleX(-1);
+}
+
+/* Glide's layer for cell editors, filled with window coordinates. */
+.portal {
+  position: fixed;
+  top: 0;
+  /* rtl:ignore */
+  left: 0;
+  z-index: 2;
+}
+
+/*
+ * Glide places the editor where the cell would be without the flip. --d1t1th9s-1 is that left edge
+ * (Glide 5.3.0, checked by mirroredGrid.test.ts); its mirror image is the editor's right edge.
+ */
+:global([dir="rtl"]) .portal :global(:is(.gdg-style, .gdg-unstyle)) {
+  /* rtl:ignore */
+  left: auto;
+  /* rtl:ignore */
+  right: calc(var(--d1t1th9s-1) - var(--grid-mirror-axis, 0px));
+}
+
+/* The link over the hovered row. Its place is set from code. */
+.rowAnchor {
+  position: fixed;
+  top: -1000px;
+  /* rtl:ignore */
+  left: -1000px;
+}
