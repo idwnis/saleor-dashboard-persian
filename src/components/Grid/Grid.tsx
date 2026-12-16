@@ -37,6 +37,9 @@ const useStyles = makeStyles(
     },
     uniform: {
       gridTemplateColumns: "1fr 1fr",
+      "@media (max-width: 768px)": {
+        gridTemplateColumns: "minmax(0, 1fr)",
+      },
     },
     // TODO: Remove me
     richText: {},
