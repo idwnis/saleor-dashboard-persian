@@ -15,6 +15,8 @@ const API = "http://localhost:8000/graphql/";
 // PHONE=1 opens the same screens at phone size and lists everything that does not fit.
 const PHONE = Boolean(process.env.PHONE);
 const OUT = PHONE ? "persian-phone" : "persian-screens";
+// Phones hide the menu, so a loaded page has fewer elements.
+const MIN_ELEMENTS = PHONE ? 30 : 130;
 const MAX_BUTTONS = PHONE ? 10 : 25;
 // The demo superuser `populatedb --createsuperuser` creates in the throwaway Saleor.
 const EMAIL = "admin@example.com";
@@ -103,6 +105,27 @@ const measure = () => {
   };
 };
 
+/**
+ * Lists and pop-ups that are placed from code with `left`, but did not end up there. Happens when a
+ * mirrored `right` wins from that `left`.
+ */
+const findMisplaced = () =>
+  [...document.querySelectorAll('[style*="left:"]')]
+    .filter(e => {
+      const s = getComputedStyle(e);
+      const left = parseFloat(e.style.left);
+
+      return (
+        e.offsetWidth > 4 &&
+        e.style.left.endsWith("px") &&
+        /absolute|fixed/.test(s.position) &&
+        Math.abs(e.offsetLeft - left - parseFloat(s.marginLeft)) > 2
+      );
+    })
+    .map(e =>
+      `${e.tagName}.${e.className} left=${e.style.left} but at ${e.offsetLeft}`.slice(0, 160),
+    );
+
 /** Visible elements that stick out of the screen and cannot be scrolled to. */
 const findCutOff = () => {
   const found = new Set();
@@ -111,7 +134,7 @@ const findCutOff = () => {
     const r = e.getBoundingClientRect();
 
     if (r.width < 4 || r.height < 4 || (r.left >= -3 && r.right <= window.innerWidth + 3)) continue;
-    if (e.closest(".dvn-scroller, svg *, [aria-hidden=true]")) continue;
+    if (e.closest(".dvn-scroller, svg *, [aria-hidden=true], .sxep88s, [class*=_toast_]")) continue;
 
     let parent = e.parentElement;
     let canScroll = false;
@@ -235,7 +258,10 @@ const main = async () => {
 
     try {
       await page.goto(APP + path);
-      await page.waitForFunction(() => document.querySelectorAll("body *").length > 130);
+      await page.waitForFunction(
+        min => document.querySelectorAll("body *").length > min,
+        MIN_ELEMENTS,
+      );
       await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(1500);
       await page.screenshot({ path: `${OUT}/${name}.png` });
@@ -269,7 +295,10 @@ const main = async () => {
       try {
         if (n === 0 || (await page.locator(LAYER).count()) || !page.url().endsWith(path)) {
           await page.goto(APP + path);
-          await page.waitForFunction(() => document.querySelectorAll("body *").length > 130);
+          await page.waitForFunction(
+            min => document.querySelectorAll("body *").length > min,
+            MIN_ELEMENTS,
+          );
           await page.waitForTimeout(1800);
         }
 
@@ -305,6 +334,11 @@ const main = async () => {
           for (const item of layerCutOff) console.log(`CUT OFF ${file}: ${item}`);
 
           layers++;
+
+          const misplaced = await page.evaluate(findMisplaced);
+
+          if (misplaced.length) errors.push(`misplaced: ${misplaced.join("; ")}`);
+
           await page.screenshot({ path: `${OUT}/${file}.jpg`, type: "jpeg", quality: 70 });
           for (const d of layer.differences) (byDifference[d] ??= []).push(file);
           if (errors.length) {
