@@ -3,6 +3,7 @@ import {
   ExpressionFilterPanel,
   ExpressionFilters,
 } from "@dashboard/components/AppLayout/ListFilters/components/ExpressionFilters";
+import listFilters from "@dashboard/components/AppLayout/ListFilters/ListFilters.module.css";
 import { TopNav } from "@dashboard/components/AppLayout/TopNav";
 import { BulkDeleteButton } from "@dashboard/components/BulkDeleteButton/BulkDeleteButton";
 import { ButtonGroupWithDropdown } from "@dashboard/components/ButtonGroupWithDropdown/ButtonGroupWithDropdown";
@@ -137,16 +138,9 @@ export const CustomerListPage = ({
           rightSlot={<Ripple model={rippleCustomerTypes} />}
         />
         <DashboardCard>
-          <Box
-            display="flex"
-            flexDirection="column"
-            gap={3}
-            paddingBottom={2}
-            paddingX={6}
-            paddingTop={4}
-          >
-            <Box display="grid" __gridTemplateColumns="auto 1fr" gap={4}>
-              <Box display="flex" alignItems="center" gap={4}>
+          <Box className={listFilters.root} paddingTop={4}>
+            <Box className={listFilters.bar}>
+              <Box className={listFilters.filters}>
                 <ExpressionFilters />
                 <ListSearchInput
                   initialSearch={initialSearch}
@@ -157,7 +151,7 @@ export const CustomerListPage = ({
                   onSearchChange={onSearchChange}
                 />
               </Box>
-              <Box display="flex" justifyContent="flex-end" alignItems="center">
+              <Box className={listFilters.actions}>
                 {canEditCustomers && selectedCustomerIds.length > 0 && (
                   <BulkDeleteButton count={selectedCustomerIds.length} onClick={onCustomersDelete}>
                     <FormattedMessage defaultMessage="Delete customers" id="kFsTMN" />

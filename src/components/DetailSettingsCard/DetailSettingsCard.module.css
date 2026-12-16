@@ -71,3 +71,24 @@
 .contentFlush {
   padding: 0;
 }
+
+@media (max-width: 768px) {
+  .header {
+    flex-wrap: wrap;
+    padding-inline: var(--mu-spacing-4);
+  }
+
+  .headerMain {
+    flex: 1 1 auto;
+  }
+
+  .headerEnd {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .intro,
+  .content {
+    padding-inline: var(--mu-spacing-4);
+  }
+}

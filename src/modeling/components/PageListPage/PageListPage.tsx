@@ -1,4 +1,5 @@
 import { useUser } from "@dashboard/auth/useUser";
+import listFilters from "@dashboard/components/AppLayout/ListFilters/ListFilters.module.css";
 import { TopNav } from "@dashboard/components/AppLayout/TopNav";
 import { type TopNavMenuItem } from "@dashboard/components/AppLayout/TopNav/Menu";
 import { BulkDeleteButton } from "@dashboard/components/BulkDeleteButton/BulkDeleteButton";
@@ -156,22 +157,15 @@ const PageListPage = ({
           rightSlot={<Ripple model={rippleGroupedModelTypeTabs} />}
         />
         <DashboardCard>
-          <Box
-            display="grid"
-            __gridTemplateColumns="auto 1fr"
-            gap={4}
-            paddingBottom={2}
-            paddingX={6}
-            paddingTop={4}
-          >
+          <Box className={listFilters.row} paddingTop={4}>
             <ListSearchInput
               initialSearch={initialSearch}
               placeholder={intl.formatMessage(messages.searchPlaceholder)}
               onSearchChange={onSearchChange}
             />
-            <Box display="flex" justifyContent="flex-end" alignItems="center">
+            <Box className={listFilters.actions}>
               {selectedPageIds.length > 0 ? (
-                <Box display="flex" gap={4}>
+                <Box display="flex" flexWrap="wrap" gap={4}>
                   <Button variant="secondary" onClick={onPagesUnpublish}>
                     {intl.formatMessage(bulkActionWithCountMessages.actionWithCount, {
                       action: intl.formatMessage(messages.unpublish),

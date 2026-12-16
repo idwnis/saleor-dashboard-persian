@@ -13,7 +13,11 @@ export const ExtensionsGroup = ({ children, title }: ExtensionsGroupProps) => {
         {title}
       </Text>
 
-      <Box display="grid" __gridTemplateColumns="repeat(auto-fill, minmax(375px, 1fr))" gap={6}>
+      <Box
+        display="grid"
+        __gridTemplateColumns="repeat(auto-fill, minmax(min(100%, 375px), 1fr))"
+        gap={6}
+      >
         {children}
       </Box>
     </Box>

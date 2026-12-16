@@ -1,4 +1,5 @@
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import { type Condition } from "@dashboard/discounts/models/Condition";
 import { Box, Button } from "@saleor/macaw-ui-next";
 import { X } from "lucide-react";
@@ -26,6 +27,7 @@ export const RuleConditionRow = ({
       display="grid"
       gap={2}
       __gridTemplateColumns="160px 88px 1fr auto"
+      className={phone.stack}
       alignItems="start"
       data-test-id="rule-condition-row"
     >

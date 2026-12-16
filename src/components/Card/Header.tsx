@@ -1,10 +1,12 @@
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import { Box, type PropsWithBox } from "@saleor/macaw-ui-next";
+import clsx from "clsx";
 
 export const Header = ({ children, className, ...rest }: PropsWithBox<{}>) => (
   <Box
     paddingX={6}
     paddingTop={6}
-    className={className}
+    className={clsx(phone.wrap, className)}
     display="flex"
     flexDirection="row"
     alignItems="center"

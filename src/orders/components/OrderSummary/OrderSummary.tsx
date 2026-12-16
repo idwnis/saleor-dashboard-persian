@@ -1,3 +1,4 @@
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import { type OrderDetailsFragment, type OrderErrorFragment } from "@dashboard/graphql";
 import { OrderDetailsViewModel } from "@dashboard/orders/utils/OrderDetailsViewModel";
 import { type OrderDiscountContextConsumerProps } from "@dashboard/products/components/OrderDiscountProviders/OrderDiscountProvider";
@@ -104,7 +105,12 @@ export const OrderSummary = (props: Props) => {
         )}
       </Box>
 
-      <Box display="grid" __gridTemplateColumns="minmax(0, 1fr) minmax(0, 1fr)" gap={3}>
+      <Box
+        display="grid"
+        __gridTemplateColumns="minmax(0, 1fr) minmax(0, 1fr)"
+        className={phone.stack}
+        gap={3}
+      >
         {isEditable && editableProps ? (
           <OrderValue
             orderSubtotal={order.subtotal}

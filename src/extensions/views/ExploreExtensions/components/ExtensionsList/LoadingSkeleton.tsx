@@ -9,7 +9,11 @@ export const LoadingSkeleton = () => {
             <Skeleton __width="200px" />
           </Box>
 
-          <Box display="grid" __gridTemplateColumns="repeat(auto-fill, minmax(375px, 1fr))" gap={6}>
+          <Box
+            display="grid"
+            __gridTemplateColumns="repeat(auto-fill, minmax(min(100%, 375px), 1fr))"
+            gap={6}
+          >
             {Array.from({ length: 5 }).map((_, i) => (
               <Skeleton key={i} />
             ))}

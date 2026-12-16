@@ -1,0 +1,16 @@
+/*
+ * Phone-only changes to layouts that are written for wide screens. Their columns are set as inline
+ * styles, hence !important.
+ */
+@media (max-width: 768px) {
+  /* Put the columns of a grid below each other. */
+  .stack {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Let the items of a row continue on the next line. */
+  .wrap {
+    flex-wrap: wrap;
+    row-gap: var(--mu-spacing-2);
+  }
+}
