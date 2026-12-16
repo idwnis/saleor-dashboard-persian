@@ -85,13 +85,13 @@ Open <http://localhost:8080>. All other settings are in [docs/configuration.md](
 
 ## How it works
 
-The dashboard is styled in three different ways, and each one needs its own way of mirroring:
+The dashboard is styled in several ways, and each one needs its own way of mirroring:
 
-| Styles                   | How they are mirrored                                                                                          |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| CSS Modules              | At build time, by `postcss-rtlcss` in [`vite.config.js`](vite.config.js)                                       |
-| Macaw UI (Saleor's kit)  | At build time, as separate left-to-right and right-to-left rules                                               |
-| Older Material UI styles | In the browser, by `jss-rtl` in [`TextDirectionProvider.tsx`](src/components/Locale/TextDirectionProvider.tsx) |
+| Styles                                  | How they are mirrored                                                                                                       |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| CSS Modules and Macaw UI (Saleor's kit) | At build time, by `postcss-rtlcss` in [`vite.config.js`](vite.config.js), as separate left-to-right and right-to-left rules |
+| Older Material UI styles                | In the browser, by `jss-rtl` in [`TextDirectionProvider.tsx`](src/components/Locale/TextDirectionProvider.tsx)              |
+| Spacing written inside components       | With CSS logical properties such as `marginInlineStart`                                                                     |
 
 [`persianFont.ts`](src/components/Locale/persianFont.ts) registers Vazirmatn for Persian characters only, so browsers download it only when Persian text appears. Translations are in [`locale/fa.json`](locale/fa.json).
 
@@ -102,9 +102,9 @@ To see every change, [compare this fork with the original](https://github.com/sa
 - **Tables stay left-to-right.** The data grid is drawn on a canvas that has no right-to-left mode. Persian text inside the cells reads correctly.
 - **Date pickers use the Western calendar.** Dates shown in tables do use the Persian calendar, for example ۲۴ آذر ۱۴۰۵.
 - **Some numbers use Latin digits**, such as order numbers.
-- **Not every screen was checked.** Sign-in, home, products, orders, vouchers and settings were opened in a real browser. If another page looks wrong, please [report it](https://github.com/idwnis/saleor-dashboard-persian/issues).
+- **Some dialogs and forms were not checked.** 43 main screens are opened in Persian in a real browser and checked for errors, layout overflow and mirrored spacing. Pop-up dialogs and less common forms are not covered. If something looks wrong, please [report it](https://github.com/idwnis/saleor-dashboard-persian/issues).
 
-Type checks, the language and data grid tests, and the production build pass. The full test suite was not run.
+Type checks, lint, the full test suite (more than 7,200 tests) and the production build pass.
 
 ## Contributing
 

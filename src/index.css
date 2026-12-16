@@ -202,3 +202,11 @@ button:disabled {
 ):dir(rtl) {
   scale: -1 1;
 }
+
+/*
+  Macaw's radio groups and menus (Radix) always set dir="ltr" on themselves, and Macaw does not let
+  us pass another direction. They follow the page instead.
+*/
+:is([role="radiogroup"], [role="menu"])[dir="ltr"] {
+  direction: inherit;
+}
