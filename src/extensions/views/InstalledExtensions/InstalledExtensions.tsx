@@ -146,7 +146,7 @@ export const InstalledExtensions = ({ params }: InstalledExtensionsProps) => {
         </Box>
       </TopNav>
       <DashboardCard paddingX={6}>
-        <Box __width="370px">
+        <Box __width="370px" __maxWidth="100%">
           <SearchInput
             initialSearch={query}
             placeholder={intl.formatMessage(messages.searchPlaceholder)}

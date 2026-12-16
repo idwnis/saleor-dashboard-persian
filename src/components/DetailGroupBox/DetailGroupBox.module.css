@@ -203,3 +203,16 @@
   padding: 0;
   border-radius: 0;
 }
+
+/* The title and the actions go on separate lines when they do not fit on one. */
+@media (max-width: 768px) {
+  .header:not(.headerForm) {
+    flex-wrap: wrap;
+    row-gap: var(--mu-spacing-2);
+  }
+
+  .header:not(.headerForm) .trigger {
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+}

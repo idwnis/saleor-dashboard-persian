@@ -4,6 +4,7 @@ import {
 } from "@dashboard/components/AppLayout/ListFilters/components/ExpressionFilters";
 import { LegacyFiltersPresetsAlert } from "@dashboard/components/AppLayout/ListFilters/components/LegacyFiltersPresetsAlert";
 import SearchInput from "@dashboard/components/AppLayout/ListFilters/components/SearchInput";
+import listFilters from "@dashboard/components/AppLayout/ListFilters/ListFilters.module.css";
 import { TopNav } from "@dashboard/components/AppLayout/TopNav";
 import { ButtonGroupWithDropdown } from "@dashboard/components/ButtonGroupWithDropdown/ButtonGroupWithDropdown";
 import { DashboardCard } from "@dashboard/components/Card";
@@ -127,10 +128,10 @@ const DiscountListPage = ({
 
       <DashboardCard>
         <LegacyFiltersPresetsAlert />
-        <Box display="flex" flexDirection="column" gap={3} paddingBottom={2} paddingX={6}>
-          <Box display="flex" alignItems="center" gap={4}>
+        <Box className={listFilters.root}>
+          <Box className={listFilters.filters}>
             <ExpressionFilters />
-            <Box __width="320px">
+            <Box className={listFilters.search}>
               <SearchInput
                 initialSearch={initialSearch}
                 placeholder={intl.formatMessage({

@@ -83,7 +83,7 @@ export const ExploreExtensions = () => {
             </Text>
           </Box>
         )}
-        <Box __width="370px">
+        <Box __width="370px" __maxWidth="100%">
           <SearchInput
             initialSearch={query}
             placeholder={intl.formatMessage(messages.searchPlaceholder)}

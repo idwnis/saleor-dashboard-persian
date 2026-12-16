@@ -1,4 +1,5 @@
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import { type TreeItemComponentProps } from "@dashboard/components/SortableTree/types";
 import { buttonMessages } from "@dashboard/intl";
 import { type MenuItemType } from "@dashboard/structures/components/MenuItemDialog/types";
@@ -43,7 +44,10 @@ export const MenuItemsSortableTreeItem = ({
   return (
     <Box
       ref={wrapperRef}
-      style={{ marginInlineStart: `${indentationWidth * depth}px` }}
+      style={{
+        // Deep levels must still leave room for the item on phones.
+        marginInlineStart: `min(${indentationWidth * depth}px, ${5 * depth}vw)`,
+      }}
       __marginBottom="-1px"
       {...(clone && {
         __pointerEvents: "none",
@@ -65,6 +69,7 @@ export const MenuItemsSortableTreeItem = ({
         display="flex"
         alignItems="center"
         justifyContent="space-between"
+        className={phone.wrap}
         boxShadow={clone ? "defaultOverlay" : "none"}
         ref={innerRef}
         style={style}

@@ -213,6 +213,15 @@ button:disabled {
 }
 
 /*
+  Macaw's dropdown lists place themselves with an inline `left`. Their own `left: 0` is mirrored to
+  `right: 0`, and in a right-to-left page `right` wins over `left`, so the list opened off screen.
+*/
+[role="listbox"][style*="left:"] {
+  /* rtl:ignore */
+  right: auto;
+}
+
+/*
   Typed text keeps its own reading order, so "+98 21 1234", a URL or an English sentence is not
   reordered inside a right-to-left page. It stays aligned with the rest of the form.
 */

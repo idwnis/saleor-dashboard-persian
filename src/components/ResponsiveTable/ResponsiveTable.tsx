@@ -89,7 +89,7 @@ export const ResponsiveTable = (props: ResponsiveTableProps) => {
             paddingX={4}
             paddingY={3}
           >
-            <Box __width="320px" position="relative">
+            <Box __width="320px" __maxWidth="100%" position="relative">
               <SearchInput
                 value={searchValue}
                 onChange={handleSearchChange}

@@ -1,12 +1,14 @@
 import { rippleExpandedSubcategories } from "@dashboard/categories/ripples/expandedSubcategories";
 import { type CategoryListUrlSortField } from "@dashboard/categories/urls";
 import SearchInput from "@dashboard/components/AppLayout/ListFilters/components/SearchInput";
+import listFilters from "@dashboard/components/AppLayout/ListFilters/ListFilters.module.css";
 import { TopNav } from "@dashboard/components/AppLayout/TopNav";
 import { BulkDeleteButton } from "@dashboard/components/BulkDeleteButton/BulkDeleteButton";
 import { ButtonGroupWithDropdown } from "@dashboard/components/ButtonGroupWithDropdown/ButtonGroupWithDropdown";
 import { DashboardCard } from "@dashboard/components/Card";
 import { FilterPresetsSelect } from "@dashboard/components/FilterPresetsSelect/FilterPresetsSelect";
 import { ListPageLayout } from "@dashboard/components/Layouts/List/Root";
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import { extensionMountPoints } from "@dashboard/extensions/extensionMountPoints";
 import {
   getExtensionItemsForOverviewCreate,
@@ -22,6 +24,7 @@ import {
   type TabPageProps,
 } from "@dashboard/types";
 import { Box, Button } from "@saleor/macaw-ui-next";
+import clsx from "clsx";
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
@@ -130,10 +133,10 @@ export const CategoryListPage = ({
           display="flex"
           justifyContent="space-between"
           alignItems="center"
-          paddingX={6}
+          className={clsx(listFilters.side, phone.wrap)}
           marginBottom={2}
         >
-          <Box __width="320px">
+          <Box __width="320px" __maxWidth="100%">
             <SearchInput
               initialSearch={initialSearch}
               placeholder={intl.formatMessage(messages.searchCategory)}

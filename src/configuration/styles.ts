@@ -16,6 +16,9 @@ export const useStyles = makeStyles(
       display: "grid",
       gap: theme.spacing(4),
       gridTemplateColumns: "1fr 1fr",
+      "@media (max-width: 768px)": {
+        gridTemplateColumns: "minmax(0, 1fr)",
+      },
     },
     configurationLabel: {
       paddingBottom: 20,
