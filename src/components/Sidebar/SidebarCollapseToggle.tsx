@@ -1,4 +1,5 @@
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { Ripple } from "@dashboard/ripples/components/Ripple";
 import { Avatar, Box, Drawer, Text, Tooltip } from "@saleor/macaw-ui-next";
@@ -143,7 +144,7 @@ export const SidebarExpandButton = ({ logo }: { logo: string }) => {
           <ExpandButtonFace logo={logo} />
         </button>
       </Tooltip.Trigger>
-      <Tooltip.Content side="right" sideOffset={RAIL_OVERLAY_OFFSET}>
+      <Tooltip.Content side={getPageSide("right")} sideOffset={RAIL_OVERLAY_OFFSET}>
         <ToggleTooltipContent label={label} />
       </Tooltip.Content>
     </Tooltip>
@@ -183,7 +184,7 @@ export const SidebarDrawerOpenButton = ({ logo }: { logo: string }) => {
           </Drawer.Trigger>
         </span>
       </Tooltip.Trigger>
-      <Tooltip.Content side="right" sideOffset={RAIL_OVERLAY_OFFSET}>
+      <Tooltip.Content side={getPageSide("right")} sideOffset={RAIL_OVERLAY_OFFSET}>
         <Text size={2} fontWeight="medium" __whiteSpace="nowrap">
           {label}
         </Text>

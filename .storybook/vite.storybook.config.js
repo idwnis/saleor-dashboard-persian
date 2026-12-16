@@ -3,6 +3,8 @@ import path from "path";
 import nodePolyfills from "rollup-plugin-polyfill-node";
 import { defineConfig } from "vite";
 
+import { rtlStyles } from "../rtlStyles.js";
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -16,6 +18,12 @@ export default defineConfig({
   },
 
   plugins: [react()],
+
+  css: {
+    postcss: {
+      plugins: [rtlStyles],
+    },
+  },
 
   define: {
     "process.env": {

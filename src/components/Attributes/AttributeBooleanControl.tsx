@@ -1,3 +1,4 @@
+import { getArrowKeyStep } from "@dashboard/components/Locale/textDirection";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import { type KeyboardEvent, useRef } from "react";
@@ -104,16 +105,11 @@ export const AttributeBooleanControl = ({
 
     const current = selectedIndex === -1 ? 0 : selectedIndex;
 
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      selectAt((current + 1) % options.length);
+    const step = getArrowKeyStep(event.key);
 
-      return;
-    }
-
-    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+    if (step !== null) {
       event.preventDefault();
-      selectAt((current - 1 + options.length) % options.length);
+      selectAt((current + step + options.length) % options.length);
 
       return;
     }

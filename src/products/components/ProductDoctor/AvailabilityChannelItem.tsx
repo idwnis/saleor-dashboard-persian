@@ -582,7 +582,7 @@ const IssueCallout = ({ issue }: IssueCalloutProps) => {
           borderWidth={0}
           __cursor="pointer"
           __backgroundColor="transparent"
-          __textAlign="left"
+          __textAlign="start"
           onClick={() => setIsExpanded(!isExpanded)}
         >
           <Text size={2} fontWeight="medium" color={titleColor}>

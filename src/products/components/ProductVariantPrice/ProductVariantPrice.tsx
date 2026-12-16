@@ -5,6 +5,7 @@ import {
 } from "@dashboard/channels/utils";
 import { DashboardCard } from "@dashboard/components/Card";
 import { ChannelIcon } from "@dashboard/components/ChannelAvailability/primitives";
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { Placeholder } from "@dashboard/components/Placeholder/Placeholder";
 import { PriceFieldV2 } from "@dashboard/components/PriceFieldV2/PriceFieldV2";
 import { sanitizeSpreadsheetPrice } from "@dashboard/components/PriceFieldV2/utils";
@@ -259,7 +260,7 @@ export const ProductVariantPrice = ({
                         <ChannelIcon statusType={channelStatus.type} />
                       </Box>
                     </Tooltip.Trigger>
-                    <Tooltip.Content side="right">
+                    <Tooltip.Content side={getPageSide("right")}>
                       <Tooltip.Arrow />
                       <Box display="flex" flexDirection="column" gap={1}>
                         <Text size={2} fontWeight="medium">

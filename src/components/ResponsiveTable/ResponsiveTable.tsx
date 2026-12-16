@@ -101,7 +101,6 @@ export const ResponsiveTable = (props: ResponsiveTableProps) => {
                 <Box
                   as="button"
                   position="absolute"
-                  __right="8px"
                   __top="50%"
                   __transform="translateY(-50%)"
                   display="flex"
@@ -112,6 +111,7 @@ export const ResponsiveTable = (props: ResponsiveTableProps) => {
                   cursor="pointer"
                   onClick={clearSearch}
                   style={{
+                    insetInlineEnd: "8px",
                     backgroundColor: "transparent",
                     border: "none",
                     color: "var(--mu-colors-foreground-default1)",

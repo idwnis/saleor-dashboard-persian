@@ -65,7 +65,7 @@ const Title = (props: TitleProps) => {
             <Box
               position="absolute"
               __top="0"
-              __right="0"
+              style={{ insetInlineEnd: "0" }}
               __width="30px"
               __height="30px"
               display="flex"

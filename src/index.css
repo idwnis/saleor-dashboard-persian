@@ -205,8 +205,22 @@ button:disabled {
 
 /*
   Macaw's radio groups and menus (Radix) always set dir="ltr" on themselves, and Macaw does not let
-  us pass another direction. They follow the page instead.
+  us pass another direction. They follow the page instead. The wrapper's direction also decides
+  which edge "start" and "end" aligned menus open from.
 */
-:is([role="radiogroup"], [role="menu"])[dir="ltr"] {
+:is([role="radiogroup"], [role="menu"], [data-radix-popper-content-wrapper])[dir="ltr"] {
   direction: inherit;
+}
+
+/*
+  Typed text keeps its own reading order, so "+98 21 1234", a URL or an English sentence is not
+  reordered inside a right-to-left page. It stays aligned with the rest of the form.
+*/
+:is(
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+  textarea
+):dir(rtl) {
+  unicode-bidi: plaintext;
+  /* rtl:ignore */
+  text-align: right;
 }

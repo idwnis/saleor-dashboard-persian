@@ -1,4 +1,5 @@
 import { HookFormCheckbox } from "@dashboard/components/HookFormCheckbox/HookFormCheckbox";
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { messages } from "@dashboard/extensions/messages";
 import { type PermissionEnum } from "@dashboard/graphql";
 import { Box, Text, Tooltip } from "@saleor/macaw-ui-next";
@@ -40,7 +41,7 @@ export const PermissionCheckbox = ({
     return (
       <Tooltip>
         <Tooltip.Trigger>{checkbox}</Tooltip.Trigger>
-        <Tooltip.Content side="left">
+        <Tooltip.Content side={getPageSide("left")}>
           <Tooltip.Arrow />
           <FormattedMessage {...messages.permissionDisabledTooltip} />
         </Tooltip.Content>

@@ -56,9 +56,9 @@ interface CopyButtonProps {
 const CopyButton = ({ show, copied, onClick, className, ariaLabel }: CopyButtonProps) => (
   <Box
     position="absolute"
-    __right={0}
     __bottom={0}
     style={{
+      insetInlineEnd: 0,
       opacity: show ? 1 : 0,
       transition: "opacity 0.15s ease-in-out",
     }}
@@ -185,7 +185,12 @@ const OrderCustomer = (props: OrderCustomerProps) => {
                           description="link"
                         />
                       </Link>
-                      <Box position="absolute" __top="-8px" __right="-12px" __zIndex="1">
+                      <Box
+                        position="absolute"
+                        __top="-8px"
+                        style={{ insetInlineEnd: "-12px" }}
+                        __zIndex="1"
+                      >
                         <Ripple model={rippleNewCustomersView} />
                       </Box>
                     </Box>

@@ -40,9 +40,9 @@ const FullWidthLine = () => {
         position="absolute"
         style={{
           // Counteracts paddingLeft={3} (12px) from parent Box at line 67
-          left: "calc(var(--mu-spacing-3) * -1)",
+          insetInlineStart: "calc(var(--mu-spacing-3) * -1)",
           // Counteracts padding={4} right side (16px) from parent Box at line 67
-          right: "calc(var(--mu-spacing-4) * -1)",
+          insetInlineEnd: "calc(var(--mu-spacing-4) * -1)",
           bottom: 0,
           height: "1px",
         }}

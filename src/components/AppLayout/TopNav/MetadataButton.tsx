@@ -19,7 +19,7 @@ export const MetadataButton = ({ title, ripple, ...props }: MetadataButtonProps)
       type="button"
     />
     {ripple ? (
-      <Box position="absolute" __top="-4px" __right="-4px">
+      <Box position="absolute" __top="-4px" style={{ insetInlineEnd: "-4px" }}>
         <RippleIndicator model={ripple} />
       </Box>
     ) : null}

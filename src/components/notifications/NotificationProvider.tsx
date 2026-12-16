@@ -1,4 +1,5 @@
 import { borderHeight, savebarHeight } from "@dashboard/components/AppLayout/consts";
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { useSavebarRef } from "@dashboard/components/Savebar/SavebarRefContext";
 import { sectionNames } from "@dashboard/intl";
 import { type PropsWithChildren, type ReactNode, useMemo, useRef } from "react";
@@ -48,7 +49,7 @@ export const NotificationsToaster = (): ReactNode => {
     <div
       ref={viewportRef}
       className={styles.viewport}
-      style={{ bottom: bottomOffset, right: TOAST_EDGE_INSET_PX }}
+      style={{ bottom: bottomOffset, insetInlineEnd: TOAST_EDGE_INSET_PX }}
       onClick={stopPropagation}
       onPointerDown={stopPropagation}
     >
@@ -56,7 +57,7 @@ export const NotificationsToaster = (): ReactNode => {
       <Toaster
         containerAriaLabel={intl.formatMessage(sectionNames.notifications)}
         className={styles.toaster}
-        position="bottom-right"
+        position={`bottom-${getPageSide("right")}`}
         // Always expanded — Sonner absolute + --offset stacking (see ToastStackSync).
         expand
         gap={TOAST_STACK_GAP_PX}
@@ -64,6 +65,7 @@ export const NotificationsToaster = (): ReactNode => {
         visibleToasts={MAX_VISIBLE_TOASTS + 3}
         offset={{
           bottom: 0,
+          left: 0,
           right: 0,
         }}
       />

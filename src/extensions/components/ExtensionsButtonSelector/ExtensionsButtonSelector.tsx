@@ -86,9 +86,11 @@ const ButtonGroupWithDropdown = ({
           __minWidth="80px"
           disabled={disabled}
           // TODO: fix this in Macaw UI - allow overriding border radius
-          __borderRightWidth={0}
-          __borderBottomRightRadius={0}
-          __borderTopRightRadius={0}
+          style={{
+            borderInlineEndWidth: 0,
+            borderEndEndRadius: 0,
+            borderStartEndRadius: 0,
+          }}
           boxShadow="none"
           display="flex"
           justifyContent="start"
@@ -116,8 +118,7 @@ const ButtonGroupWithDropdown = ({
             borderColor="default1"
             borderLeftWidth={1}
             borderLeftStyle="solid"
-            __borderBottomLeftRadius={0}
-            __borderTopLeftRadius={0}
+            style={{ borderEndStartRadius: 0, borderStartStartRadius: 0 }}
             boxShadow="none"
             __width="40px"
           />

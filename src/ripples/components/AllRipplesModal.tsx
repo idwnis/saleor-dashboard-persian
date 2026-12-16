@@ -1,5 +1,6 @@
 import githubLogo from "@assets/images/github-logo.svg";
 import { Link } from "@dashboard/components/Link";
+import { isPageRtl } from "@dashboard/components/Locale/textDirection";
 import { DashboardModal } from "@dashboard/components/Modal";
 import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { useFeedbackSurvey } from "@dashboard/components/Sidebar/user/useFeedbackSurvey";
@@ -145,7 +146,7 @@ const RippleActionContent = ({ label, isHovered }: { label: string; isHovered: b
     <Box
       __color={vars.colors.text.accent1}
       __transition="transform 0.2s ease"
-      __transform={isHovered ? "translateX(4px)" : "translateX(0)"}
+      __transform={isHovered ? `translateX(${isPageRtl() ? -4 : 4}px)` : "translateX(0)"}
       display="flex"
       alignItems="center"
     >

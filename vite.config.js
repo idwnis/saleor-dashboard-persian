@@ -3,33 +3,11 @@ import react from "@vitejs/plugin-react-swc";
 import { CodeInspectorPlugin } from "code-inspector-plugin";
 import { copyFileSync, mkdirSync } from "fs";
 import path from "path";
-import postcssRTLCSS from "postcss-rtlcss";
-import { Mode } from "postcss-rtlcss/options";
 import nodePolyfills from "rollup-plugin-polyfill-node";
 import { defineConfig, loadEnv, searchForWorkspaceRoot } from "vite";
 import { createHtmlPlugin } from "vite-plugin-html";
 
-// Right-to-left (Persian, Arabic): writes a mirrored version of every left/right CSS rule.
-// "combined" splits such a rule into a left-to-right and a right-to-left one. The default,
-// "override", instead resets the opposite side to 0, which loses spacing set by another class
-// (`padding: 8px 24px` on a cell, `padding-right: 4px` on its modifier). :where() keeps each
-// rule's specificity as it was, so nothing changes for left-to-right languages.
-const mirrorCss = postcssRTLCSS({
-  mode: Mode.combined,
-  ltrPrefix: ':where(html:not([dir="rtl"]))',
-  rtlPrefix: ':where([dir="rtl"])',
-});
-const rtlStyles = {
-  postcssPlugin: "postcss-rtlcss-saleor",
-  Once(root, helpers) {
-    // The data grid (Glide) draws on a canvas and stays left-to-right.
-    if (root.source?.input?.file?.includes("@glideapps")) {
-      return;
-    }
-
-    return mirrorCss.Once(root, helpers);
-  },
-};
+import { rtlStyles } from "./rtlStyles.js";
 
 const copyNoopSW = () => ({
   name: "copy-noop-sw",
@@ -295,7 +273,7 @@ export default defineConfig(({ command, mode }) => {
     plugins,
     css: {
       postcss: {
-        // Mirrors the layout for right-to-left languages; see rtlStyles above.
+        // Mirrors the layout for right-to-left languages; see rtlStyles.js.
         plugins: [rtlStyles],
       },
     },

@@ -97,7 +97,7 @@ export const ChannelsListPage = ({
           >
             <FormattedMessage id="OGm8wO" defaultMessage="Create Channel" description="button" />
           </Button>
-          <Box position="absolute" __top="-4px" __right="-4px">
+          <Box position="absolute" __top="-4px" style={{ insetInlineEnd: "-4px" }}>
             <Ripple model={channelCreateSetupFlow} />
           </Box>
         </Box>
