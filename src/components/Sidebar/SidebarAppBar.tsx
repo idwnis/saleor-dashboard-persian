@@ -3,9 +3,10 @@ import { sectionNames } from "@dashboard/intl";
 import { globalSearchUrl } from "@dashboard/search/urls";
 import { Avatar, Drawer, Text } from "@saleor/macaw-ui-next";
 import { Menu, Search } from "lucide-react";
-import { useIntl } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import { Link } from "react-router-dom";
 
+import { dashboardTitleMessages } from "./dashboardTitleMessages";
 import styles from "./SidebarAppBar.module.css";
 import { sidebarDrawerTriggerMessages } from "./sidebarDrawerTriggerMessages";
 
@@ -41,7 +42,7 @@ export const SidebarAppBar = ({ logo, canSearch, onMenuOpen }: SidebarAppBarProp
       <div className={styles.brand}>
         <Avatar.Store src={logo} scheme="accent1" size="small" />
         <Text size={3} fontWeight="bold" className="ellipsis">
-          Saleor Dashboard
+          <FormattedMessage {...dashboardTitleMessages.title} />
         </Text>
       </div>
       {canSearch && (

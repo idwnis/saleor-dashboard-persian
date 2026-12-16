@@ -218,7 +218,8 @@ button:disabled {
 */
 :is(
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
-  textarea
+  textarea,
+  .codex-editor [contenteditable="true"]
 ):dir(rtl) {
   unicode-bidi: plaintext;
   /* rtl:ignore */

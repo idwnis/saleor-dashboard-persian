@@ -1,6 +1,6 @@
 const rtlLanguages = new Set(["ar", "fa", "he", "ps", "ur", "yi", "ckb", "dv"]);
 
-type TextDirection = "ltr" | "rtl";
+export type TextDirection = "ltr" | "rtl";
 
 /** "fa", "fa-IR" and "FA_IR" are right-to-left; every language the dashboard ships besides
  * Arabic and Persian is left-to-right. */

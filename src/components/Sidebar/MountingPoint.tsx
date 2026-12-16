@@ -5,9 +5,10 @@ import { Avatar, Box, Text } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { useIntl } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 
 import { type SidebarContentVariant } from "./Content";
+import { dashboardTitleMessages } from "./dashboardTitleMessages";
 import styles from "./MountingPoint.module.css";
 import {
   SidebarCollapseButton,
@@ -19,7 +20,7 @@ import { useSidebarLogo } from "./useSidebarLogo";
 
 const DefaultTitle = () => (
   <Text size={3} fontWeight="bold" __flex="1" className="ellipsis">
-    Saleor Dashboard
+    <FormattedMessage {...dashboardTitleMessages.title} />
   </Text>
 );
 

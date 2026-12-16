@@ -1,0 +1,49 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mu-spacing-3);
+  padding: 0 var(--mu-spacing-6) var(--mu-spacing-2);
+}
+
+/* The actions move to their own line when they do not fit next to the search field. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mu-spacing-4);
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: var(--mu-spacing-4);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.search {
+  flex: 0 1 360px;
+  width: 360px;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+@media (max-width: 768px) {
+  .root {
+    padding-inline: var(--mu-spacing-3);
+  }
+
+  .filters {
+    flex: 1 1 220px;
+    gap: var(--mu-spacing-2);
+  }
+
+  .bar {
+    gap: var(--mu-spacing-2);
+  }
+}

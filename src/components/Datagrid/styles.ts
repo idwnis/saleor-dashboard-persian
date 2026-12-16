@@ -109,15 +109,14 @@ const useStyles = makeStyles<{
           paddingBottom: 0,
           lineHeight: "normal",
         },
-        position: "fixed",
-        top: 0,
-        left: 0,
-        zIndex: 2,
       },
       datagrid: {
         "& .dvn-scroller": {
           overscrollBehaviorX: "none",
           overflowY: "hidden",
+          // Glide gives this element the class below too. Its padding would make the grid 1px
+          // scrollable, and Glide then scrolls a whole row out of view when a cell is selected.
+          paddingBottom: 0,
         },
         borderRadius: 0,
         boxSizing: "content-box",
@@ -163,10 +162,7 @@ const useStyles = makeStyles<{
         height: "100%",
       },
       rowAnchor: {
-        position: "fixed",
         display: "block",
-        top: -1000,
-        left: -1000,
         // Vertical pans must reach the page; the wheel listener forwards axes
         // the grid can actually scroll.
         touchAction: "pan-y",
