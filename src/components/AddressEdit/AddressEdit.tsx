@@ -1,4 +1,5 @@
 // @ts-strict-ignore
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import { type AddressTypeInput } from "@dashboard/customers/types";
 import { type AccountErrorFragment, type OrderErrorFragment } from "@dashboard/graphql";
 import { commonMessages } from "@dashboard/intl";
@@ -47,7 +48,7 @@ export const AddressEdit = (props: AddressEditProps) => {
 
   return (
     <Box display="grid" gap={4}>
-      <Box display="grid" gap={2} __gridTemplateColumns="1fr 1fr">
+      <Box display="grid" gap={2} __gridTemplateColumns="1fr 1fr" className={phone.stack}>
         <div>
           <Input
             disabled={disabled}
@@ -79,7 +80,7 @@ export const AddressEdit = (props: AddressEditProps) => {
           />
         </div>
       </Box>
-      <Box display="grid" gap={2} __gridTemplateColumns="1fr 1fr">
+      <Box display="grid" gap={2} __gridTemplateColumns="1fr 1fr" className={phone.stack}>
         <div>
           <Input
             data-test-id="company-name-input"
@@ -149,7 +150,7 @@ export const AddressEdit = (props: AddressEditProps) => {
         spellCheck={false}
         autoComplete="new-password"
       />
-      <Box display="grid" gap={2} __gridTemplateColumns="1fr 1fr">
+      <Box display="grid" gap={2} __gridTemplateColumns="1fr 1fr" className={phone.stack}>
         <div>
           <Input
             disabled={disabled}
@@ -187,7 +188,7 @@ export const AddressEdit = (props: AddressEditProps) => {
         </div>
       </Box>
 
-      <Box display="grid" gap={2} __gridTemplateColumns="1fr 1fr">
+      <Box display="grid" gap={2} __gridTemplateColumns="1fr 1fr" className={phone.stack}>
         <div>
           <Combobox
             data-test-id="address-edit-country-select-field"

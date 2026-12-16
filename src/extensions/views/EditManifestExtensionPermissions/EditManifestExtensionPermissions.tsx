@@ -1,3 +1,4 @@
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import Link from "@dashboard/components/Link";
 import { getPermissionsDiff } from "@dashboard/extensions/getPermissionsDiff";
 import { useGetAvailableAppPermissions } from "@dashboard/extensions/views/EditManifestExtension/hooks/useGetAvailableAppPermissions";
@@ -134,7 +135,7 @@ export const EditManifestExtensionPermissions = ({ id: appId }: { id: string }) 
             </Text>
           </Box>
         </Box>
-        <Box marginY={8} display="grid" gridTemplateColumns={2} gap={6}>
+        <Box marginY={8} display="grid" gridTemplateColumns={2} gap={6} className={phone.stack}>
           <Box borderRightStyle="solid" borderWidth={1} borderColor="default1" paddingRight={6}>
             <SmallHeading marginBottom={2}>
               {formatMessage(appPermissionsRequestViewMessages.currentPermissionsHeader)}

@@ -1,4 +1,5 @@
 import SearchInput from "@dashboard/components/AppLayout/ListFilters/components/SearchInput";
+import listFilters from "@dashboard/components/AppLayout/ListFilters/ListFilters.module.css";
 import { PermissionEnum } from "@dashboard/graphql";
 import { Box, Switch, type SwitchItemProps } from "@saleor/macaw-ui-next";
 import { useEffect, useRef } from "react";
@@ -34,9 +35,9 @@ export const SearchForm = ({
   }, []);
 
   return (
-    <Box display="grid" __gridTemplateColumns="auto 1fr" gap={4} paddingBottom={2} paddingX={6}>
+    <Box className={listFilters.row}>
       <Box display="flex" alignItems="center" gap={4}>
-        <Box __width="320px" ref={inputSearchContainer}>
+        <Box __width="320px" __maxWidth="100%" ref={inputSearchContainer}>
           <SearchInput
             initialSearch={query}
             placeholder={intl.formatMessage({
@@ -49,7 +50,7 @@ export const SearchForm = ({
           />
         </Box>
       </Box>
-      <Box display="flex" justifyContent="flex-end">
+      <Box className={listFilters.actions} __maxWidth="100%" overflowX="auto">
         <Switch defaultValue={scope} onValueChange={onScopeChange}>
           <SwitchItem id="all" value="all">
             <FormattedMessage id="zQvVDJ" defaultMessage="All" />

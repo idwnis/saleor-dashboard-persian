@@ -1,4 +1,5 @@
 import { DetailSettingsCard } from "@dashboard/components/DetailSettingsCard/DetailSettingsCard";
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import RichTextEditor from "@dashboard/components/RichTextEditor/RichTextEditor";
 import { RichTextEditorClamp } from "@dashboard/components/RichTextEditor/RichTextEditorClamp";
 import { RichTextEditorLoading } from "@dashboard/components/RichTextEditor/RichTextEditorLoading";
@@ -68,7 +69,7 @@ export const DiscountGeneralInfo = ({
       }
     >
       <Box display="grid" gap={3}>
-        <Box display="grid" __gridTemplateColumns="250px 1fr" gap={3}>
+        <Box display="grid" __gridTemplateColumns="250px 1fr" className={phone.stack} gap={3}>
           <Select
             {...typeField}
             onChange={onTypeChange ?? typeField.onChange}

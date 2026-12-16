@@ -1,3 +1,4 @@
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import { useDiscountRulesContext } from "@dashboard/discounts/components/DiscountRules/context/consumer";
 import { type Rule } from "@dashboard/discounts/models/Rule";
 import { PromotionTypeEnum, RewardTypeEnum } from "@dashboard/graphql";
@@ -21,7 +22,7 @@ export const RuleReward = ({ currencySymbol }: RuleRewardProps) => {
   if (discountType === PromotionTypeEnum.ORDER) {
     return (
       <RuleRewardWrapper>
-        <Box display="grid" __gridTemplateColumns="200px 1fr" gap={2}>
+        <Box display="grid" __gridTemplateColumns="200px 1fr" className={phone.stack} gap={2}>
           <RuleRewardTypeSelect />
           {rewardType === RewardTypeEnum.GIFT && <RuleRewardGifts />}
           {rewardType === RewardTypeEnum.SUBTOTAL_DISCOUNT && (

@@ -1,6 +1,7 @@
 import photoIcon from "@assets/images/photo-icon.svg";
 import { DetailSettingsCard } from "@dashboard/components/DetailSettingsCard/DetailSettingsCard";
 import { FixedAtCreationField } from "@dashboard/components/FixedAtCreationField/FixedAtCreationField";
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import {
   type StaffErrorFragment,
   type StaffMemberDetailsFragment,
@@ -82,7 +83,7 @@ export const StaffProperties = ({
       data-test-id="staff-member-information"
       title={intl.formatMessage(isCurrentUser ? messages.myProfile : messages.profile)}
     >
-      <Box display="grid" gap={6} __gridTemplateColumns="120px 1fr">
+      <Box display="grid" gap={6} __gridTemplateColumns="120px 1fr" className={phone.stack}>
         <div>
           <Box
             alignItems="center"

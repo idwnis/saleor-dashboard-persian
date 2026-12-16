@@ -1,4 +1,5 @@
 import { AttributeInputTypeTooltip } from "@dashboard/components/AttributeInputTypeIcon/AttributeInputTypeTooltip";
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import {
   type AttributeEntityTypeEnum,
   AttributeInputTypeEnum,
@@ -46,6 +47,7 @@ export const BasicAttributeRow = ({
       gridTemplateColumns={2}
       __gridTemplateColumns="1fr 2fr"
       gap={5}
+      className={phone.stack}
       minWidth={0}
     >
       <Box
