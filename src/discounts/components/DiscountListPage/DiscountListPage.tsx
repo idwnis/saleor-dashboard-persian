@@ -129,19 +129,21 @@ const DiscountListPage = ({
       <DashboardCard>
         <LegacyFiltersPresetsAlert />
         <Box className={listFilters.root}>
-          <Box className={listFilters.filters}>
-            <ExpressionFilters />
-            <Box className={listFilters.search}>
-              <SearchInput
-                initialSearch={initialSearch}
-                placeholder={intl.formatMessage({
-                  id: "72S9de",
-                  defaultMessage: "Search by exact promotion name",
-                  description:
-                    "promotions list search input placeholder; the search only finds a promotion by its whole name",
-                })}
-                onSearchChange={onSearchChange}
-              />
+          <Box className={listFilters.bar}>
+            <Box className={listFilters.filters}>
+              <ExpressionFilters />
+              <Box className={listFilters.search}>
+                <SearchInput
+                  initialSearch={initialSearch}
+                  placeholder={intl.formatMessage({
+                    id: "72S9de",
+                    defaultMessage: "Search by exact promotion name",
+                    description:
+                      "promotions list search input placeholder; the search only finds a promotion by its whole name",
+                  })}
+                  onSearchChange={onSearchChange}
+                />
+              </Box>
             </Box>
           </Box>
           <ExpressionFilterPanel />

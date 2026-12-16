@@ -102,7 +102,7 @@ To see every change, [compare this fork with the original](https://github.com/sa
 
 - **Date pickers use the Western calendar.** Dates shown in tables do use the Persian calendar, for example ۲۴ آذر ۱۴۰۵.
 - **Some numbers use Latin digits**, such as order numbers.
-- **Some dialogs and forms were not checked.** 43 main screens are opened in Persian in a real browser and checked for errors, layout overflow and mirrored spacing. Pop-up dialogs and less common forms are not covered. If something looks wrong, please [report it](https://github.com/idwnis/saleor-dashboard-persian/issues).
+- **Rare forms were not checked.** 43 main screens are opened in Persian in a real browser, at desktop and phone size, together with the dialogs and menus their buttons open. Forms that need special data or several steps are not covered. If something looks wrong, please [report it](https://github.com/idwnis/saleor-dashboard-persian/issues).
 
 Type checks, lint, the full test suite (more than 7,200 tests) and the production build pass.
 

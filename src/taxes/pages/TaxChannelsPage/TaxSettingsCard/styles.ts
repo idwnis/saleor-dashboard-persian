@@ -22,6 +22,13 @@ export const useStyles = makeStyles(
       "&>:first-child": {
         paddingTop: "2rem",
       },
+      "@media (max-width: 768px)": {
+        alignItems: "stretch",
+        flexDirection: "column",
+        "&>:first-child": {
+          paddingTop: 0,
+        },
+      },
     },
     singleSelectWrapper: {
       display: "flex",

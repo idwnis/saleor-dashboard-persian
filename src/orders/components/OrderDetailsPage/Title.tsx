@@ -1,5 +1,6 @@
 import { ClickableChannel } from "@dashboard/components/Channel/Channel";
 import { MerchantDate } from "@dashboard/components/Date/MerchantDate";
+import phone from "@dashboard/components/Layouts/phone.module.css";
 import { Pill } from "@dashboard/components/Pill/Pill";
 import { type OrderDetailsFragment, OrderStatus } from "@dashboard/graphql";
 import { transformOrderStatus } from "@dashboard/misc";
@@ -29,7 +30,7 @@ const Title = (props: TitleProps) => {
   const dateKind = order.status === OrderStatus.UNCONFIRMED ? "created" : "placed";
 
   return (
-    <Box display="flex" alignItems="center" gap={3}>
+    <Box className={phone.column} display="flex" alignItems="center" gap={3}>
       <Box display="flex" justifyContent="center" alignItems="center">
         {intl.formatMessage(
           { id: "AqXzM2", defaultMessage: "Order #{orderNumber}" },
