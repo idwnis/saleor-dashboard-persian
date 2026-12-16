@@ -20,8 +20,9 @@ const portuguese: Record<string, string> = {
   "Delete row": "Eliminar linha",
 };
 
-const makeIntl = (messages: Record<string, string> = {}) =>
+const makeIntl = (messages: Record<string, string> = {}, locale = "en") =>
   ({
+    locale,
     formatMessage: ({ defaultMessage }: MessageDescriptor) =>
       (typeof defaultMessage === "string" ? messages[defaultMessage] : undefined) ?? defaultMessage,
   }) as IntlShape;
@@ -53,6 +54,17 @@ describe("native editor localisation", () => {
     expect(messages.blockTunes).toMatchObject({
       moveUp: { "Move up": "Mover para cima" },
     });
+  });
+
+  it.each([
+    { locale: "fa", expected: "rtl" },
+    { locale: "en", expected: "ltr" },
+  ])("lays the editor out $expected in $locale", ({ locale, expected }) => {
+    // Arrange
+    const intl = makeIntl({}, locale);
+
+    // Act & Assert
+    expect(getEditorI18n(intl)!.direction).toBe(expected);
   });
 
   it("keeps English available through default messages", () => {

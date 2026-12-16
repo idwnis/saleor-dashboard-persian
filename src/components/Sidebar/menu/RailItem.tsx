@@ -1,3 +1,4 @@
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import { Box, List, Text, Tooltip } from "@saleor/macaw-ui-next";
 import { type ReactNode } from "react";
 
@@ -62,7 +63,11 @@ export const RailItem = ({
         <Tooltip.Trigger>
           <span className={styles.control}>{children(content)}</span>
         </Tooltip.Trigger>
-        <Tooltip.Content side="right" sideOffset={RAIL_OVERLAY_OFFSET} className={styles.tooltip}>
+        <Tooltip.Content
+          side={getPageSide("right")}
+          sideOffset={RAIL_OVERLAY_OFFSET}
+          className={styles.tooltip}
+        >
           <Box display="flex" alignItems="center" gap={2} __whiteSpace="nowrap">
             {typeof label === "string" ? (
               <Text size={2} fontWeight="medium">

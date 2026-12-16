@@ -119,7 +119,7 @@ const RichTextEditor = ({
         htmlFor={id}
         zIndex="2"
         __top={9}
-        __left={9}
+        style={{ insetInlineStart: 9 }}
       >
         {label}
       </Box>

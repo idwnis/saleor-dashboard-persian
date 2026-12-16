@@ -124,7 +124,7 @@ export const ConfigurationPage = (props: ConfigurationPageProps) => {
                               <Box
                                 position="absolute"
                                 __top="12px"
-                                __right="12px"
+                                style={{ insetInlineEnd: "12px" }}
                                 onClick={event => {
                                   event.preventDefault();
                                   event.stopPropagation();

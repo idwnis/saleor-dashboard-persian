@@ -75,7 +75,7 @@ export const TranslationContextBar = ({
             <FormattedMessage {...translationDetailMessages.editInBulk} />
           </Text>
           <Toggle pressed={bulk} onPressedChange={onBulkChange} />
-          <Box position="absolute" __top="-8px" __right="-8px">
+          <Box position="absolute" __top="-8px" style={{ insetInlineEnd: "-8px" }}>
             <Ripple model={rippleTranslationDetailRefresh} />
           </Box>
         </Box>

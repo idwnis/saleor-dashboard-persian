@@ -79,7 +79,7 @@ export const TimelineAddNote = ({
           width="100%"
           rows={3}
         />
-        <Box position="absolute" __bottom="8px" __right="8px">
+        <Box position="absolute" __bottom="8px" style={{ insetInlineEnd: "8px" }}>
           <SendFormKeyboardShortcutHint visible={isFocused} />
         </Box>
       </Box>

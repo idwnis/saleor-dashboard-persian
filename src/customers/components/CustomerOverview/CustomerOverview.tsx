@@ -153,7 +153,7 @@ export const CustomerOverview = ({ customer }: CustomerOverviewProps): React.Rea
         <RequirePermissions requiredPermissions={[PermissionEnum.MANAGE_ORDERS]}>
           <Box position="relative">
             {!loading && (
-              <Box position="absolute" __top="-4px" __right="-4px" __zIndex="1">
+              <Box position="absolute" __top="-4px" style={{ insetInlineEnd: "-4px" }} __zIndex="1">
                 <Ripple model={rippleCustomerOverview} />
               </Box>
             )}

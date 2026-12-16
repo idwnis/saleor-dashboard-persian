@@ -77,7 +77,7 @@ export const ProductTile = ({ product, onClick }: ProductTileProps) => (
     <Box
       position={"absolute"}
       margin="auto"
-      __right={`calc(${vars.spacing[5]} / -2)`}
+      style={{ insetInlineEnd: `calc(${vars.spacing[5]} / -2)` }}
       __top={`calc(${vars.spacing[5]} / -2)`}
       __width={`calc(100% + ${vars.spacing[5]})`}
       __height={`calc(100% + ${vars.spacing[5]})`}

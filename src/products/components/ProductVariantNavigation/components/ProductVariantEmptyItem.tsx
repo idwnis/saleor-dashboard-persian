@@ -5,7 +5,7 @@ import { type ReactNode } from "react";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 
 export const ProductVariantEmptyItem = ({ children }: { children: ReactNode }) => (
-  <Box display="block" borderLeftStyle="solid" __borderLeftWidth={2}>
+  <Box display="block" borderLeftStyle="solid" style={{ borderInlineStartWidth: 2 }}>
     <Box
       maxWidth="100%"
       paddingX={2}

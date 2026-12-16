@@ -14,6 +14,7 @@ import { MemoryRouter } from "react-router-dom";
 import { configure } from "storybook/test";
 import { DevModeProvider } from "../src/components/DevModePanel/DevModeProvider";
 import { LocaleContext } from "../src/components/Locale/Locale";
+import { TextDirectionProvider } from "../src/components/Locale/TextDirectionProvider";
 import { SavebarRefProvider } from "../src/components/Savebar/SavebarRefContext";
 import { apolloClient } from "../src/graphql/client";
 import { PaginatorContext } from "../src/hooks/usePaginator";
@@ -34,6 +35,19 @@ const ThemeSync = ({ theme, children }: { theme: DefaultTheme; children: ReactNo
 
 const preview: Preview = {
   globalTypes: {
+    direction: {
+      description: "Text direction, to check right-to-left layouts",
+      defaultValue: "ltr",
+      toolbar: {
+        title: "Direction",
+        icon: "transfer",
+        items: [
+          { value: "ltr", title: "Left to right" },
+          { value: "rtl", title: "Right to left" },
+        ],
+        dynamicTitle: true,
+      },
+    },
     theme: {
       description: "Macaw UI theme",
       defaultValue: "defaultLight",
@@ -59,33 +73,36 @@ const preview: Preview = {
               <IntlProvider locale="en" onError={() => {}}>
                 {/* @ts-expect-error legacy types  */}
                 <LegacyThemeProvider overrides={themeOverrides} palettes={paletteOverrides}>
-                  <MacawThemeProvider defaultTheme={theme}>
-                    <ThemeSync theme={theme}>
-                      <DevModeProvider>
-                        <SavebarRefProvider>
-                          <PaginatorContext.Provider
-                            value={{
-                              hasNextPage: false,
-                              hasPreviousPage: false,
-                              paginatorType: "link",
-                              nextHref: undefined,
-                              prevHref: undefined,
-                            }}
-                          >
-                            <div
-                              style={{
-                                backgroundColor: vars.colors.background.default1,
-                                color: vars.colors.text.default1,
-                                minHeight: "100vh",
+                  {/* Only the layout turns around: the texts stay English. */}
+                  <TextDirectionProvider locale={context.globals.direction === "rtl" ? "fa" : "en"}>
+                    <MacawThemeProvider defaultTheme={theme}>
+                      <ThemeSync theme={theme}>
+                        <DevModeProvider>
+                          <SavebarRefProvider>
+                            <PaginatorContext.Provider
+                              value={{
+                                hasNextPage: false,
+                                hasPreviousPage: false,
+                                paginatorType: "link",
+                                nextHref: undefined,
+                                prevHref: undefined,
                               }}
                             >
-                              <Story />
-                            </div>
-                          </PaginatorContext.Provider>
-                        </SavebarRefProvider>
-                      </DevModeProvider>
-                    </ThemeSync>
-                  </MacawThemeProvider>
+                              <div
+                                style={{
+                                  backgroundColor: vars.colors.background.default1,
+                                  color: vars.colors.text.default1,
+                                  minHeight: "100vh",
+                                }}
+                              >
+                                <Story />
+                              </div>
+                            </PaginatorContext.Provider>
+                          </SavebarRefProvider>
+                        </DevModeProvider>
+                      </ThemeSync>
+                    </MacawThemeProvider>
+                  </TextDirectionProvider>
                 </LegacyThemeProvider>
               </IntlProvider>
             </LocaleContext.Provider>

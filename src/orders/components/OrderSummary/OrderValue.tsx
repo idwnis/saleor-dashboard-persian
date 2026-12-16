@@ -283,10 +283,9 @@ const cornerIcon = (
     __width="6px"
     __height="8px"
     __borderBottomWidth="1.5px"
-    __borderLeftWidth="1.5px"
     __position="relative"
     __top="-2px"
-    style={{ marginInlineEnd: "4px" }}
+    style={{ marginInlineEnd: "4px", borderInlineStartWidth: "1.5px" }}
   />
 );
 

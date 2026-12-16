@@ -1,5 +1,6 @@
 import { DashboardCard } from "@dashboard/components/Card";
 import EventTime from "@dashboard/components/EventTime/EventTime";
+import { getPageSide } from "@dashboard/components/Locale/textDirection";
 import Money from "@dashboard/components/Money";
 import { type OrderDetailsGrantRefundFragment, TransactionActionEnum } from "@dashboard/graphql";
 import { EventStatus } from "@dashboard/orders/components/OrderTransaction/components/TransactionEvents/components/EventStatus";
@@ -71,7 +72,7 @@ export const OrderTransactionTiles = ({ transactions, control }: OrderTransactio
                           <TileHeader transaction={transaction} isDisabled />
                         </Box>
                       </Tooltip.Trigger>
-                      <Tooltip.Content side="left">
+                      <Tooltip.Content side={getPageSide("left")}>
                         <FormattedMessage {...transactionRefundTilesMessages.disabledTransaction} />
                       </Tooltip.Content>
                     </Tooltip>

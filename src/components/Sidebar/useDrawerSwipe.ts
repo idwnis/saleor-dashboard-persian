@@ -1,3 +1,4 @@
+import { isPageRtl } from "@dashboard/components/Locale/textDirection";
 import { type PointerEvent, useCallback, useRef } from "react";
 
 import { getDrawerOffset, getSwipeAxis, shouldDismissDrawer, type SwipeAxis } from "./drawerSwipe";
@@ -44,12 +45,16 @@ const getOverlay = (panel: HTMLElement): HTMLElement | null => {
 const transitionFor = (durationMs: number): string =>
   `transform ${durationMs}ms ${EASING}, opacity ${durationMs}ms ${EASING}`;
 
+// The drawer closes towards its own edge: the left one, or the right one in right-to-left. Offsets
+// are always negative towards that edge.
+const getCloseDirection = (): 1 | -1 => (isPageRtl() ? -1 : 1);
+
 const moveDrawer = (panel: HTMLElement, offset: number, transition = "none"): void => {
   const overlay = getOverlay(panel);
   const progress = panel.offsetWidth > 0 ? Math.min(1, -offset / panel.offsetWidth) : 0;
 
   panel.style.transition = transition;
-  panel.style.transform = offset === 0 ? "" : `translateX(${offset}px)`;
+  panel.style.transform = offset === 0 ? "" : `translateX(${offset * getCloseDirection()}px)`;
 
   if (overlay) {
     overlay.style.transition = transition;
@@ -58,7 +63,7 @@ const moveDrawer = (panel: HTMLElement, offset: number, transition = "none"): vo
 };
 
 /**
- * Drags the drawer panel with a leftward touch swipe and slides it out on dismiss. The panel is
+ * Drags the drawer panel with a touch swipe towards its edge and slides it out on dismiss. The panel is
  * moved through its style directly, so following the finger does not re-render the navigation.
  */
 export const useDrawerSwipe = ({
@@ -112,7 +117,7 @@ export const useDrawerSwipe = ({
       return;
     }
 
-    const dx = event.clientX - current.startX;
+    const dx = (event.clientX - current.startX) * getCloseDirection();
 
     if (current.axis === null) {
       current.axis = getSwipeAxis({ dx, dy: event.clientY - current.startY });
@@ -135,7 +140,7 @@ export const useDrawerSwipe = ({
     const elapsed = event.timeStamp - current.lastTime;
 
     if (elapsed > 0) {
-      current.velocity = (event.clientX - current.lastX) / elapsed;
+      current.velocity = ((event.clientX - current.lastX) * getCloseDirection()) / elapsed;
     }
 
     current.lastX = event.clientX;
