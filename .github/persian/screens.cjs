@@ -1,0 +1,227 @@
+/**
+ * Opens the main dashboard screens in Persian, saves a screenshot of each, and checks that the
+ * right-to-left layout is the mirror image of the left-to-right one: for every element, the
+ * left padding, margin and border in one direction must equal the right one in the other.
+ *
+ * Fails when a screen does not load or throws. Mirroring differences are listed, not failed.
+ */
+const fs = require("node:fs");
+const { chromium } = require("playwright");
+
+const APP = "http://localhost:9001";
+const API = "http://localhost:8000/graphql/";
+const OUT = "persian-screens";
+// The demo superuser `populatedb --createsuperuser` creates in the throwaway Saleor.
+const EMAIL = "admin@example.com";
+const PASSWORD = "admin";
+
+const gql = async (query, token) => {
+  const response = await fetch(API, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({ query }),
+  });
+  const { data, errors } = await response.json();
+
+  if (errors) console.log("API:", JSON.stringify(errors.map(e => e.message)));
+
+  return data;
+};
+
+const measure = () => {
+  const style = document.createElement("style");
+
+  style.textContent = "*{transition:none!important;animation:none!important}";
+  document.head.append(style);
+
+  const elements = [...document.querySelectorAll("body *")].filter(
+    e => e instanceof HTMLElement && e.offsetWidth && !e.closest('[dir="ltr"]'),
+  );
+  const read = () =>
+    elements.map(e => {
+      const s = getComputedStyle(e);
+
+      return [
+        s.paddingLeft,
+        s.paddingRight,
+        s.marginLeft,
+        s.marginRight,
+        s.borderLeftWidth,
+        s.borderRightWidth,
+      ].map(parseFloat);
+    });
+  const rtl = read();
+
+  document.documentElement.dir = "ltr";
+
+  const ltr = read();
+
+  document.documentElement.dir = "rtl";
+
+  const differences = new Set();
+
+  elements.forEach((e, i) => {
+    ["padding", "margin", "border"].forEach((name, n) => {
+      const k = n * 2;
+
+      if (Math.abs(rtl[i][k] - ltr[i][k + 1]) > 1 || Math.abs(rtl[i][k + 1] - ltr[i][k]) > 1) {
+        const classes = String(e.className)
+          .split(" ")
+          .filter(c => !/^_[a-z0-9]+s[a-z0-9]{1,3}$/.test(c))
+          .slice(0, 3)
+          .join(".");
+
+        differences.add(
+          `${name} ${e.tagName}.${classes} ltr(${ltr[i][k]},${ltr[i][k + 1]}) rtl(${rtl[i][k]},${rtl[i][k + 1]})`,
+        );
+      }
+    });
+  });
+
+  return {
+    elements: elements.length,
+    direction: document.documentElement.dir,
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+    differences: [...differences],
+    english: [
+      ...new Set(
+        elements
+          .filter(
+            e => !e.children.length && /^[A-Z][a-z]+( [a-z]+)+[.!?…]*$/.test(e.textContent.trim()),
+          )
+          .map(e => e.textContent.trim()),
+      ),
+    ].slice(0, 8),
+  };
+};
+
+const main = async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+
+  const { tokenCreate } = await gql(
+    `mutation{tokenCreate(email:"${EMAIL}",password:"${PASSWORD}"){token errors{message}}}`,
+  );
+  const first = "(first:1){edges{node{id}}}";
+  const ids = await gql(
+    `{products${first} categories${first} collections${first} pages${first} attributes${first}
+      productTypes${first} pageTypes${first} orders${first} customers${first} vouchers${first}
+      promotions${first} menus${first} warehouses${first} shippingZones${first} channels{id}}`,
+    tokenCreate.token,
+  );
+  const id = key =>
+    encodeURIComponent(ids[key]?.edges?.[0]?.node.id ?? ids[key]?.[0]?.id ?? "none");
+
+  const screens = {
+    home: "/",
+    products: "/products",
+    product: `/products/${id("products")}`,
+    categories: "/categories",
+    category: `/categories/${id("categories")}`,
+    collections: "/collections",
+    collection: `/collections/${id("collections")}`,
+    "gift-cards": "/gift-cards",
+    orders: "/orders",
+    order: `/orders/${id("orders")}`,
+    drafts: "/orders/drafts",
+    "order-settings": "/orders/settings",
+    customers: "/customers",
+    customer: `/customers/${id("customers")}`,
+    vouchers: "/discounts/vouchers",
+    voucher: `/discounts/vouchers/${id("vouchers")}`,
+    "voucher-new": "/discounts/vouchers/add",
+    promotions: "/discounts/sales",
+    promotion: `/discounts/sales/${id("promotions")}`,
+    models: "/models",
+    model: `/models/${id("pages")}`,
+    "model-types": "/model-types",
+    "model-type": `/model-types/${id("pageTypes")}`,
+    structures: "/structures",
+    structure: `/structures/${id("menus")}`,
+    attributes: "/attributes",
+    attribute: `/attributes/${id("attributes")}`,
+    "product-types": "/product-types",
+    "product-type": `/product-types/${id("productTypes")}`,
+    settings: "/configuration",
+    channels: "/channels",
+    channel: `/channels/${id("channels")}`,
+    shipping: "/shipping",
+    "shipping-zone": `/shipping/${id("shippingZones")}`,
+    warehouses: "/warehouses",
+    warehouse: `/warehouses/${id("warehouses")}`,
+    staff: "/staff",
+    permissions: "/permission-groups",
+    "site-settings": "/site-settings",
+    taxes: "/taxes/channels",
+    translations: "/translations",
+    extensions: "/extensions/installed",
+    explore: "/extensions/explore",
+  };
+
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  let errors = [];
+
+  page.on("pageerror", e => errors.push(String(e).slice(0, 200)));
+  await page.goto(APP);
+  await page.waitForSelector("input[name=email]");
+  await page.screenshot({ path: `${OUT}/login.png` });
+  await page.fill("input[name=email]", EMAIL);
+  await page.fill("input[name=password]", PASSWORD);
+  await page.click("[data-test-id=submit]");
+  await page.waitForSelector("input[name=password]", { state: "detached" });
+  await page.waitForTimeout(3000);
+
+  const byDifference = {};
+  const failed = [];
+
+  for (const [name, path] of Object.entries(screens)) {
+    errors = [];
+
+    try {
+      await page.goto(APP + path);
+      await page.waitForFunction(() => document.querySelectorAll("body *").length > 130);
+      await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `${OUT}/${name}.png` });
+    } catch (e) {
+      errors.push(`did not load: ${String(e).split("\n")[0]}`);
+      await page.screenshot({ path: `${OUT}/${name}.png` }).catch(() => {});
+    }
+
+    const result = await page.evaluate(measure);
+
+    console.log(
+      `${errors.length ? "FAIL" : "ok  "} ${name} elements=${result.elements} overflow=${result.overflow}`,
+      result.english.length ? `| English: ${result.english.join(" / ")}` : "",
+      errors.length ? `| ${[...new Set(errors)].join(" | ")}` : "",
+    );
+
+    if (errors.length) failed.push(name);
+
+    for (const difference of result.differences) (byDifference[difference] ??= []).push(name);
+  }
+
+  console.log("\nNOT MIRRORED");
+
+  for (const [difference, names] of Object.entries(byDifference)) {
+    console.log(
+      `${difference} <- ${names.length > 4 ? `${names.length} screens` : names.join(", ")}`,
+    );
+  }
+
+  await browser.close();
+
+  if (failed.length) {
+    console.log(`\nFailed: ${failed.join(", ")}`);
+    process.exitCode = 1;
+  }
+};
+
+main().catch(e => {
+  console.error(e);
+  process.exitCode = 1;
+});
