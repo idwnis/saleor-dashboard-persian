@@ -179,7 +179,7 @@ const ItemsCard = ({
                 <TableRowLink key={id}>
                   <TableCellAvatar
                     thumbnail={thumbnail?.url}
-                    style={{ width: productNameCellWidth, paddingLeft: vars.spacing[8] }}
+                    style={{ width: productNameCellWidth, paddingInlineStart: vars.spacing[8] }}
                   >
                     {productName || <Skeleton />}
                   </TableCellAvatar>

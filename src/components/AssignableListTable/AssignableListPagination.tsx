@@ -1,7 +1,7 @@
 import { PaginationButtons } from "@dashboard/components/PaginationButtons/PaginationButtons";
 import { usePaginatorContext } from "@dashboard/hooks/usePaginator";
 import { Box, type BoxProps, Select, Text } from "@saleor/macaw-ui-next";
-import { type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import { FormattedMessage } from "react-intl";
 
 import styles from "./AssignableListPagination.module.css";
@@ -54,9 +54,9 @@ interface AssignableListPaginationProps {
 
 const getPaddingLeftProps = (
   paddingLeft: number | string,
-): Pick<BoxProps, "paddingLeft"> | { __paddingLeft: string } => {
+): Pick<BoxProps, "paddingLeft"> | { style: CSSProperties } => {
   if (typeof paddingLeft === "string") {
-    return { __paddingLeft: paddingLeft };
+    return { style: { paddingInlineStart: paddingLeft } };
   }
 
   return { paddingLeft: paddingLeft as BoxProps["paddingLeft"] };

@@ -1,3 +1,4 @@
+import { isPageRtl } from "@dashboard/components/Locale/textDirection";
 import {
   type DragEndEvent,
   type DragMoveEvent,
@@ -58,7 +59,8 @@ export const useSortableHandlers = <T extends DataTypePlaceholder>({
     document.body.style.setProperty("cursor", "grabbing");
   };
   const handleDragMove = ({ delta }: DragMoveEvent) => {
-    setOffsetLeft(delta.x);
+    // Right-to-left trees indent towards the left, so dragging left goes deeper.
+    setOffsetLeft(isPageRtl() ? -delta.x : delta.x);
   };
   const handleDragOver = ({ over }: DragOverEvent) => {
     setOverId(over?.id ?? null);

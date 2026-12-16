@@ -1,4 +1,4 @@
-import { jssPreset, StylesProvider } from "@material-ui/core/styles";
+import { jssPreset, StylesProvider, type Theme, ThemeProvider } from "@material-ui/core/styles";
 import { create } from "jss";
 import rtl from "jss-rtl";
 import { type ReactNode, useEffect } from "react";
@@ -11,6 +11,8 @@ import { getTextDirection } from "./textDirection";
 const rtlJss = create({ plugins: [...jssPreset().plugins, rtl()] });
 // Own cache so sheets built left-to-right are not reused after switching to a right-to-left language.
 const rtlSheetsManager = new Map();
+// Material-UI tells the JSS plugin not to mirror a sheet unless the theme itself is right-to-left.
+const toRtlTheme = (theme: Theme): Theme => ({ ...theme, direction: "rtl" });
 
 interface TextDirectionProviderProps {
   locale: string;
@@ -29,7 +31,7 @@ export const TextDirectionProvider = ({ locale, children }: TextDirectionProvide
   if (direction === "rtl") {
     return (
       <StylesProvider jss={rtlJss} sheetsManager={rtlSheetsManager}>
-        {children}
+        <ThemeProvider theme={toRtlTheme}>{children}</ThemeProvider>
       </StylesProvider>
     );
   }

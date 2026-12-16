@@ -174,7 +174,12 @@ export const OrderFulfillmentCard = (props: OrderFulfillmentCardProps) => {
         }
       />
       {(fulfillment.reason || fulfillment.reasonReference) && (
-        <Box __paddingLeft="3.2rem" paddingTop={0} paddingBottom={4} backgroundColor="default2">
+        <Box
+          style={{ paddingInlineStart: "3.2rem" }}
+          paddingTop={0}
+          paddingBottom={4}
+          backgroundColor="default2"
+        >
           <ReasonDisplay
             reasonReference={fulfillment.reasonReference?.title}
             reason={fulfillment.reason}

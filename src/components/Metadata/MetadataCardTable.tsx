@@ -60,7 +60,7 @@ export const MetadataCardTable = ({
                 inModal
                   ? undefined
                   : {
-                      paddingLeft: pageHorizontalPadding,
+                      paddingInlineStart: pageHorizontalPadding,
                     }
               }
             >
@@ -117,7 +117,7 @@ export const MetadataCardTable = ({
                   inModal
                     ? undefined
                     : {
-                        paddingRight: pageHorizontalPadding,
+                        paddingInlineEnd: pageHorizontalPadding,
                       }
                 }
               >
@@ -153,7 +153,7 @@ export const MetadataCardTable = ({
   const pageTableHead = (
     <TableHead>
       <TableRowLink>
-        <TableCell style={{ paddingLeft: pageHorizontalPadding }}>
+        <TableCell style={{ paddingInlineStart: pageHorizontalPadding }}>
           <Text size={2} color="default2">
             <FormattedMessage
               id="nudPsY"
@@ -162,7 +162,7 @@ export const MetadataCardTable = ({
             />
           </Text>
         </TableCell>
-        <TableCell style={{ paddingLeft: vars.spacing[8] }}>
+        <TableCell style={{ paddingInlineStart: vars.spacing[8] }}>
           <Text size={2} color="default2">
             <FormattedMessage
               id="LkuDEb"
@@ -175,7 +175,7 @@ export const MetadataCardTable = ({
           <TableCell
             style={{
               textAlign: "end",
-              paddingRight: pageHorizontalPadding,
+              paddingInlineEnd: pageHorizontalPadding,
             }}
           >
             <Text size={2} color="default2">

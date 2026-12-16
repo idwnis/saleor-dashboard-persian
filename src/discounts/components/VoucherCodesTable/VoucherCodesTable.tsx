@@ -103,7 +103,7 @@ export const VoucherCodesTable = ({
             <Skeleton __width="1rem" __height="1rem" />
             <Skeleton __width="3.5rem" __height="0.875rem" />
             <Skeleton __width="3.5rem" __height="0.875rem" />
-            <Box __marginLeft="auto">
+            <Box style={{ marginInlineStart: "auto" }}>
               <Skeleton __width="3rem" __height="0.875rem" />
             </Box>
           </Box>

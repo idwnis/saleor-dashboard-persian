@@ -341,7 +341,7 @@ export const TimelineEvent = (props: TimelineEventProps) => {
               </Box>
               <Accordion.Content>
                 <Box
-                  __marginLeft="48px"
+                  style={{ marginInlineStart: "48px" }}
                   marginTop={3}
                   paddingY={3}
                   paddingX={4}

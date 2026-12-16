@@ -286,7 +286,7 @@ const cornerIcon = (
     __borderLeftWidth="1.5px"
     __position="relative"
     __top="-2px"
-    __marginRight="4px"
+    style={{ marginInlineEnd: "4px" }}
   />
 );
 

@@ -751,7 +751,7 @@ const BulkPublishToChannelDialogContent = ({
                     size={2}
                     color="default2"
                     data-test-id="bulk-publish-review-product-count"
-                    __marginRight="auto"
+                    style={{ marginInlineEnd: "auto" }}
                   >
                     <FormattedMessage
                       {...messages.reviewCardSubtitle}

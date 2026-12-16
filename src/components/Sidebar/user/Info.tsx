@@ -15,7 +15,9 @@ export const UserInfo = ({ collapsed = false }: { collapsed?: boolean }) => {
       gap={3}
       paddingX={3}
       // Centers the 32px avatar on the menu icon axis, where the collapsed rail centers it.
-      __paddingLeft={collapsed ? undefined : "calc(var(--sidebar-icon-axis, 30px) - 16px)"}
+      style={{
+        paddingInlineStart: collapsed ? undefined : "calc(var(--sidebar-icon-axis, 30px) - 16px)",
+      }}
       alignItems="center"
       borderTopWidth={1}
       borderColor="default1"

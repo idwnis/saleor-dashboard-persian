@@ -38,7 +38,7 @@ const PresetSeparator = () => (
     height="px"
     marginY={1}
     __backgroundColor={vars.colors.border.default1}
-    __marginLeft={-4}
+    style={{ marginInlineStart: -4 }}
     __width={getSeparatorWidth("4px")}
   />
 );

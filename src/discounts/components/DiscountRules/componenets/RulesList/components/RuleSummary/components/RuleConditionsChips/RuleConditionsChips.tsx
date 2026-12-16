@@ -38,7 +38,7 @@ export const RuleConditionsChips = ({ rule, currencySymbol }: RuleChipsProps) =>
                 <React.Fragment key={item.entityId ?? item.value}>
                   <ConditionItemLink item={item} />
                   {showComma && (
-                    <Text size={2} color="default2" __marginLeft="-4px">
+                    <Text size={2} color="default2" style={{ marginInlineStart: "-4px" }}>
                       ,
                     </Text>
                   )}

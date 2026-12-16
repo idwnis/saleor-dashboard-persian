@@ -107,7 +107,7 @@ export const ShippingZoneRateItem = ({
                   )}
             </Text>
           )}
-          <Box display="flex" gap={1} alignItems="center" __marginRight="-8px">
+          <Box display="flex" gap={1} alignItems="center" style={{ marginInlineEnd: "-8px" }}>
             {getRateTranslationHref && (
               <Button
                 disabled={disabled}

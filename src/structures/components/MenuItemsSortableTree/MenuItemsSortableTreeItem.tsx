@@ -43,7 +43,7 @@ export const MenuItemsSortableTreeItem = ({
   return (
     <Box
       ref={wrapperRef}
-      __marginLeft={`${indentationWidth * depth}px`}
+      style={{ marginInlineStart: `${indentationWidth * depth}px` }}
       __marginBottom="-1px"
       {...(clone && {
         __pointerEvents: "none",
