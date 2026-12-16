@@ -5,8 +5,10 @@
  *
  * Fails when a screen does not load or throws. Mirroring differences are listed, not failed.
  */
-const fs = require("node:fs");
-const { chromium } = require("playwright");
+import fs from "node:fs";
+import process from "node:process";
+
+import { chromium } from "playwright";
 
 const APP = "http://localhost:9001";
 const API = "http://localhost:8000/graphql/";
@@ -177,6 +179,7 @@ const main = async () => {
 
   const byDifference = {};
   const failed = [];
+  let layers = 0;
 
   for (const [name, path] of Object.entries(screens)) {
     errors = [];
@@ -203,8 +206,66 @@ const main = async () => {
     if (errors.length) failed.push(name);
 
     for (const difference of result.differences) (byDifference[difference] ??= []).push(name);
+
+    // Press every button of the page and look at each dialog, menu or list that opens.
+    const pressed = new Set();
+
+    for (let n = 0; n < 25; n++) {
+      const LAYER =
+        '[role="dialog"],[role="menu"],[role="listbox"],[role="presentation"] [role="document"]';
+
+      try {
+        if (n === 0 || (await page.locator(LAYER).count()) || !page.url().endsWith(path)) {
+          await page.goto(APP + path);
+          await page.waitForFunction(() => document.querySelectorAll("body *").length > 130);
+          await page.waitForTimeout(1800);
+        }
+
+        const buttons = page.locator('main button:visible:enabled, main [role="combobox"]:visible');
+        const count = await buttons.count();
+        let button = null;
+
+        for (let i = 0; i < count && !button; i++) {
+          const key = await buttons
+            .nth(i)
+            .evaluate(
+              e =>
+                `${e.dataset.testId ?? ""}|${e.getAttribute("aria-label") ?? ""}|${e.textContent.trim().slice(0, 40)}`,
+            );
+
+          if (!pressed.has(key)) {
+            pressed.add(key);
+            button = buttons.nth(i);
+          }
+        }
+
+        if (!button) break;
+
+        errors = [];
+        await button.click({ timeout: 3000 });
+        await page.waitForTimeout(900);
+
+        if (await page.locator(LAYER).count()) {
+          const file = `${name}--${pressed.size}`;
+          const layer = await page.evaluate(measure);
+
+          layers++;
+          await page.screenshot({ path: `${OUT}/${file}.jpg`, type: "jpeg", quality: 70 });
+          for (const d of layer.differences) (byDifference[d] ??= []).push(file);
+          if (errors.length) {
+            console.log(`FAIL ${file} ${[...new Set(errors)].join(" | ")}`);
+            failed.push(file);
+          }
+        }
+      } catch (e) {
+        console.log(
+          `skip ${name} button ${pressed.size}: ${String(e).split("\n")[0].slice(0, 120)}`,
+        );
+      }
+    }
   }
 
+  console.log(`\nDIALOGS AND MENUS ${layers}`);
   console.log("\nNOT MIRRORED");
 
   for (const [difference, names] of Object.entries(byDifference)) {
