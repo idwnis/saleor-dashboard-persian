@@ -12,7 +12,10 @@ import { chromium } from "playwright";
 
 const APP = "http://localhost:9001";
 const API = "http://localhost:8000/graphql/";
-const OUT = "persian-screens";
+// PHONE=1 opens the same screens at phone size and lists everything that does not fit.
+const PHONE = Boolean(process.env.PHONE);
+const OUT = PHONE ? "persian-phone" : "persian-screens";
+const MAX_BUTTONS = PHONE ? 10 : 25;
 // The demo superuser `populatedb --createsuperuser` creates in the throwaway Saleor.
 const EMAIL = "admin@example.com";
 const PASSWORD = "admin";
@@ -100,6 +103,49 @@ const measure = () => {
   };
 };
 
+/** Visible elements that stick out of the screen and cannot be scrolled to. */
+const findCutOff = () => {
+  const found = new Set();
+
+  for (const e of document.querySelectorAll("body *")) {
+    const r = e.getBoundingClientRect();
+
+    if (r.width < 4 || r.height < 4 || (r.left >= -3 && r.right <= window.innerWidth + 3)) continue;
+    if (e.closest(".dvn-scroller, svg *, [aria-hidden=true]")) continue;
+
+    let parent = e.parentElement;
+    let canScroll = false;
+    let inside = false;
+
+    while (parent) {
+      const p = parent.getBoundingClientRect();
+
+      if (/auto|scroll/.test(getComputedStyle(parent).overflowX)) canScroll = true;
+      // Only name the outermost element that sticks out.
+      if (p.width > 4 && (p.left < -3 || p.right > window.innerWidth + 3)) inside = true;
+      parent = parent.parentElement;
+    }
+
+    if (canScroll || inside) continue;
+
+    const style = getComputedStyle(e);
+
+    if (style.visibility === "hidden" || style.opacity === "0") continue;
+
+    found.add(
+      `${e.tagName}${e.dataset.testId ? `[${e.dataset.testId}]` : ""}.${String(e.className)
+        .split(" ")
+        .filter(c => !/^_[a-z0-9]+s[a-z0-9]{1,5}$/.test(c))
+        .slice(0, 2)
+        .join(
+          ".",
+        )} ${Math.round(r.left)}..${Math.round(r.right)} "${e.textContent.trim().slice(0, 40)}"`,
+    );
+  }
+
+  return [...found].slice(0, 6);
+};
+
 const main = async () => {
   fs.mkdirSync(OUT, { recursive: true });
 
@@ -163,7 +209,10 @@ const main = async () => {
   };
 
   const browser = await chromium.launch();
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const context = await browser.newContext({
+    viewport: PHONE ? { width: 375, height: 812 } : { width: 1440, height: 900 },
+    hasTouch: PHONE,
+  });
   const page = await context.newPage();
   let errors = [];
 
@@ -195,7 +244,10 @@ const main = async () => {
       await page.screenshot({ path: `${OUT}/${name}.png` }).catch(() => {});
     }
 
+    const cutOff = PHONE ? await page.evaluate(findCutOff) : [];
     const result = await page.evaluate(measure);
+
+    for (const item of cutOff) console.log(`CUT OFF ${name}: ${item}`);
 
     console.log(
       `${errors.length ? "FAIL" : "ok  "} ${name} elements=${result.elements} overflow=${result.overflow}`,
@@ -210,7 +262,7 @@ const main = async () => {
     // Press every button of the page and look at each dialog, menu or list that opens.
     const pressed = new Set();
 
-    for (let n = 0; n < 25; n++) {
+    for (let n = 0; n < MAX_BUTTONS; n++) {
       const LAYER =
         '[role="dialog"],[role="menu"],[role="listbox"],[role="presentation"] [role="document"]';
 
@@ -247,7 +299,10 @@ const main = async () => {
 
         if (await page.locator(LAYER).count()) {
           const file = `${name}--${pressed.size}`;
+          const layerCutOff = PHONE ? await page.evaluate(findCutOff) : [];
           const layer = await page.evaluate(measure);
+
+          for (const item of layerCutOff) console.log(`CUT OFF ${file}: ${item}`);
 
           layers++;
           await page.screenshot({ path: `${OUT}/${file}.jpg`, type: "jpeg", quality: 70 });
