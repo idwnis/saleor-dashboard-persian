@@ -1,10 +1,10 @@
 <div align="center">
 
-# Saleor Dashboard – Persian & RTL
+# Persian Dashboard for Saleor
 
-### پنل مدیریت فروشگاه Saleor با زبان فارسی و چیدمان راست‌به‌چپ
+### پنل مدیریت فارسی و راست‌به‌چپ برای فروشگاه‌های Saleor
 
-**The [Saleor](https://github.com/saleor/saleor) admin panel, fully translated into Persian (Farsi), laid out right to left, and usable on a phone.**
+**An admin panel for [Saleor](https://github.com/saleor/saleor) stores, made for Persian: every message translated, every screen laid out right to left, and usable on a phone.**
 
 [![React 18](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
@@ -12,27 +12,22 @@
 [![Persian: 5,113/5,113 messages](https://img.shields.io/badge/Persian-5%2C113%2F5%2C113_messages-239F40)](locale/fa.json)
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-blue)](LICENSE)
 
-[English](#english) · [فارسی](#فارسی) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Known limits](#known-limits)
+[Features](#features) · [فارسی](#فارسی) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Known limits](#known-limits)
 
 <img src="docs/persian/products.png" alt="Product list in Persian, with the menu and the table laid out right to left" width="100%" />
 
 </div>
 
-> [!NOTE]
-> This is an unofficial community fork of [saleor/saleor-dashboard](https://github.com/saleor/saleor-dashboard). It is not made or endorsed by Saleor Commerce. The original project's documentation is kept in [README.upstream.md](README.upstream.md).
+## Features
 
-<a id="english"></a>
+- **Fully Persian.** All 5,113 messages are translated, including errors, hints and empty pages.
+- **Right to left everywhere.** The sidebar, tables, forms, dialogs, menus, arrows and icons are all mirrored.
+- **Works on phones.** Pages, filters, forms and dialogs fit a small screen.
+- **Persian dates.** Dates in tables use the Persian calendar, for example ۲۴ آذر ۱۴۰۵.
+- **A proper Persian font.** [Vazirmatn](https://github.com/rastikerdar/vazirmatn) for Persian text, mixed cleanly with Inter for Latin text.
+- **Everything a Saleor store needs.** Products, orders, customers, discounts, shipping, taxes, translations and extensions.
 
-## What this fork adds
-
-|                       | Original dashboard                               | This fork                                                                                      |
-| --------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| **Persian messages**  | 1,113 of 5,113                                   | All 5,113                                                                                      |
-| **Layout in Persian** | Left-to-right                                    | Right-to-left: sidebar, tables, forms, dialogs, menus, arrows and icons                        |
-| **Phones**            | Some lists, filters and forms run off the screen | Pages, filters, forms and dialogs fit the screen                                               |
-| **Persian font**      | None                                             | [Vazirmatn](https://github.com/rastikerdar/vazirmatn), mixed cleanly with Inter for Latin text |
-
-Arabic gets the mirrored layout too. Left-to-right languages keep their original layout.
+Staff can also switch to Arabic, which is laid out right to left too, or to English and other left-to-right languages.
 
 ## Screenshots
 
@@ -103,11 +98,9 @@ The dashboard is styled in several ways, and each one needs its own way of mirro
 
 [`persianFont.ts`](src/components/Locale/persianFont.ts) registers Vazirmatn for Persian characters only, so browsers download it only when Persian text appears. Translations are in [`locale/fa.json`](locale/fa.json).
 
-To see every change, [compare this fork with the original](https://github.com/saleor/saleor-dashboard/compare/main...idwnis:saleor-dashboard-persian:main).
-
 ## Known limits
 
-- **Date pickers use the Western calendar.** Dates shown in tables do use the Persian calendar, for example ۲۴ آذر ۱۴۰۵.
+- **Date pickers use the Western calendar**, unlike the dates in tables.
 - **Some numbers use Latin digits**, such as order numbers.
 - **Rare forms were not checked.** 43 main screens are opened in Persian in a real browser, at desktop and phone size, together with the dialogs and menus their buttons open. Forms that need special data or several steps are not covered. If something looks wrong, please [report it](https://github.com/idwnis/saleor-dashboard-persian/issues).
 
@@ -123,7 +116,7 @@ Better Persian wording, RTL fixes and bug reports are all welcome in [issues](ht
 
 ## فارسی
 
-این پروژه نسخهٔ فارسی و راست‌به‌چپ پنل مدیریت [Saleor](https://github.com/saleor/saleor) است. در نسخهٔ اصلی فقط بخشی از متن‌ها ترجمه شده بود؛ اینجا هر ۵۱۱۳ پیام فارسی شده‌اند.
+این پروژه یک پنل مدیریت فارسی و راست‌به‌چپ برای فروشگاه‌هایی است که با [Saleor](https://github.com/saleor/saleor) ساخته شده‌اند. هر ۵۱۱۳ پیام پنل به فارسی ترجمه شده و همهٔ صفحه‌ها برای خواندن از راست به چپ چیده شده‌اند.
 
 ### امکانات
 
@@ -174,6 +167,6 @@ LOCALE_CODE=FA
 
 ## License and credits
 
-The dashboard is built by [Saleor Commerce](https://github.com/saleor) and released under the [BSD 3-Clause License](LICENSE). This fork keeps the same license.
+This is an independent project. It is built on [Saleor Dashboard](https://github.com/saleor/saleor-dashboard) by Saleor Commerce, whose code is released under the [BSD 3-Clause License](LICENSE), and it uses the same license. The original documentation is kept in [README.upstream.md](README.upstream.md).
 
-Persian text is set in [Vazirmatn](https://github.com/rastikerdar/vazirmatn) by Saber Rastikerdar. Saleor is a trademark of its owner, used here only to say where the project comes from.
+Persian text is set in [Vazirmatn](https://github.com/rastikerdar/vazirmatn) by Saber Rastikerdar. Saleor is a trademark of its owner. This project is not made or endorsed by Saleor Commerce.
