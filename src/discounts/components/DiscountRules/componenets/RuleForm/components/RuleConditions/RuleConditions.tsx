@@ -85,8 +85,10 @@ export const RuleConditions = ({
         gap={2}
         __maxHeight="300px"
         overflowY="auto"
-        __paddingRight="var(--mu-spacing-2)"
-        __marginRight="calc(-1 * var(--mu-spacing-2))"
+        style={{
+          paddingInlineEnd: "var(--mu-spacing-2)",
+          marginInlineEnd: "calc(-1 * var(--mu-spacing-2))",
+        }}
       >
         {fields.map((condition, conditionIndex) => (
           <RuleConditionRow

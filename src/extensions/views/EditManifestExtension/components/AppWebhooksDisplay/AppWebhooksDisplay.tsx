@@ -81,7 +81,7 @@ export const AppWebhooksDisplay = ({ appId, ...boxProps }: AppWebhooksDisplayPro
     return (
       <Wrapper {...boxProps}>
         <Accordion
-          __marginLeft="-24px"
+          style={{ marginInlineStart: "-24px" }}
           __width="calc(100% + 48px)"
           type="multiple"
           defaultValue={alertsWithDeliveriesIds}

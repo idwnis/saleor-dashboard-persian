@@ -1,3 +1,4 @@
+import { isPageRtl } from "@dashboard/components/Locale/textDirection";
 import {
   closestCorners,
   type DroppableContainer,
@@ -29,6 +30,12 @@ export const sortableTreeKeyboardCoordinates: <T extends DataTypePlaceholder>(
       context: { active, over, collisionRect, droppableRects, droppableContainers },
     },
   ) => {
+    // Right-to-left trees indent towards the left: the left arrow goes deeper, the right one out.
+    const isRtl = isPageRtl();
+    const indentation = isRtl ? -indentationWidth : indentationWidth;
+    const outKey = isRtl ? KeyboardCode.Right : KeyboardCode.Left;
+    const deeperKey = isRtl ? KeyboardCode.Left : KeyboardCode.Right;
+
     if (directions.includes(event.code)) {
       if (!active || !collisionRect) {
         return;
@@ -50,20 +57,20 @@ export const sortableTreeKeyboardCoordinates: <T extends DataTypePlaceholder>(
         );
 
         switch (event.code) {
-          case KeyboardCode.Left:
+          case outKey:
             if (depth > minDepth) {
               return {
                 ...currentCoordinates,
-                x: currentCoordinates.x - indentationWidth,
+                x: currentCoordinates.x - indentation,
               };
             }
 
             break;
-          case KeyboardCode.Right:
+          case deeperKey:
             if (depth < maxDepth) {
               return {
                 ...currentCoordinates,
-                x: currentCoordinates.x + indentationWidth,
+                x: currentCoordinates.x + indentation,
               };
             }
 
@@ -138,7 +145,7 @@ export const sortableTreeKeyboardCoordinates: <T extends DataTypePlaceholder>(
             const modifier = isBelow ? 1 : -1;
             const offset = 0;
             const newCoordinates = {
-              x: newRect.left + depth * indentationWidth,
+              x: newRect.left + depth * indentation,
               y: newRect.top + modifier * offset,
             };
 

@@ -110,7 +110,9 @@ export const Root = ({
         <ContextualLine
           gridColumn="8"
           // The subtitle should be aligned with the title, not back button
-          __marginLeft={href ? `calc(var(--mu-spacing-12) + var(--mu-spacing-1))` : 0}
+          style={{
+            marginInlineStart: href ? `calc(var(--mu-spacing-12) + var(--mu-spacing-1))` : 0,
+          }}
           __marginTop={href ? "-0.6rem" : 0}
         >
           {subtitle}
