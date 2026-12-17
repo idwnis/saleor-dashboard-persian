@@ -537,3 +537,20 @@ describe("AllRipplesModal", () => {
     expect(mockOnChange).toHaveBeenCalledWith(false);
   });
 });
+
+describe("getRipplesSortedAndGroupedByMonths in Persian", () => {
+  it("groups by Jalali month and shows Jalali dates", () => {
+    // Arrange
+    const ripples: Ripple[] = [
+      createMockRipple("ripple1", new Date(2024, 0, 15)), // 25 Dey 1402
+      createMockRipple("ripple2", new Date(2024, 0, 25)), // 5 Bahman 1402
+    ];
+
+    // Act
+    const result = getRipplesSortedAndGroupedByMonths(ripples, "fa");
+
+    // Assert
+    expect(Object.keys(result)).toEqual(["بهمن ۱۴۰۲", "دی ۱۴۰۲"]);
+    expect(result["دی ۱۴۰۲"][0].dateDisplay).toBe("دی ۱۴۰۲");
+  });
+});

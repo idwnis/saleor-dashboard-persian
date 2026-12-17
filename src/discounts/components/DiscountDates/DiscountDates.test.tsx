@@ -1,7 +1,9 @@
 import { type VoucherScheduleDateData } from "@dashboard/discounts/components/VoucherChannelAvailabilityCard/getVoucherSchedulePhase";
 import { DiscountErrorCode, type DiscountErrorFragment } from "@dashboard/graphql";
+import { jalaliTextBoxes, PersianWrapper } from "@test/persianWrapper";
 import Wrapper from "@test/wrapper";
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 
 import { DiscountDates } from "./DiscountDates";
 import { getDefaultEndDateAfterStart } from "./getDefaultEndDateAfterStart";
@@ -111,5 +113,59 @@ describe("DiscountDates", () => {
 
     // Assert
     expect(onIncompleteFieldsChange).toHaveBeenCalledWith(["startTime"]);
+  });
+
+  describe("in Persian", () => {
+    it("shows Jalali dates and sends the Gregorian one", async () => {
+      // Arrange
+      const onChange = jest.fn();
+      const seen: Array<{ name: string; value: string }> = [];
+
+      onChange.mockImplementation(({ target }: { target: { name: string; value: string } }) =>
+        seen.push({ name: target.name, value: target.value }),
+      );
+      render(
+        <DiscountDates data={data} disabled={false} errors={[]} onChange={onChange} unwrapped />,
+        { wrapper: PersianWrapper },
+      );
+
+      const [startDate, endDate] = jalaliTextBoxes();
+
+      // Act
+      await userEvent.clear(startDate);
+      await userEvent.type(startDate, "1405/10/01");
+
+      // Assert
+      expect(endDate).toHaveValue("۱۴۰۹/۱۱/۱۱");
+      expect(seen[seen.length - 1]).toEqual({ name: "startDate", value: "2026-12-22" });
+    });
+
+    it("reports a half-typed Jalali date as incomplete when it loses focus", async () => {
+      // Arrange
+      const onIncompleteFieldsChange = jest.fn();
+
+      render(
+        <DiscountDates
+          data={data}
+          disabled={false}
+          errors={[]}
+          incompleteFields={[]}
+          onIncompleteFieldsChange={onIncompleteFieldsChange}
+          onChange={jest.fn()}
+          unwrapped
+        />,
+        { wrapper: PersianWrapper },
+      );
+
+      const endDate = jalaliTextBoxes()[1];
+
+      // Act
+      await userEvent.clear(endDate);
+      await userEvent.type(endDate, "1409/11");
+      await userEvent.tab();
+
+      // Assert
+      expect(onIncompleteFieldsChange).toHaveBeenCalledWith(["endDate"]);
+    });
   });
 });

@@ -1,4 +1,5 @@
 import { DashboardCard } from "@dashboard/components/Card";
+import { DateInput, type DateInputEvent } from "@dashboard/components/JalaliDate/DateInput";
 import { commonMessages } from "@dashboard/intl";
 import { getFormErrors } from "@dashboard/utils/errors";
 import { type CommonError, getCommonFormFieldErrorMessage } from "@dashboard/utils/errors/common";
@@ -66,7 +67,7 @@ const DiscountDatesFields = <ErrorCode,>({
     helperText: getCommonFormFieldErrorMessage(apiError, intl) || formError?.message,
   });
 
-  const trackIncompleteInput = (target: HTMLInputElement): void => {
+  const trackIncompleteInput = (target: DateInputEvent["currentTarget"]): void => {
     if (!onIncompleteFieldsChange) {
       return;
     }
@@ -78,17 +79,19 @@ const DiscountDatesFields = <ErrorCode,>({
     }
   };
 
-  const handleInputChange = (event: ChangeEvent<HTMLInputElement>): void => {
-    onChange(event);
+  // Date fields report a DateInputEvent (in Persian, not the browser's event); callers read only
+  // target.name and target.value. The browser's time inputs' events fit DateInputEvent too.
+  const handleInputChange = (event: DateInputEvent): void => {
+    onChange(event as ChangeEvent<any>);
     trackIncompleteInput(event.currentTarget);
   };
 
   // Typing into an empty input fires no change event until the value is complete, so
   // a partly filled input is also caught when it loses focus.
-  const handleInputBlur = (event: FocusEvent<HTMLInputElement>): void => {
+  const handleInputBlur = (event: DateInputEvent): void => {
     // Track first, so validation on blur sees whether the input is partly typed.
     trackIncompleteInput(event.currentTarget);
-    onBlur?.(event);
+    onBlur?.(event as FocusEvent<any>);
   };
 
   const dateRowClassName = stacked ? styles.dateRowStacked : styles.dateRow;
@@ -144,7 +147,7 @@ const DiscountDatesFields = <ErrorCode,>({
     <Box className={styles.root}>
       <Box className={dateRowClassName}>
         <Box className={styles.field}>
-          <Input
+          <DateInput
             data-test-id="start-date-input"
             disabled={disabled}
             {...getFieldFeedback(apiErrors.startDate, formErrors?.startDate)}
@@ -192,7 +195,7 @@ const DiscountDatesFields = <ErrorCode,>({
       {data.hasEndDate && (
         <Box className={dateRowClassName}>
           <Box className={styles.field}>
-            <Input
+            <DateInput
               data-test-id="end-date-input"
               disabled={disabled}
               {...getFieldFeedback(apiErrors.endDate, formErrors?.endDate)}

@@ -1,0 +1,45 @@
+.anchor {
+  width: 100%;
+  min-width: 0;
+}
+
+.content {
+  z-index: 10;
+  border: 1px solid var(--mu-colors-border-default1);
+  border-radius: var(--mu-border-radius-4);
+  background: var(--mu-colors-background-default1);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+.dateTime {
+  display: flex;
+  gap: var(--mu-spacing-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.dateTime > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Phones: the calendar sits at the bottom of the screen, full width. */
+@media (max-width: 599px) {
+  :global([data-radix-popper-content-wrapper]):has(> .content) {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .content {
+    width: 100%;
+    border-radius: var(--mu-border-radius-4) var(--mu-border-radius-4) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .content > * {
+    width: 100%;
+  }
+}

@@ -2,13 +2,14 @@ import {
   DetailSettingNestedField,
   DetailSettingToggleRow,
 } from "@dashboard/components/DetailSettingToggleRow/DetailSettingToggleRow";
+import { DateInput } from "@dashboard/components/JalaliDate/DateInput";
 import { MicrocopyLink } from "@dashboard/components/MicrocopyLink";
 import { settingsHashes } from "@dashboard/configuration/settingsCatalog/hashes";
 import { getGiftCardErrorMessage } from "@dashboard/giftCards/GiftCardUpdate/messages";
 import useGiftCardUpdateForm from "@dashboard/giftCards/GiftCardUpdate/providers/GiftCardUpdateFormProvider/hooks/useGiftCardUpdateForm";
 import { giftCardSettingsUrl } from "@dashboard/giftCards/urls";
 import useStateFromProps from "@dashboard/hooks/useStateFromProps";
-import { Box, Input, Text } from "@saleor/macaw-ui-next";
+import { Box, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { giftCardExpirySelectMessages as messages } from "./messages";
@@ -67,7 +68,7 @@ export const GiftCardUpdateExpirySelect = (): React.ReactNode => {
             <FormattedMessage {...messages.expiryDateFieldLabel} />
           </Text>
           <Box width="100%" __maxWidth="22rem">
-            <Input
+            <DateInput
               type="date"
               name="expiryDate"
               value={expiryDate ?? ""}

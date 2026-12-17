@@ -1,4 +1,5 @@
 import { AttributeBooleanControl } from "@dashboard/components/Attributes/AttributeBooleanControl";
+import { DateInput } from "@dashboard/components/JalaliDate/DateInput";
 import { AttributeInputTypeEnum, type VariantAttributeFragment } from "@dashboard/graphql";
 import { Box, DynamicCombobox, Input, type Option, Text } from "@saleor/macaw-ui-next";
 import { type ReactNode, useMemo, useState } from "react";
@@ -142,7 +143,7 @@ const AttributeInput = ({
   // DATE - date input
   if (inputType === AttributeInputTypeEnum.DATE) {
     return (
-      <Input
+      <DateInput
         size="small"
         type="date"
         value={value[0] ?? ""}
@@ -154,7 +155,7 @@ const AttributeInput = ({
   // DATE_TIME - datetime-local input
   if (inputType === AttributeInputTypeEnum.DATE_TIME) {
     return (
-      <Input
+      <DateInput
         size="small"
         type="datetime-local"
         value={value[0] ?? ""}

@@ -1,3 +1,4 @@
+import { DateInput } from "@dashboard/components/JalaliDate/DateInput";
 import Link from "@dashboard/components/Link";
 import { commonMessages } from "@dashboard/intl";
 import { DOCS_ULRS } from "@dashboard/links";
@@ -261,13 +262,14 @@ export const AutomaticallyCompleteCheckoutsFields = ({
         ) : null}
         <Box paddingTop={3} display="flex" flexDirection="column" gap={2}>
           <Box display="flex" gap={4}>
-            <Input
+            <DateInput
               type="date"
               name="automaticCompletionCutOffDate"
               data-test-id="automatic-completion-cutoff-date-input"
               label={intl.formatMessage(commonMessages.date)}
               value={cutOffDate}
-              onChange={onCutOffDateChange}
+              // In Persian the field reports a DateInputEvent; the form reads only name and value.
+              onChange={event => onCutOffDateChange(event as ChangeEvent<HTMLInputElement>)}
               disabled={disabled}
               width="100%"
               min={minCutoffDate}

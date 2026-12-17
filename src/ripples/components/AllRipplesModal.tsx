@@ -1,10 +1,12 @@
 import githubLogo from "@assets/images/github-logo.svg";
 import { Link } from "@dashboard/components/Link";
+import { Locale } from "@dashboard/components/Locale/Locale";
 import { isPageRtl } from "@dashboard/components/Locale/textDirection";
 import { DashboardModal } from "@dashboard/components/Modal";
 import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { useFeedbackSurvey } from "@dashboard/components/Sidebar/user/useFeedbackSurvey";
 import { usePulsePromotionLink } from "@dashboard/home/usePulsePromotionLink";
+import useLocale from "@dashboard/hooks/useLocale";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { PULSE_DOCS_URL } from "@dashboard/links";
 import { getStatusColor, type PillStatusType } from "@dashboard/misc";
@@ -58,15 +60,29 @@ interface RippleEntry {
   dateDisplay: string;
 }
 
+// Persian uses the Persian calendar for months and dates; other languages keep the browser's own.
+// Written as «دی ۱۴۰۲»: Intl puts the year first for month and year in Persian.
+const persianMonthParts = new Intl.DateTimeFormat("fa", { month: "long", year: "numeric" });
+
+const formatPersianMonth = (date: Date): string => {
+  const parts = persianMonthParts.formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes): string =>
+    parts.find(item => item.type === type)?.value ?? "";
+
+  return `${part("month")} ${part("year")}`;
+};
+
 export const getRipplesSortedAndGroupedByMonths = (
   ripples: Ripple[],
+  locale?: string,
 ): Record<string, RippleEntry[]> =>
   ripples
     .sort((r1, r2) => r2.dateAdded.getTime() - r1.dateAdded.getTime())
     .reduce<Record<string, RippleEntry[]>>((acc, ripple) => {
+      const isPersian = locale === Locale.FA;
       const logYear = ripple.dateAdded.getFullYear();
       const logMonth = ripple.dateAdded.toLocaleString("default", { month: "long" });
-      const monthKey = `${logYear} ${logMonth}`;
+      const monthKey = isPersian ? formatPersianMonth(ripple.dateAdded) : `${logYear} ${logMonth}`;
 
       if (!acc[monthKey]) {
         acc[monthKey] = [];
@@ -74,10 +90,12 @@ export const getRipplesSortedAndGroupedByMonths = (
 
       acc[monthKey].push({
         ripple,
-        dateDisplay: ripple.dateAdded.toLocaleDateString("default", {
-          month: "short",
-          year: "numeric",
-        }),
+        dateDisplay: isPersian
+          ? formatPersianMonth(ripple.dateAdded)
+          : ripple.dateAdded.toLocaleDateString("default", {
+              month: "short",
+              year: "numeric",
+            }),
       });
 
       return acc;
@@ -377,14 +395,15 @@ interface AllRipplesModalProps {
 
 export const AllRipplesModal = ({ open, onChange }: AllRipplesModalProps) => {
   const intl = useIntl();
+  const { locale } = useLocale();
   const { hideAllRipples, setManuallyHidden } = useRippleStorage();
   const { trackEvent } = useAnalytics();
   const { canOpenSurvey, openSurvey } = useFeedbackSurvey("feature_request");
   const wasOpen = useRef(false);
 
   const flattenedRipples = useMemo(
-    () => Object.values(getRipplesSortedAndGroupedByMonths(allRipples)).flat(),
-    [],
+    () => Object.values(getRipplesSortedAndGroupedByMonths(allRipples, locale)).flat(),
+    [locale],
   );
 
   const lastUpdatedDate = useMemo(() => {
@@ -392,12 +411,12 @@ export const AllRipplesModal = ({ open, onChange }: AllRipplesModalProps) => {
       ripple.dateAdded > latest.dateAdded ? ripple : latest,
     );
 
-    return latestRipple.dateAdded.toLocaleDateString("default", {
+    return latestRipple.dateAdded.toLocaleDateString(locale === Locale.FA ? locale : "default", {
       month: "long",
       day: "numeric",
       year: "numeric",
     });
-  }, []);
+  }, [locale]);
 
   useEffect(
     function trackRipplesModalOpen() {

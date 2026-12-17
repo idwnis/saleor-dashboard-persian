@@ -1,6 +1,7 @@
 // @ts-strict-ignore
+import { DateInput } from "@dashboard/components/JalaliDate/DateInput";
 import { commonMessages } from "@dashboard/intl";
-import { Box, Input, Text } from "@saleor/macaw-ui-next";
+import { Box, Text } from "@saleor/macaw-ui-next";
 import moment from "moment";
 import type * as React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -103,7 +104,7 @@ export const DateTimeTimezoneField = ({
   return (
     <>
       <Box display="flex" gap={4} width="100%">
-        <Input
+        <DateInput
           width={fullWidth ? "100%" : undefined}
           size="small"
           marginRight={3}

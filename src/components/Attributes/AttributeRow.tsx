@@ -16,6 +16,7 @@ import { CountPill, countPillFromNumber } from "@dashboard/components/CountPill/
 import { DetailGroupBox } from "@dashboard/components/DetailGroupBox/DetailGroupBox";
 import FileUploadField from "@dashboard/components/FileUploadField/FileUploadField";
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
+import { DateInput } from "@dashboard/components/JalaliDate/DateInput";
 import RichTextEditor from "@dashboard/components/RichTextEditor/RichTextEditor";
 import { RichTextEditorClamp } from "@dashboard/components/RichTextEditor/RichTextEditorClamp";
 import { Title2 } from "@dashboard/components/Title2/Title2";
@@ -450,7 +451,7 @@ const AttributeRow = ({
     case AttributeInputTypeEnum.DATE:
       return (
         <BasicAttributeRow label={attribute.label} {...labelProps}>
-          <Input
+          <DateInput
             width="100%"
             disabled={disabled}
             error={!!error}

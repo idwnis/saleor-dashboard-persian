@@ -1,5 +1,7 @@
+import { jalaliTextBoxes, PersianWrapper } from "@test/persianWrapper";
 import Wrapper from "@test/wrapper";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 
 import { FilterEventEmitter } from "./EventEmitter";
 import { RightOperator } from "./RightOperator";
@@ -122,5 +124,66 @@ describe("RightOperator", () => {
       "data-range-size",
       "datetime",
     );
+  });
+
+  describe("in Persian", () => {
+    it("filters by a Jalali date, sending the Gregorian one", async () => {
+      // Arrange
+      const emitter = new FilterEventEmitter();
+      const changeRightOperator = jest.spyOn(emitter, "changeRightOperator");
+
+      render(
+        <RightOperator
+          index={0}
+          selected={{
+            value: "",
+            conditionValue: { label: "lower", value: "input-1", type: "date" },
+          }}
+          emitter={emitter}
+          error={false}
+          helperText=""
+          disabled={false}
+          layout="panel"
+        />,
+        { wrapper: PersianWrapper },
+      );
+
+      // Act
+      await userEvent.type(jalaliTextBoxes()[0], "1405/10/01");
+
+      // Assert
+      expect(changeRightOperator).toHaveBeenLastCalledWith(0, "2026-12-22");
+    });
+
+    it("filters by a Jalali date range", async () => {
+      // Arrange
+      const emitter = new FilterEventEmitter();
+      const changeRightOperator = jest.spyOn(emitter, "changeRightOperator");
+
+      render(
+        <RightOperator
+          index={0}
+          selected={{
+            value: ["2026-12-01", ""],
+            conditionValue: { ...rangeCondition, type: "date.range" },
+          }}
+          emitter={emitter}
+          error={false}
+          helperText=""
+          disabled={false}
+          layout="panel"
+        />,
+        { wrapper: PersianWrapper },
+      );
+
+      const [from, to] = jalaliTextBoxes();
+
+      // Act
+      await userEvent.type(to, "1405/09/26");
+
+      // Assert
+      expect(from).toHaveValue("۱۴۰۵/۰۹/۱۰");
+      expect(changeRightOperator).toHaveBeenLastCalledWith(0, ["2026-12-01", "2026-12-17"]);
+    });
   });
 });

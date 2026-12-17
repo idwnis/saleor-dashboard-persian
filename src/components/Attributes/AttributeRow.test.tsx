@@ -1,6 +1,7 @@
 import { MockedProvider } from "@apollo/client/testing";
 import { AttributeInputTypeEnum, MeasurementUnitsEnum } from "@dashboard/graphql";
 import { type RichTextGetters } from "@dashboard/utils/richText/useMultipleRichText";
+import { jalaliTextBoxes, PersianWrapper } from "@test/persianWrapper";
 import { render as rtlRender, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ReactElement, useState } from "react";
@@ -123,5 +124,36 @@ describe("AttributeRow", () => {
     // Assert
     expect(input).toHaveProperty("value", "5901234123457");
     expect(onChange).toHaveBeenLastCalledWith("numeric-attribute-id", "5901234123457");
+  });
+});
+
+describe("AttributeRow date in Persian", () => {
+  it("shows a Jalali date and saves the Gregorian one", async () => {
+    // Arrange
+    const onChange = jest.fn();
+    const dateAttribute: AttributeInput = {
+      data: {
+        inputType: AttributeInputTypeEnum.DATE,
+        isRequired: false,
+        selectedValues: [],
+        values: [],
+      },
+      id: "date-attribute-id",
+      label: "Release date",
+      value: ["2026-12-17"],
+    };
+
+    rtlRender(<AttributeRow {...defaultProps} attribute={dateAttribute} onChange={onChange} />, {
+      wrapper: PersianWrapper,
+    });
+
+    const field = jalaliTextBoxes()[0];
+
+    // Act
+    await userEvent.clear(field);
+    await userEvent.type(field, "1405/10/01");
+
+    // Assert
+    expect(onChange).toHaveBeenLastCalledWith("date-attribute-id", "2026-12-22");
   });
 });
