@@ -1,6 +1,7 @@
 // @ts-strict-ignore
 import { type AttributeFieldError } from "@dashboard/components/Attributes/types";
 import { getErrorMessage } from "@dashboard/components/Attributes/utils";
+import { DateInput } from "@dashboard/components/JalaliDate/DateInput";
 import { commonMessages } from "@dashboard/intl";
 import { joinDateTime, splitDateTime } from "@dashboard/misc";
 import { Box, Input } from "@saleor/macaw-ui-next";
@@ -20,7 +21,7 @@ export const DateTimeField = ({ disabled, error, name, onChange, value }: DateTi
 
   return (
     <Box display="flex" gap={0.5}>
-      <Input
+      <DateInput
         width="100%"
         size="small"
         disabled={disabled}

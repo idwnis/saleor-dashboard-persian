@@ -1,3 +1,4 @@
+import { DateInput } from "@dashboard/components/JalaliDate/DateInput";
 import { SimpleRadioGroupField } from "@dashboard/components/SimpleRadioGroupField";
 import TimePeriodField from "@dashboard/giftCards/components/TimePeriodField/TimePeriodField";
 import {
@@ -9,7 +10,7 @@ import { getExpiryPeriodTerminationDate } from "@dashboard/giftCards/GiftCardCre
 import { getGiftCardErrorMessage } from "@dashboard/giftCards/GiftCardUpdate/messages";
 import { useCurrentDate } from "@dashboard/hooks/useCurrentDate";
 import { type FormChange } from "@dashboard/hooks/useForm";
-import { Box, Checkbox, Input, Text } from "@saleor/macaw-ui-next";
+import { Box, Checkbox, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage, type MessageDescriptor, useIntl } from "react-intl";
 
 import { giftCardCreateExpirySelectMessages as messages } from "./messages";
@@ -80,7 +81,7 @@ const GiftCardCreateExpirySelect = ({
           />
 
           {expiryType === "EXPIRY_DATE" ? (
-            <Input
+            <DateInput
               error={!!errors?.expiryDate}
               helperText={getGiftCardErrorMessage(errors?.expiryDate, intl)}
               label={intl.formatMessage(messages.expiryDateLabel)}

@@ -1,3 +1,5 @@
+import { DateInput } from "@dashboard/components/JalaliDate/DateInput";
+import { DateRangeInput } from "@dashboard/components/JalaliDate/DateRangeInput";
 import {
   DynamicCombobox,
   DynamicMultiselect,
@@ -343,7 +345,7 @@ export const RightOperator = ({
 
   if (isDate(selected)) {
     return (
-      <Input
+      <DateInput
         {...inlineControlProps}
         data-test-id={`right-${index}`}
         type="date"
@@ -360,7 +362,7 @@ export const RightOperator = ({
 
   if (isDateTime(selected)) {
     return (
-      <Input
+      <DateInput
         {...inlineControlProps}
         data-test-id={`right-${index}`}
         type="datetime-local"
@@ -378,7 +380,7 @@ export const RightOperator = ({
   if (isDateRange(selected)) {
     return (
       <RangeInputWrapper inline compact="date">
-        <RangeInput
+        <DateRangeInput
           {...getInlineControlProps(layout, { fillWidth: false })}
           data-test-id={`right-${index}`}
           value={selected.value}
@@ -397,7 +399,7 @@ export const RightOperator = ({
   if (isDateTimeRange(selected)) {
     return (
       <RangeInputWrapper inline compact="datetime">
-        <RangeInput
+        <DateRangeInput
           {...getInlineControlProps(layout, { fillWidth: false })}
           data-test-id={`right-${index}`}
           value={selected.value}
