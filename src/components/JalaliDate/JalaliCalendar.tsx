@@ -9,6 +9,7 @@ import {
   addJalaliDays,
   addJalaliMonths,
   compareJalali,
+  formatJalaliLong,
   type JalaliDate,
   jalaliMonthLength,
   jalaliMonthName,
@@ -44,9 +45,6 @@ const weekdayNames = Array.from({ length: 7 }, (_, index) => {
 });
 
 const FRIDAY = 6;
-
-export const dayLabel = ({ year, month, day }: JalaliDate): string =>
-  toPersianDigits(`${day} ${jalaliMonthName(month)} ${year}`);
 
 const isSameDay = (a: JalaliDate | null | undefined, b: JalaliDate): boolean =>
   !!a && compareJalali(a, b) === 0;
@@ -108,11 +106,14 @@ export const JalaliCalendar = ({
 
   const [shouldFocusDay, setShouldFocusDay] = useState(true);
 
-  useEffect(() => {
-    if (shouldFocusDay) {
-      dayRefs.current.get(keyOf(focused))?.focus();
-    }
-  }, [focused, shouldFocusDay]);
+  useEffect(
+    function focusDayAfterMove() {
+      if (shouldFocusDay) {
+        dayRefs.current.get(keyOf(focused))?.focus();
+      }
+    },
+    [focused, shouldFocusDay],
+  );
 
   const moveTo = (date: JalaliDate, focusDay: boolean): void => {
     setShouldFocusDay(focusDay);
@@ -204,8 +205,8 @@ export const JalaliCalendar = ({
           </tr>
         </thead>
         <tbody>
-          {weeks.map(week => (
-            <tr key={keyOf(week.find(Boolean) ?? view)}>
+          {weeks.map((week, weekIndex) => (
+            <tr key={`week-${weekIndex}`}>
               {week.map((date, index) => {
                 if (!date) {
                   return <td key={`empty-${index}`} role="gridcell" />;
@@ -232,7 +233,7 @@ export const JalaliCalendar = ({
                         selected && styles.selected,
                       )}
                       tabIndex={isSameDay(focused, date) ? 0 : -1}
-                      aria-label={dayLabel(date)}
+                      aria-label={formatJalaliLong(date)}
                       aria-current={isToday ? "date" : undefined}
                       disabled={isOutside(date)}
                       onClick={() => onSelect(date)}

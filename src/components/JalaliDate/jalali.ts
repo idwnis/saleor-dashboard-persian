@@ -154,6 +154,10 @@ export const parseJalaliText = (text: string): JalaliDate | null => {
 export const formatJalaliText = ({ year, month, day }: JalaliDate): string =>
   toPersianDigits(`${pad(year, 4)}/${pad(month, 2)}/${pad(day, 2)}`);
 
+/** For example «۲۶ آذر ۱۴۰۵». */
+export const formatJalaliLong = ({ year, month, day }: JalaliDate): string =>
+  toPersianDigits(`${day} ${jalaliMonthName(month)} ${year}`);
+
 export const jalaliMonthName = (month: number): string => {
   // The 10th of each month of 1405, a year whose months are all known.
   const time = toUtc({ year: 1405, month, day: 10 });
