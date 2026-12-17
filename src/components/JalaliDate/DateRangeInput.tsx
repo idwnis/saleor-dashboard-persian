@@ -5,7 +5,7 @@ import { RangeInput, type RangeInputProps } from "@saleor/macaw-ui-next";
 import { JalaliDateInput } from "./JalaliDateInput";
 import { JalaliDateTimeInput } from "./JalaliDateTimeInput";
 
-export type DateRangeInputProps = Omit<RangeInputProps, "type"> & {
+type DateRangeInputProps = Omit<RangeInputProps, "type"> & {
   type: "date" | "datetime-local";
   "data-test-id"?: string;
 };
