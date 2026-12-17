@@ -6,7 +6,7 @@ import { type DateInputEvent } from "./dateInputEvent";
 import { JalaliDateInput } from "./JalaliDateInput";
 import { JalaliDateTimeInput } from "./JalaliDateTimeInput";
 
-export type { DateInputEvent, DateInputTarget } from "./dateInputEvent";
+export type { DateInputEvent } from "./dateInputEvent";
 
 export type DateInputProps = Omit<
   InputProps,
