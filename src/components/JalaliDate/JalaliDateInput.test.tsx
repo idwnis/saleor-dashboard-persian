@@ -137,6 +137,18 @@ describe("DateInput in Persian", () => {
     expect(screen.getByText("Enter a date such as 1405/09/26")).toBeInTheDocument();
   });
 
+  it("rewrites a typed date with Persian digits when the field is left", async () => {
+    // Arrange
+    renderIn(Locale.FA, <DateInput type="date" value="" onChange={jest.fn()} />);
+
+    // Act
+    await userEvent.type(textBox(), "1405-9-20");
+    await userEvent.tab();
+
+    // Assert
+    expect(textBox()).toHaveValue("۱۴۰۵/۰۹/۲۰");
+  });
+
   it("does not show the date error while typing", async () => {
     // Arrange
     renderIn(Locale.FA, <DateInput type="date" value="" onChange={jest.fn()} />);

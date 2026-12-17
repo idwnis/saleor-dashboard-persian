@@ -157,6 +157,14 @@ export const JalaliDateInput = ({
             onFocus={() => setFocused(true)}
             onBlur={() => {
               setFocused(false);
+
+              // A whole date typed as 1405-9-20 reads back as ۱۴۰۵/۰۹/۲۰.
+              const typed = parseJalaliText(text);
+
+              if (typed) {
+                setText(formatJalaliText(typed));
+              }
+
               onBlur?.(targetOf(reported.current));
             }}
             endAdornment={
