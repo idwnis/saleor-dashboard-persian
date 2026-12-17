@@ -23,7 +23,7 @@
 - **Fully Persian.** All 5,113 messages are translated, including errors, hints and empty pages.
 - **Right to left everywhere.** The sidebar, tables, forms, dialogs, menus, arrows and icons are all mirrored.
 - **Works on phones.** Pages, filters, forms and dialogs fit a small screen.
-- **Persian dates.** Dates in tables use the Persian calendar, for example ۲۴ آذر ۱۴۰۵.
+- **Persian calendar.** Every date is shown in the Persian (Jalali) calendar, for example ۲۴ آذر ۱۴۰۵. Date fields take a Jalali date, typed as ۱۴۰۵/۰۹/۲۴ or picked from a right-to-left calendar that works by keyboard and on phones, and still send Saleor the usual Gregorian date.
 - **A proper Persian font.** [Vazirmatn](https://github.com/rastikerdar/vazirmatn) for Persian text, mixed cleanly with Inter for Latin text.
 - **Everything a Saleor store needs.** Products, orders, customers, discounts, shipping, taxes, translations and extensions.
 
@@ -100,7 +100,8 @@ The dashboard is styled in several ways, and each one needs its own way of mirro
 
 ## Known limits
 
-- **Date pickers use the Western calendar**, unlike the dates in tables.
+- **Exported files keep Gregorian dates.** CSV and Excel exports are made by the Saleor server.
+- **Time boxes use the browser's own time input**, which may show Latin digits.
 - **Some numbers use Latin digits**, such as order numbers.
 - **Rare forms were not checked.** 43 main screens are opened in Persian in a real browser, at desktop and phone size, together with the dialogs and menus their buttons open. Forms that need special data or several steps are not covered. If something looks wrong, please [report it](https://github.com/idwnis/saleor-dashboard-persian/issues).
 
@@ -123,7 +124,7 @@ Better Persian wording, RTL fixes and bug reports are all welcome in [issues](ht
 - ترجمهٔ کامل پنل مدیریت
 - چیدمان راست‌به‌چپ برای منوی کناری، جدول‌ها، فرم‌ها، پنجره‌ها، دکمه‌ها و آیکن‌ها
 - فونت وزیرمتن برای متن فارسی، در کنار Inter برای متن لاتین
-- نمایش تاریخ شمسی در جدول‌ها
+- تقویم شمسی برای همهٔ تاریخ‌ها: نمایش، تایپ تاریخ (مثل ۱۴۰۵/۰۹/۲۴) و انتخاب از تقویم راست‌به‌چپ، با صفحه‌کلید و روی موبایل
 - نمایش درست صفحه‌ها، فیلترها، فرم‌ها و پنجره‌ها روی موبایل
 
 ### راه‌اندازی
@@ -157,7 +158,8 @@ LOCALE_CODE=FA
 
 ### محدودیت‌ها
 
-- انتخابگر تاریخ هنوز از تقویم میلادی استفاده می‌کند.
+- فایل‌های خروجی CSV و Excel را سرور Saleor می‌سازد و تاریخ‌هایشان میلادی است.
+- کادر ساعت همان کادر خود مرورگر است و ممکن است رقم لاتین نشان دهد.
 - بعضی عددها، مثل شمارهٔ سفارش، با رقم لاتین نمایش داده می‌شوند.
 - فرم‌های کم‌کاربرد که چند مرحله یا دادهٔ خاص لازم دارند بررسی نشده‌اند.
 
