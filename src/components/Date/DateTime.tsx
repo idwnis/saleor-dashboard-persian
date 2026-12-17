@@ -3,7 +3,7 @@ import { Tooltip } from "@saleor/macaw-ui-next";
 import moment from "moment-timezone";
 import ReactMoment from "react-moment";
 
-import { LocaleConsumer } from "../Locale/Locale";
+import { Locale, LocaleConsumer } from "../Locale/Locale";
 import { TimezoneConsumer } from "../Timezone/Timezone";
 
 interface DateTimeProps {
@@ -15,6 +15,15 @@ export const DateTime = ({ date, plain }: DateTimeProps) => {
   const currentDate = useCurrentDate();
 
   const getTitle = (value: string, locale?: string, tz?: string) => {
+    // Moment prints Gregorian dates with Persian month names; Intl uses the Persian calendar.
+    if (locale === Locale.FA) {
+      return new Intl.DateTimeFormat(locale, {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: tz,
+      }).format(new Date(value));
+    }
+
     let date: moment.Moment = locale ? moment(value).locale(locale) : moment(value);
 
     if (tz !== undefined) {

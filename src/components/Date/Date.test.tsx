@@ -1,5 +1,6 @@
 // @ts-strict-ignore
 import { ThemeProvider } from "@saleor/macaw-ui-next";
+import { PersianWrapper } from "@test/persianWrapper";
 import { render, screen } from "@testing-library/react";
 
 import { TimezoneProvider } from "../Timezone/Timezone";
@@ -56,5 +57,17 @@ describe("Date", () => {
     );
     // Assert
     expect(screen.queryByTestId<HTMLTimeElement>("dateTime").dateTime).toEqual(testDate);
+  });
+});
+
+describe("Date in Persian", () => {
+  it("writes the relative date with Persian digits", () => {
+    // Arrange & Act
+    render(<Date date="2018-04-07" />, { wrapper: PersianWrapper });
+
+    // Assert
+    const relative = screen.getByText(/پیش|بعد/);
+
+    expect(relative.textContent).not.toMatch(/[0-9]/);
   });
 });
