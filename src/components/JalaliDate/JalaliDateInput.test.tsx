@@ -149,6 +149,37 @@ describe("DateInput in Persian", () => {
     expect(textBox()).toHaveValue("۱۴۰۵/۰۹/۲۰");
   });
 
+  it("closes the calendar when its button is pressed again", async () => {
+    // Arrange
+    renderIn(Locale.FA, <DateInput type="date" value="2026-12-17" onChange={jest.fn()} />);
+
+    const button = screen.getByRole("button", { name: "Choose a date" });
+
+    await userEvent.click(button);
+
+    // Act
+    await userEvent.click(button);
+
+    // Assert
+    expect(screen.queryByRole("grid")).not.toBeInTheDocument();
+    expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("renders a range with a missing end", () => {
+    // Arrange & Act
+    renderIn(
+      Locale.FA,
+      <DateRangeInput
+        type="date"
+        value={["2026-12-17", undefined] as unknown as [string, string]}
+        onChange={jest.fn()}
+      />,
+    );
+
+    // Assert
+    expect(textBoxes().map(box => box.value)).toEqual(["۱۴۰۵/۰۹/۲۶", ""]);
+  });
+
   it("does not show the date error while typing", async () => {
     // Arrange
     renderIn(Locale.FA, <DateInput type="date" value="" onChange={jest.fn()} />);

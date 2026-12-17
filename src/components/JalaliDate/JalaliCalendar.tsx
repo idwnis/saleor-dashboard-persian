@@ -170,7 +170,19 @@ export const JalaliCalendar = ({
           className={styles.year}
           aria-label={intl.formatMessage(jalaliDateMessages.year)}
           value={view.year}
-          onChange={event => moveTo({ ...focused, year: Number(event.target.value) }, false)}
+          onChange={event => {
+            const year = Number(event.target.value);
+
+            // 30 Esfand is not in every year.
+            moveTo(
+              {
+                ...focused,
+                year,
+                day: Math.min(focused.day, jalaliMonthLength(year, focused.month)),
+              },
+              false,
+            );
+          }}
         >
           {years.map(year => (
             <option key={year} value={year}>

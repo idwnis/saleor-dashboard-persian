@@ -232,4 +232,15 @@ describe("JalaliCalendar", () => {
     // Assert
     expect(screen.queryByRole("button", { name: "Clear" })).not.toBeInTheDocument();
   });
+
+  it("keeps a day to move from after picking a year without that day", async () => {
+    // Arrange: 30 Esfand exists in 1403 but not in 1404.
+    renderCalendar({ value: { year: 1403, month: 12, day: 30 } });
+
+    // Act
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Year" }), "1404");
+
+    // Assert
+    expect(day("۲۹ اسفند ۱۴۰۴")).toHaveAttribute("tabindex", "0");
+  });
 });

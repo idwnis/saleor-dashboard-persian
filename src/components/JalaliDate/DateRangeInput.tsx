@@ -33,7 +33,8 @@ export const DateRangeInput = (props: DateRangeInputProps): React.ReactNode => {
     width,
     "data-test-id": dataTestId,
   } = props;
-  const [from, to] = value;
+  // An end may be missing, as when a URL names only one bound.
+  const [from = "", to = ""] = value;
   const Field = type === "datetime-local" ? JalaliDateTimeInput : JalaliDateInput;
   const shared = { error, helperText, disabled, size, width, "data-test-id": dataTestId };
 
