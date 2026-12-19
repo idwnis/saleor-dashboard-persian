@@ -1,4 +1,5 @@
 import { ButtonLink } from "@dashboard/components/ButtonLink/ButtonLink";
+import { formatToman, isTomanDisplay, TOMAN_LABEL } from "@dashboard/components/Money/toman";
 import { voucherUrl } from "@dashboard/discounts/urls";
 import {
   DiscountValueTypeEnum,
@@ -7,6 +8,7 @@ import {
   type OrderErrorFragment,
   type OrderLinesUpdateFragment,
 } from "@dashboard/graphql";
+import useLocale from "@dashboard/hooks/useLocale";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { buttonMessages } from "@dashboard/intl";
 import { getDeliveryMethodInfo } from "@dashboard/orders/utils/deliveryMethod";
@@ -25,6 +27,7 @@ import { defineMessages, FormattedMessage, type MessageDescriptor, useIntl } fro
 
 import { OrderDiscountModal } from "../OrderDiscountModal/OrderDiscountModal";
 import { type LineDiscountSummaryEntry } from "./getLineDiscountsSummary";
+import { OrderSummaryCurrencyContext } from "./OrderSummaryCurrency";
 import { OrderSummaryListAmount } from "./OrderSummaryListAmount";
 import { OrderSummaryListItem } from "./OrderSummaryListItem";
 import styles from "./OrderValue.module.css";
@@ -307,6 +310,7 @@ export const OrderValue = (props: Props): ReactNode => {
     isEditable = false,
   } = props;
   const intl = useIntl();
+  const { locale } = useLocale();
   const navigate = useNavigator();
   const [discountsExpanded, setDiscountsExpanded] = useState(false);
   const editableProps = isEditable ? (props as BaseProps & EditableProps) : null;
@@ -849,170 +853,192 @@ export const OrderValue = (props: Props): ReactNode => {
   };
 
   return (
-    <Box
-      padding={5}
-      borderRadius={4}
-      borderStyle="solid"
-      borderColor="default1"
-      borderWidth={1}
-      // Grid item in the summary: without this, the nowrap method name widens the card.
-      minWidth={0}
-    >
-      <OrderValueHeader
-        description={intl.formatMessage({
-          defaultMessage: "All lines as ordered by the client.",
-          id: "73SSOz",
-        })}
-      />
-
-      <Box as="ul" display="grid" gap={1} marginTop={4} minWidth={0}>
-        <OrderSummaryListItem
-          amount={orderSubtotal.gross.amount}
-          amountTitle={intl.formatMessage(messages.subtotalTitle)}
-          data-test-id="order-subtotal-line"
-        >
-          {intl.formatMessage({
-            defaultMessage: "Subtotal",
-            id: "L8seEc",
+    <OrderSummaryCurrencyContext.Provider value={orderTotal.gross.currency}>
+      <Box
+        padding={5}
+        borderRadius={4}
+        borderStyle="solid"
+        borderColor="default1"
+        borderWidth={1}
+        // Grid item in the summary: without this, the nowrap method name widens the card.
+        minWidth={0}
+      >
+        <OrderValueHeader
+          description={intl.formatMessage({
+            defaultMessage: "All lines as ordered by the client.",
+            id: "73SSOz",
           })}
-          {undiscountedSubtotal !== orderSubtotal.gross.amount && (
-            <>
-              {" "}
-              <Tooltip>
-                <Tooltip.Trigger>
-                  <Box
-                    as="span"
-                    display="inline-flex"
-                    cursor="pointer"
-                    style={{ verticalAlign: "middle" }}
-                    data-test-id="subtotal-before-discounts"
-                  >
-                    <Info size={12} />
-                  </Box>
-                </Tooltip.Trigger>
-                <Tooltip.Content>
-                  <Tooltip.Arrow />
-                  <Box display="flex" flexDirection="column" gap={2} __maxWidth="min(92vw, 20rem)">
-                    <Text size={3} fontWeight="medium">
-                      {intl.formatMessage(messages.beforeDiscountsTooltipTitle)}
-                    </Text>
-                    <Text size={4} fontWeight="medium">
-                      {intl.formatNumber(undiscountedSubtotal, {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}
-                    </Text>
-                    <Text size={1} color="default2">
-                      {intl.formatMessage(messages.beforeDiscountsTooltipDescription)}
-                    </Text>
-                  </Box>
-                </Tooltip.Content>
-              </Tooltip>
-            </>
-          )}
-        </OrderSummaryListItem>
+        />
 
-        {renderShippingRow()}
-
-        {formErrors.shipping && (
-          <Box>
-            <Text size={2} color="critical1">
-              {getOrderErrorMessage(formErrors.shipping, intl)}
-            </Text>
-          </Box>
-        )}
-
-        {!displayGrossPrices && (
+        <Box as="ul" display="grid" gap={1} marginTop={4} minWidth={0}>
           <OrderSummaryListItem
-            amount={orderTotal.tax.amount}
-            title={intl.formatMessage(messages.netPrices)}
-            amountTitle={intl.formatMessage(messages.taxesTitle)}
+            amount={orderSubtotal.gross.amount}
+            amountTitle={intl.formatMessage(messages.subtotalTitle)}
+            data-test-id="order-subtotal-line"
           >
             {intl.formatMessage({
-              defaultMessage: "Taxes ",
-              id: "HTiAMm",
+              defaultMessage: "Subtotal",
+              id: "L8seEc",
             })}
+            {undiscountedSubtotal !== orderSubtotal.gross.amount && (
+              <>
+                {" "}
+                <Tooltip>
+                  <Tooltip.Trigger>
+                    <Box
+                      as="span"
+                      display="inline-flex"
+                      cursor="pointer"
+                      style={{ verticalAlign: "middle" }}
+                      data-test-id="subtotal-before-discounts"
+                    >
+                      <Info size={12} />
+                    </Box>
+                  </Tooltip.Trigger>
+                  <Tooltip.Content>
+                    <Tooltip.Arrow />
+                    <Box
+                      display="flex"
+                      flexDirection="column"
+                      gap={2}
+                      __maxWidth="min(92vw, 20rem)"
+                    >
+                      <Text size={3} fontWeight="medium">
+                        {intl.formatMessage(messages.beforeDiscountsTooltipTitle)}
+                      </Text>
+                      <Text size={4} fontWeight="medium">
+                        {isTomanDisplay(orderTotal.gross.currency, locale)
+                          ? formatToman(undiscountedSubtotal)
+                          : intl.formatNumber(undiscountedSubtotal, {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })}
+                      </Text>
+                      <Text size={1} color="default2">
+                        {intl.formatMessage(messages.beforeDiscountsTooltipDescription)}
+                      </Text>
+                    </Box>
+                  </Tooltip.Content>
+                </Tooltip>
+              </>
+            )}
           </OrderSummaryListItem>
-        )}
 
-        <Box display="grid" placeItems="end" title={intl.formatMessage(messages.totalTitle)}>
-          <Box
-            borderStyle="solid"
-            borderColor="default1"
-            borderTopWidth={1}
-            borderBottomWidth={0}
-            borderLeftWidth={0}
-            borderRightWidth={0}
-          >
-            {intl.formatMessage(
-              {
-                defaultMessage: "{currency} {totalAmount}",
-                id: "V21v8h",
-              },
-              {
-                currency: (
-                  <Text fontWeight="bold" color="default2" size={3}>
-                    {orderTotal.gross.currency}
-                  </Text>
-                ),
-                totalAmount: (
+          {renderShippingRow()}
+
+          {formErrors.shipping && (
+            <Box>
+              <Text size={2} color="critical1">
+                {getOrderErrorMessage(formErrors.shipping, intl)}
+              </Text>
+            </Box>
+          )}
+
+          {!displayGrossPrices && (
+            <OrderSummaryListItem
+              amount={orderTotal.tax.amount}
+              title={intl.formatMessage(messages.netPrices)}
+              amountTitle={intl.formatMessage(messages.taxesTitle)}
+            >
+              {intl.formatMessage({
+                defaultMessage: "Taxes ",
+                id: "HTiAMm",
+              })}
+            </OrderSummaryListItem>
+          )}
+
+          <Box display="grid" placeItems="end" title={intl.formatMessage(messages.totalTitle)}>
+            <Box
+              borderStyle="solid"
+              borderColor="default1"
+              borderTopWidth={1}
+              borderBottomWidth={0}
+              borderLeftWidth={0}
+              borderRightWidth={0}
+            >
+              {isTomanDisplay(orderTotal.gross.currency, locale) ? (
+                <>
                   <OrderSummaryListAmount
                     amount={orderTotal.gross.amount}
                     fontWeight="bold"
                     data-test-id="order-total"
-                  />
-                ),
-              },
-            )}
+                  />{" "}
+                  <Text fontWeight="bold" color="default2" size={3}>
+                    {TOMAN_LABEL}
+                  </Text>
+                </>
+              ) : (
+                intl.formatMessage(
+                  {
+                    defaultMessage: "{currency} {totalAmount}",
+                    id: "V21v8h",
+                  },
+                  {
+                    currency: (
+                      <Text fontWeight="bold" color="default2" size={3}>
+                        {orderTotal.gross.currency}
+                      </Text>
+                    ),
+                    totalAmount: (
+                      <OrderSummaryListAmount
+                        amount={orderTotal.gross.amount}
+                        fontWeight="bold"
+                        data-test-id="order-total"
+                      />
+                    ),
+                  },
+                )
+              )}
+            </Box>
           </Box>
+
+          {renderDiscountSection()}
+
+          {renderVoucherRow()}
+
+          {displayGrossPrices && (
+            <OrderSummaryListItem
+              amount={orderTotal.tax.amount}
+              title={intl.formatMessage(messages.grossPrices)}
+              amountTitle={intl.formatMessage(messages.taxesTitle)}
+            >
+              {intl.formatMessage({
+                defaultMessage: "Taxes ",
+                id: "HTiAMm",
+              })}
+              <Text color="default2" fontWeight="medium" size={3}>
+                <FormattedMessage id="0pApsp" defaultMessage="(included)" />
+              </Text>
+            </OrderSummaryListItem>
+          )}
+
+          {/* Avoid `{giftCardsAmount && ...}` — React renders falsy number 0 as text. */}
+          {giftCardsAmount != null && giftCardsAmount > 0 && usedGiftCards && (
+            <OrderSummaryListItem
+              amount={-giftCardsAmount}
+              amountTitle={intl.formatMessage(messages.giftCardTitle)}
+            >
+              {intl.formatMessage(
+                {
+                  defaultMessage:
+                    "{usedGiftCards, plural, one {Gift card} other {Gift cards} } {giftCardCodesList}",
+                  id: "5kODlC",
+                },
+                {
+                  usedGiftCards: usedGiftCards.length,
+                  giftCardCodesList: (
+                    <Text fontWeight="medium" color="default2" size={3}>
+                      ({usedGiftCards.map(card => card.last4CodeChars).join(", ")})
+                    </Text>
+                  ),
+                },
+              )}
+            </OrderSummaryListItem>
+          )}
         </Box>
 
-        {renderDiscountSection()}
-
-        {renderVoucherRow()}
-
-        {displayGrossPrices && (
-          <OrderSummaryListItem
-            amount={orderTotal.tax.amount}
-            title={intl.formatMessage(messages.grossPrices)}
-            amountTitle={intl.formatMessage(messages.taxesTitle)}
-          >
-            {intl.formatMessage({
-              defaultMessage: "Taxes ",
-              id: "HTiAMm",
-            })}
-            <Text color="default2" fontWeight="medium" size={3}>
-              <FormattedMessage id="0pApsp" defaultMessage="(included)" />
-            </Text>
-          </OrderSummaryListItem>
-        )}
-
-        {/* Avoid `{giftCardsAmount && ...}` — React renders falsy number 0 as text. */}
-        {giftCardsAmount != null && giftCardsAmount > 0 && usedGiftCards && (
-          <OrderSummaryListItem
-            amount={-giftCardsAmount}
-            amountTitle={intl.formatMessage(messages.giftCardTitle)}
-          >
-            {intl.formatMessage(
-              {
-                defaultMessage:
-                  "{usedGiftCards, plural, one {Gift card} other {Gift cards} } {giftCardCodesList}",
-                id: "5kODlC",
-              },
-              {
-                usedGiftCards: usedGiftCards.length,
-                giftCardCodesList: (
-                  <Text fontWeight="medium" color="default2" size={3}>
-                    ({usedGiftCards.map(card => card.last4CodeChars).join(", ")})
-                  </Text>
-                ),
-              },
-            )}
-          </OrderSummaryListItem>
-        )}
+        {renderOrderDiscountModal()}
       </Box>
-
-      {renderOrderDiscountModal()}
-    </Box>
+    </OrderSummaryCurrencyContext.Provider>
   );
 };

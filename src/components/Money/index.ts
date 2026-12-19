@@ -1,6 +1,8 @@
 import { getCurrencyDecimalPoints } from "@dashboard/components/PriceField/utils";
 import { type IMoney } from "@dashboard/utils/intl";
 
+import { formatToman, formatTomanAmount, formatTomanRange, isTomanDisplay } from "./toman";
+
 export { default } from "./Money";
 export * from "./Money";
 export function subtractMoney(init: IMoney, ...args: IMoney[]): IMoney {
@@ -39,6 +41,18 @@ export const roundMoneyAmount = (amount: number, currency: string): number =>
   roundMoneyByDigits(amount, getCurrencyDecimalPoints(currency));
 
 export const formatMoneyAmount = (money: IMoney, locale: string) => {
+  if (isTomanDisplay(money.currency, locale)) {
+    return formatTomanAmount(money.amount);
+  }
+
+  return formatMoneyAmountForInput(money, locale);
+};
+
+/**
+ * The stored amount, never converted to toman. For values shown inside a price
+ * input, where staff edit the stored (rial) amount.
+ */
+export const formatMoneyAmountForInput = (money: IMoney, locale: string) => {
   try {
     const currencyFractionDigits = new Intl.NumberFormat(locale, {
       style: "currency",
@@ -55,6 +69,10 @@ export const formatMoneyAmount = (money: IMoney, locale: string) => {
 };
 
 export const formatMoney = (money: IMoney, locale: string) => {
+  if (isTomanDisplay(money.currency, locale)) {
+    return formatToman(money.amount);
+  }
+
   try {
     const formattedMoney = Intl.NumberFormat(locale, {
       style: "currency",
@@ -68,6 +86,10 @@ export const formatMoney = (money: IMoney, locale: string) => {
 };
 
 export const formatMoneyRange = (moneyFrom: IMoney, moneyTo: IMoney, locale: string) => {
+  if (isTomanDisplay(moneyFrom.currency, locale)) {
+    return formatTomanRange(moneyFrom.amount, moneyTo.amount);
+  }
+
   try {
     const formattedMoneyRange = Intl.NumberFormat(locale, {
       style: "currency",

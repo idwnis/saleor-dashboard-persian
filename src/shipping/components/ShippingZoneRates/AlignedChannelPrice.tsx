@@ -1,4 +1,5 @@
 import { formatMoneyAmount } from "@dashboard/components/Money";
+import { getCurrencyLabel } from "@dashboard/components/Money/toman";
 import useLocale from "@dashboard/hooks/useLocale";
 import { type IMoney } from "@dashboard/utils/intl";
 import { useMemo } from "react";
@@ -25,7 +26,7 @@ export const AlignedChannelPrice = ({ money }: AlignedChannelPriceProps): React.
 
   return (
     <span className={styles.priceValue} data-test-id="money-value">
-      <span className={styles.currency}>{money.currency}</span>
+      <span className={styles.currency}>{getCurrencyLabel(money.currency, locale)}</span>
       <span className={styles.whole}>{whole}</span>
       <span className={styles.fraction}>{fraction}</span>
     </span>

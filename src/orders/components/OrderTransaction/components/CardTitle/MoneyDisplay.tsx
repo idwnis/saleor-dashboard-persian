@@ -1,4 +1,5 @@
 import { formatMoneyAmount } from "@dashboard/components/Money";
+import { isTomanDisplay, TOMAN_LABEL } from "@dashboard/components/Money/toman";
 import useLocale from "@dashboard/hooks/useLocale";
 import { type IMoney } from "@dashboard/utils/intl";
 import { Box, Text } from "@saleor/macaw-ui-next";
@@ -17,12 +18,21 @@ export const MoneyDisplay = ({ label, money }: MoneyDisplayProps) => {
       <Text size={2} color="default2">
         {label}
       </Text>
-      <Box as="span">
-        <Text size={3}>{money.currency}&nbsp;</Text>
-        <Text size={3} fontWeight="bold">
-          {amount}
-        </Text>
-      </Box>
+      {isTomanDisplay(money.currency, locale) ? (
+        <Box as="span">
+          <Text size={3} fontWeight="bold">
+            {amount}
+          </Text>
+          <Text size={3}>&nbsp;{TOMAN_LABEL}</Text>
+        </Box>
+      ) : (
+        <Box as="span">
+          <Text size={3}>{money.currency}&nbsp;</Text>
+          <Text size={3} fontWeight="bold">
+            {amount}
+          </Text>
+        </Box>
+      )}
     </Box>
   );
 };

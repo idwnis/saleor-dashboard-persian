@@ -8,6 +8,11 @@ import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
 import { DashboardModal } from "@dashboard/components/Modal";
 import { ModalSectionHeader } from "@dashboard/components/Modal/ModalSectionHeader";
 import Money from "@dashboard/components/Money";
+import {
+  formatToman,
+  getPriceInputCurrencyLabel,
+  isTomanDisplay,
+} from "@dashboard/components/Money/toman";
 import { Pill } from "@dashboard/components/Pill/Pill";
 import {
   getCurrencyDecimalPoints,
@@ -442,7 +447,7 @@ export const OrderCaptureDialog = ({
                             }
                             endAdornment={
                               <Text size={2} color="default2" marginRight={2}>
-                                {currency}
+                                {getPriceInputCurrencyLabel(currency, intl.locale)}
                               </Text>
                             }
                           />
@@ -451,10 +456,12 @@ export const OrderCaptureDialog = ({
                           <FormattedMessage
                             {...messages.customAmountMax}
                             values={{
-                              amount: intl.formatNumber(maxCapturable, {
-                                style: "currency",
-                                currency,
-                              }),
+                              amount: isTomanDisplay(currency, intl.locale)
+                                ? formatToman(maxCapturable)
+                                : intl.formatNumber(maxCapturable, {
+                                    style: "currency",
+                                    currency,
+                                  }),
                             }}
                           />
                         </Text>
@@ -520,10 +527,12 @@ export const OrderCaptureDialog = ({
             <FormattedMessage
               {...messages.captureButton}
               values={{
-                amount: intl.formatNumber(selectedAmount, {
-                  style: "currency",
-                  currency,
-                }),
+                amount: isTomanDisplay(currency, intl.locale)
+                  ? formatToman(selectedAmount)
+                  : intl.formatNumber(selectedAmount, {
+                      style: "currency",
+                      currency,
+                    }),
               }}
             />
           </ConfirmButton>

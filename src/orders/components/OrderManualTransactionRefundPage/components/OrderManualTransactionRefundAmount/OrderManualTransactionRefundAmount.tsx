@@ -1,3 +1,5 @@
+import { getPriceInputCurrencyLabel } from "@dashboard/components/Money/toman";
+import useLocale from "@dashboard/hooks/useLocale";
 import { Box, Input, Text } from "@saleor/macaw-ui-next";
 import { Controller, useFormContext } from "react-hook-form";
 import { FormattedMessage } from "react-intl";
@@ -13,6 +15,7 @@ export const OrderManualTransactionRefundAmount = ({
   currency,
 }: OrderManualTransactionRefundAmountProps) => {
   const { control } = useFormContext<ManualRefundForm>();
+  const { locale } = useLocale();
 
   return (
     <Box>
@@ -31,7 +34,7 @@ export const OrderManualTransactionRefundAmount = ({
                 value={value}
                 __width={100}
                 type="number"
-                endAdornment={currency}
+                endAdornment={getPriceInputCurrencyLabel(currency, locale)}
                 onChange={onChange}
                 error={!!error}
               />

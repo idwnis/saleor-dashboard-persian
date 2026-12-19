@@ -1,5 +1,6 @@
 import { type Locale } from "@dashboard/components/Locale/Locale";
 import { formatMoney } from "@dashboard/components/Money";
+import { getCurrencyLabel } from "@dashboard/components/Money/toman";
 import { type CustomCell, type CustomRenderer, GridCellKind } from "@glideapps/glide-data-grid";
 
 import {
@@ -42,7 +43,7 @@ export const moneyDiscountedCellRenderer = (): CustomRenderer<MoneyDiscuntedCell
       locale,
     );
     const isDiscounted = undiscounted !== undefined && undiscounted !== value;
-    const currencyLabel = hasValue ? currency : "-";
+    const currencyLabel = hasValue ? getCurrencyLabel(currency, locale) : "-";
     const undiscountedWidth = isDiscounted
       ? measureSecondaryText(ctx, theme, formattedUndiscounted)
       : 0;

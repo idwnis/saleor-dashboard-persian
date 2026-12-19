@@ -1,3 +1,4 @@
+import { formatToman, isTomanDisplay } from "@dashboard/components/Money/toman";
 import { Select } from "@dashboard/components/Select/Select";
 import { type OrderDetailsFragment } from "@dashboard/graphql";
 import { type ChangeEvent, type FormChange } from "@dashboard/hooks/useForm";
@@ -43,7 +44,7 @@ export const TransactionSelector = ({
         value: transaction.id,
         endAdornment: (
           <Text whiteSpace="nowrap" fontWeight="medium">
-            {amount} {currency}
+            {isTomanDisplay(currency, locale) ? formatToman(amount) : `${amount} ${currency}`}
           </Text>
         ),
       };

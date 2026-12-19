@@ -1,3 +1,5 @@
+import { getPriceInputCurrencyLabel } from "@dashboard/components/Money/toman";
+import useLocale from "@dashboard/hooks/useLocale";
 import { Input, type InputProps } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import { type FocusEvent, useMemo, useState } from "react";
@@ -31,6 +33,7 @@ export const PriceFieldV2 = ({
   ...inputProps
 }: PriceFieldV2Props) => {
   const [isFocused, setIsFocused] = useState(false);
+  const { locale } = useLocale();
   const {
     handleBlur: handlePriceBlur,
     handleChange,
@@ -65,7 +68,7 @@ export const PriceFieldV2 = ({
       inputMode="decimal"
       autoComplete="off"
       data-test-id="price-field-v2"
-      endAdornment={endAdornment ?? currencySymbol}
+      endAdornment={endAdornment ?? getPriceInputCurrencyLabel(currencySymbol, locale)}
       value={displayValue}
       onChange={handleChange}
       onFocus={handleFocus}

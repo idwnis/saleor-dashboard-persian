@@ -1,6 +1,7 @@
 import { DetailGroupBox } from "@dashboard/components/DetailGroupBox/DetailGroupBox";
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
-import { formatMoneyAmount, formatMoneyRange } from "@dashboard/components/Money";
+import { formatMoney, formatMoneyAmount, formatMoneyRange } from "@dashboard/components/Money";
+import { isTomanDisplay } from "@dashboard/components/Money/toman";
 import { Title2 } from "@dashboard/components/Title2/Title2";
 import WeightRange from "@dashboard/components/WeightRange/WeightRange";
 import useLocale from "@dashboard/hooks/useLocale";
@@ -34,7 +35,9 @@ interface ShippingZoneRateItemProps {
 }
 
 const formatPriceAmount = (amount: number, currency: string, locale: string) =>
-  `${currency} ${formatMoneyAmount({ amount, currency }, locale)}`;
+  isTomanDisplay(currency, locale)
+    ? formatMoney({ amount, currency }, locale)
+    : `${currency} ${formatMoneyAmount({ amount, currency }, locale)}`;
 
 export const ShippingZoneRateItem = ({
   rate,

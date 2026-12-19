@@ -1,6 +1,7 @@
 import BackButton from "@dashboard/components/BackButton";
 import { ConfirmButton } from "@dashboard/components/ConfirmButton/ConfirmButton";
 import { DashboardModal } from "@dashboard/components/Modal";
+import { getPriceInputCurrencyLabel } from "@dashboard/components/Money/toman";
 import { type INotification } from "@dashboard/components/notifications/NotificationContext";
 import { useGiftCardPermissions } from "@dashboard/giftCards/hooks/useGiftCardPermissions";
 import { useGiftCardUpdateMutation } from "@dashboard/graphql";
@@ -104,7 +105,7 @@ export const GiftCardUpdateBalanceDialog = ({ open, onClose }: DialogProps) => {
                 disabled={isSubmitting}
                 endAdornment={
                   <Text fontWeight="light" size={2}>
-                    {currency}
+                    {getPriceInputCurrencyLabel(currency, intl.locale)}
                   </Text>
                 }
                 error={!!formErrors?.initialBalanceAmount}

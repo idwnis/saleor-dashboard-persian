@@ -1,3 +1,5 @@
+import { isTomanDisplay, TOMAN_LABEL } from "@dashboard/components/Money/toman";
+import useLocale from "@dashboard/hooks/useLocale";
 import { Box, type PropsWithBox, Text } from "@saleor/macaw-ui-next";
 import { type ReactNode } from "react";
 
@@ -24,7 +26,17 @@ export const OrderSummaryListItem = ({
   bold = false,
   ...props
 }: Props): ReactNode => {
+  const { locale } = useLocale();
   const fontWeight = bold ? "bold" : "regular";
+  const amountText = (
+    <OrderSummaryListAmount
+      amount={amount}
+      showSign={showSign}
+      size={4}
+      fontWeight={fontWeight}
+      data-test-id={"amount"}
+    />
+  );
 
   return (
     <Box
@@ -52,16 +64,21 @@ export const OrderSummaryListItem = ({
         {children}
       </Box>
       <Box title={amountTitle}>
-        <Text fontWeight={fontWeight} color="default2" size={3}>
-          {currency}
-        </Text>{" "}
-        <OrderSummaryListAmount
-          amount={amount}
-          showSign={showSign}
-          size={4}
-          fontWeight={fontWeight}
-          data-test-id={"amount"}
-        />
+        {currency && isTomanDisplay(currency, locale) ? (
+          <>
+            {amountText}{" "}
+            <Text fontWeight={fontWeight} color="default2" size={3}>
+              {TOMAN_LABEL}
+            </Text>
+          </>
+        ) : (
+          <>
+            <Text fontWeight={fontWeight} color="default2" size={3}>
+              {currency}
+            </Text>{" "}
+            {amountText}
+          </>
+        )}
       </Box>
     </Box>
   );

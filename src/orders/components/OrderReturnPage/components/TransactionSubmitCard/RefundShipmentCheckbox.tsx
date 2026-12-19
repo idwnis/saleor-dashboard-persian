@@ -1,4 +1,6 @@
+import { formatTomanAmount, isTomanDisplay, TOMAN_LABEL } from "@dashboard/components/Money/toman";
 import { type FormChange } from "@dashboard/hooks/useForm";
+import useLocale from "@dashboard/hooks/useLocale";
 import { type IMoney } from "@dashboard/utils/intl";
 import { Checkbox, Text } from "@saleor/macaw-ui-next";
 import { type CheckedState } from "@saleor/macaw-ui-next/dist/components/Checkbox/Checkbox";
@@ -22,6 +24,7 @@ const RefundShipmentCheckbox = ({
   shipmentCost,
   onChange,
 }: RefundShipmentCheckboxProps) => {
+  const { locale } = useLocale();
   const handleRefundShipmentCosts = useCallback(
     (checked: CheckedState) => {
       onChange({
@@ -47,10 +50,14 @@ const RefundShipmentCheckbox = ({
       <Text color={isDisabled ? "defaultDisabled" : undefined}>
         <FormattedMessage
           {...submitCardMessages.refundShipment}
-          values={{
-            currency: shipmentCost?.currency,
-            amount: shipmentCost?.amount,
-          }}
+          values={
+            shipmentCost && isTomanDisplay(shipmentCost.currency, locale)
+              ? { currency: TOMAN_LABEL, amount: formatTomanAmount(shipmentCost.amount) }
+              : {
+                  currency: shipmentCost?.currency,
+                  amount: shipmentCost?.amount,
+                }
+          }
         />
       </Text>
     </Checkbox>
