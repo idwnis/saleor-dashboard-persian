@@ -35,6 +35,11 @@ export interface JalaliDateInputProps {
   min?: string;
   max?: string;
   "data-test-id"?: string;
+  /** Other props of the page's field, such as layout, passed to the text box. */
+  inputProps?: Omit<
+    InputProps,
+    "type" | "value" | "onChange" | "onBlur" | "onFocus" | "min" | "max" | "endAdornment"
+  >;
 }
 
 interface Reported {
@@ -78,6 +83,7 @@ export const JalaliDateInput = ({
   min,
   max,
   "data-test-id": dataTestId,
+  inputProps,
 }: JalaliDateInputProps): React.ReactNode => {
   const intl = useIntl();
   const [text, setText] = useState(() => textOf(value));
@@ -99,13 +105,16 @@ export const JalaliDateInput = ({
   const targetOf = (next: Reported): DateInputEvent =>
     createDateInputEvent({ name, value: next.value, validity: { badInput: next.badInput } });
 
+  // Like the browser's date input, a change is sent only when the value changes; whether the
+  // text is half typed still reaches the page when the field is left.
   const report = (next: Reported): void => {
-    if (next.value === reported.current.value && next.badInput === reported.current.badInput) {
-      return;
-    }
+    const changed = next.value !== reported.current.value;
 
     reported.current = next;
-    onChange(targetOf(next));
+
+    if (changed) {
+      onChange(targetOf(next));
+    }
   };
 
   const changeText = (nextText: string): void => {
@@ -128,6 +137,10 @@ export const JalaliDateInput = ({
   };
 
   const current = readText(text);
+  // Macaw's Popover.Content does not declare aria-label, but passes it on to the dialog.
+  const dialogName: Pick<React.HTMLAttributes<HTMLDivElement>, "aria-label"> = {
+    "aria-label": intl.formatMessage(jalaliDateMessages.calendar),
+  };
   const showDateError = current.badInput && !focused && !open;
 
   return (
@@ -135,6 +148,7 @@ export const JalaliDateInput = ({
       <Popover.Anchor>
         <div className={styles.anchor}>
           <Input
+            {...inputProps}
             type="text"
             inputMode="numeric"
             autoComplete="off"
@@ -186,15 +200,13 @@ export const JalaliDateInput = ({
         </div>
       </Popover.Anchor>
       <Popover.Content
+        {...dialogName}
         align="start"
         sideOffset={4}
         // The calendar focuses its own day; on close, Radix returns focus to the calendar button.
         onOpenAutoFocus={event => event.preventDefault()}
       >
-        <div
-          className={styles.content}
-          aria-label={intl.formatMessage(jalaliDateMessages.calendar)}
-        >
+        <div className={styles.content}>
           <JalaliCalendar
             value={gregorianToJalali(current.value)}
             today={todayJalali()}

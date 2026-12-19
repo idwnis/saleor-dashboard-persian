@@ -16,12 +16,15 @@ export const DateTime = ({ date, plain }: DateTimeProps) => {
 
   const getTitle = (value: string, locale?: string, tz?: string) => {
     // Moment prints Gregorian dates with Persian month names; Intl uses the Persian calendar.
-    if (locale === Locale.FA) {
+    const parsed = new Date(value);
+
+    // A date Intl cannot read falls through to moment, which prints "Invalid date".
+    if (locale === Locale.FA && !Number.isNaN(parsed.getTime())) {
       return new Intl.DateTimeFormat(locale, {
         dateStyle: "medium",
         timeStyle: "short",
         timeZone: tz,
-      }).format(new Date(value));
+      }).format(parsed);
     }
 
     let date: moment.Moment = locale ? moment(value).locale(locale) : moment(value);

@@ -51,6 +51,7 @@ export const DateInput = (props: DateInputProps): React.ReactNode => {
     min,
     max,
     "data-test-id": dataTestId,
+    ...inputProps
   } = props;
   const Field = type === "datetime-local" ? JalaliDateTimeInput : JalaliDateInput;
 
@@ -71,6 +72,7 @@ export const DateInput = (props: DateInputProps): React.ReactNode => {
       min={min}
       max={max}
       data-test-id={dataTestId}
+      inputProps={inputProps}
     />
   );
 };
