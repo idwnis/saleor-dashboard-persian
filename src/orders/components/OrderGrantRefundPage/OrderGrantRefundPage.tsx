@@ -6,7 +6,7 @@ import {
 import { DashboardCard } from "@dashboard/components/Card";
 import { type ConfirmButtonTransitionState } from "@dashboard/components/ConfirmButton/ConfirmButton";
 import { DetailPageLayout } from "@dashboard/components/Layouts/Detail";
-import { formatMoneyAmount } from "@dashboard/components/Money";
+import { formatMoneyAmountForInput } from "@dashboard/components/Money";
 import PriceField from "@dashboard/components/PriceField/PriceField";
 import { Savebar } from "@dashboard/components/Savebar";
 import {
@@ -132,7 +132,8 @@ const OrderGrantRefundPage = ({
       return amountValue.toString();
     }
 
-    return formatMoneyAmount(
+    // An input: it shows the stored (rial) amount, like the value staff type.
+    return formatMoneyAmountForInput(
       {
         amount: amountValue,
         currency,

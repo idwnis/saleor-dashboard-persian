@@ -1,3 +1,4 @@
+import { formatToman, isTomanDisplay } from "@dashboard/components/Money/toman";
 import { DiscountValueTypeEnum, type MoneyFragment } from "@dashboard/graphql";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import { defineMessages, useIntl } from "react-intl";
@@ -75,7 +76,11 @@ export const MoneySection = ({
         {intl.formatMessage(sectionTitleMessages[sectionType])}
       </Text>
       <Text size={3} fontWeight="medium">
-        {moneyData ? `${moneyData.amount} ${moneyData.currency}` : "n/a"}
+        {moneyData
+          ? isTomanDisplay(moneyData.currency, intl.locale)
+            ? formatToman(moneyData.amount)
+            : `${moneyData.amount} ${moneyData.currency}`
+          : "n/a"}
       </Text>
       <Text size={2} color="default2">
         {getDiscountSubtitle()}

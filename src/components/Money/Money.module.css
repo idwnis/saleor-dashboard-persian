@@ -6,3 +6,8 @@
   font-size: 0.87em;
   margin-right: 0.2rem;
 }
+
+.currencyAfter {
+  font-size: 0.87em;
+  margin-inline-start: 0.25rem;
+}

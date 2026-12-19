@@ -1,4 +1,5 @@
 import { formatMoneyAmount } from "@dashboard/components/Money";
+import { getCurrencyLabel } from "@dashboard/components/Money/toman";
 import { type IMoney } from "@dashboard/utils/intl";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import { type ReactNode } from "react";
@@ -26,7 +27,7 @@ const MoneyTooltipRow = ({ label, money, locale }: MoneyTooltipRowProps): React.
     <Text size={2} fontWeight="medium" color="default1" className={styles.moneyTooltipValue}>
       {formatMoneyAmount(money, locale)}
       <Text as="span" size={2} color="default2" fontWeight="regular" paddingLeft={1}>
-        {money.currency}
+        {getCurrencyLabel(money.currency, locale)}
       </Text>
     </Text>
   </Box>

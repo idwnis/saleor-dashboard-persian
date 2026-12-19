@@ -1,3 +1,4 @@
+import { getPriceInputCurrencyLabel } from "@dashboard/components/Money/toman";
 import { useDiscountRulesContext } from "@dashboard/discounts/components/DiscountRules/context/consumer";
 import { RewardValueTypeEnum } from "@dashboard/graphql";
 import { type KeyboardEvent, useCallback } from "react";
@@ -69,7 +70,7 @@ export const DiscountTypeSwitch = ({
           disabled={disabled}
           onClick={setFixed}
         >
-          {currencySymbol}
+          {getPriceInputCurrencyLabel(currencySymbol, intl.locale)}
         </button>
       )}
       <button

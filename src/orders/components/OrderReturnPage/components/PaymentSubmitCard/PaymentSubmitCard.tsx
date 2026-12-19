@@ -1,6 +1,7 @@
 // @ts-strict-ignore
 import { ButtonWithLoader } from "@dashboard/components/ButtonWithLoader/ButtonWithLoader";
 import { DashboardCard } from "@dashboard/components/Card";
+import { formatTomanAmount, isTomanDisplay, TOMAN_LABEL } from "@dashboard/components/Money/toman";
 import {
   SimpleRadioGroupField,
   type SimpleRadioGroupFieldChoice,
@@ -328,12 +329,23 @@ export const PaymentSubmitCard: React.FC<PaymentSubmitCardProps> = props => {
               id="8F2D1H"
               defaultMessage="Refund {currency} {amount}"
               description="order refund amount, input button"
-              values={{
-                amount: isRefundAutomatic
-                  ? parsedRefundTotalAmount.amount.toFixed(2)
-                  : Number(selectedRefundAmount).toFixed(2),
-                currency: amountCurrency,
-              }}
+              values={
+                isTomanDisplay(amountCurrency, intl.locale)
+                  ? {
+                      amount: formatTomanAmount(
+                        isRefundAutomatic
+                          ? parsedRefundTotalAmount.amount
+                          : Number(selectedRefundAmount),
+                      ),
+                      currency: TOMAN_LABEL,
+                    }
+                  : {
+                      amount: isRefundAutomatic
+                        ? parsedRefundTotalAmount.amount.toFixed(2)
+                        : Number(selectedRefundAmount).toFixed(2),
+                      currency: amountCurrency,
+                    }
+              }
             />
           ) : (
             intl.formatMessage(isReturn ? messages.returnButton : messages.refundButton)

@@ -1,5 +1,7 @@
 import { DashboardCard } from "@dashboard/components/Card";
 import Money from "@dashboard/components/Money";
+import { getPriceInputCurrencyLabel } from "@dashboard/components/Money/toman";
+import useLocale from "@dashboard/hooks/useLocale";
 import { type IMoney } from "@dashboard/utils/intl";
 import {
   Box,
@@ -60,6 +62,7 @@ export const OrderTransactionSummary = ({
   currency,
   ...props
 }: OrderTransactionSummaryProps) => {
+  const { locale } = useLocale();
   const { field: shippingField } = useController({
     name: "includeShipping",
     control,
@@ -166,7 +169,7 @@ export const OrderTransactionSummary = ({
               onBlur={event => amountField.onChange(parseFloat(event.target.value))}
               error={!!amountError}
               __width={100}
-              endAdornment={currency}
+              endAdornment={currency && getPriceInputCurrencyLabel(currency, locale)}
             />
 
             {/* Error message */}

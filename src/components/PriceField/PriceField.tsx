@@ -1,3 +1,5 @@
+import { getPriceInputCurrencyLabel } from "@dashboard/components/Money/toman";
+import useLocale from "@dashboard/hooks/useLocale";
 // @ts-strict-ignore
 import { Input, type InputProps, Text } from "@saleor/macaw-ui-next";
 import { forwardRef } from "react";
@@ -33,6 +35,7 @@ const PriceField = forwardRef<HTMLInputElement, PriceFieldProps>(function PriceF
     ...inputProps
   } = props;
   const { onChange, onKeyDown, minValue, step } = usePriceField(currencySymbol, onChangeBase);
+  const { locale } = useLocale();
 
   return (
     <Input
@@ -54,7 +57,7 @@ const PriceField = forwardRef<HTMLInputElement, PriceFieldProps>(function PriceF
       type="number"
       endAdornment={
         <Text size={2} marginRight={2}>
-          {currencySymbol || ""}
+          {currencySymbol ? getPriceInputCurrencyLabel(currencySymbol, locale) : ""}
         </Text>
       }
       {...inputProps}

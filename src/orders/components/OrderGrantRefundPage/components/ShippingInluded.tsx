@@ -1,4 +1,5 @@
 import { formatMoneyAmount } from "@dashboard/components/Money";
+import { getCurrencyLabel } from "@dashboard/components/Money/toman";
 import useLocale from "@dashboard/hooks/useLocale";
 import { type IMoney } from "@dashboard/utils/intl";
 import { Box, Skeleton, Text, Toggle } from "@saleor/macaw-ui-next";
@@ -38,7 +39,7 @@ export const ShippingIncluded = ({
           <FormattedMessage
             {...grantRefundPageMessages.refundShipment}
             values={{
-              currency,
+              currency: getCurrencyLabel(currency, locale),
               amount: formatMoneyAmount(amount, locale),
             }}
           />

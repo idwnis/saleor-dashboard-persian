@@ -1,6 +1,7 @@
 import { Date as DateLabel } from "@dashboard/components/Date/Date";
 import { KpiCard } from "@dashboard/components/KpiCard/KpiCard";
 import { formatMoneyAmount } from "@dashboard/components/Money";
+import { getCurrencyLabel } from "@dashboard/components/Money/toman";
 import RequirePermissions from "@dashboard/components/RequirePermissions";
 import { TimezoneConsumer } from "@dashboard/components/Timezone/Timezone";
 import { useCustomerDetails } from "@dashboard/customers/hooks/useCustomerDetails";
@@ -69,7 +70,7 @@ export const CustomerOverview = ({ customer }: CustomerOverviewProps): React.Rea
     <>
       {formatMoneyAmount(money, locale)}
       <Text as="span" size={2} color="default2" fontWeight="medium" paddingLeft={1.5}>
-        {money.currency}
+        {getCurrencyLabel(money.currency, locale)}
       </Text>
     </>
   );

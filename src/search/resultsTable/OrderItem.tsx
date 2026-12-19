@@ -1,4 +1,9 @@
 import { GridTable } from "@dashboard/components/GridTable";
+import {
+  formatTomanAmount,
+  getCurrencyLabel,
+  isTomanDisplay,
+} from "@dashboard/components/Money/toman";
 import { type GlobalSearchQuery } from "@dashboard/graphql";
 import { orderDetailsUrl } from "@dashboard/orders/urls";
 import { Box, Text, useTheme } from "@saleor/macaw-ui-next";
@@ -65,7 +70,8 @@ export const OrderItem = ({
       <GridTable.Cell __height="inherit" padding={0}>
         <LinkCell href={orderHref}>
           <Text size={2} fontWeight="medium" color="default2" paddingLeft={5}>
-            {node?.total?.gross?.currency}
+            {node?.total?.gross?.currency &&
+              getCurrencyLabel(node.total.gross.currency, intl.locale)}
           </Text>
         </LinkCell>
       </GridTable.Cell>
@@ -79,7 +85,9 @@ export const OrderItem = ({
             width="100%"
             style={{ textWrap: "nowrap", fontVariantNumeric: "tabular-nums" }}
           >
-            {node?.total?.gross?.amount}
+            {node?.total?.gross && isTomanDisplay(node.total.gross.currency, intl.locale)
+              ? formatTomanAmount(node.total.gross.amount)
+              : node?.total?.gross?.amount}
           </Text>
         </LinkCell>
       </GridTable.Cell>
