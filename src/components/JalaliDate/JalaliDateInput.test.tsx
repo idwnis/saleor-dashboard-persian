@@ -121,20 +121,62 @@ describe("DateInput in Persian", () => {
 
     renderIn(Locale.FA, <DateInput type="date" value="2026-12-17" onChange={onChange} />);
 
-    // Act
-    await userEvent.clear(textBox());
-    await userEvent.type(textBox(), "۱۴۰۵/۱۰");
+    // Act: leaves ۱۴۰۵/۰۹, which has no day.
+    await userEvent.type(textBox(), "{backspace}{backspace}{backspace}");
     await userEvent.tab();
 
     // Assert
-    const halfTyped = onChange.mock.calls.filter(
-      ([event]: [DateInputEvent]) => event.target.validity.badInput,
+    expect(lastEvent(onChange).target).toEqual({
+      name: "",
+      value: "",
+      validity: { badInput: true },
+    });
+    expect(screen.getByText("Enter a date such as 1405/09/26")).toBeInTheDocument();
+  });
+
+  it("sends no change while an empty field is half typed, and tells on leaving it", async () => {
+    // Arrange
+    const onChange = jest.fn();
+    const onBlur = jest.fn();
+
+    renderIn(
+      Locale.FA,
+      <DateInput type="date" name="endDate" value="" onChange={onChange} onBlur={onBlur} />,
     );
 
-    expect(halfTyped).toHaveLength(1);
-    expect(lastEvent(onChange).target.value).toBe("");
-    expect(lastEvent(onChange).target.validity.badInput).toBe(true);
-    expect(screen.getByText("Enter a date such as 1405/09/26")).toBeInTheDocument();
+    // Act
+    await userEvent.type(textBox(), "۱۴۰۵/۱۰");
+    await userEvent.tab();
+
+    // Assert: like the browser's date input, the value stays empty, so nothing changed.
+    expect(onChange).not.toHaveBeenCalled();
+    expect(lastEvent(onBlur).currentTarget).toEqual({
+      name: "endDate",
+      value: "",
+      validity: { badInput: true },
+    });
+  });
+
+  it("names the calendar for screen readers", async () => {
+    // Arrange
+    renderIn(Locale.FA, <DateInput type="date" value="2026-12-17" onChange={jest.fn()} />);
+
+    // Act
+    await userEvent.click(screen.getByRole("button", { name: "Choose a date" }));
+
+    // Assert
+    expect(screen.getByRole("dialog", { name: "Calendar" })).toBeInTheDocument();
+  });
+
+  it("keeps the layout props the page gives the field", () => {
+    // Arrange & Act
+    renderIn(
+      Locale.FA,
+      <DateInput type="date" value="" onChange={jest.fn()} placeholder="تاریخ شروع" />,
+    );
+
+    // Assert
+    expect(textBox()).toHaveAttribute("placeholder", "تاریخ شروع");
   });
 
   it("rewrites a typed date with Persian digits when the field is left", async () => {
@@ -305,6 +347,56 @@ describe("DateInput in Persian", () => {
       value: "2026-12-17T10:15",
       validity: { badInput: false },
     });
+  });
+
+  it("leaves the time box empty when it is cleared, and uses midnight", async () => {
+    // Arrange
+    const onChange = jest.fn();
+    const { container } = renderIn(
+      Locale.FA,
+      <DateInput type="datetime-local" value="2026-12-17T09:30" onChange={onChange} />,
+    );
+    const time = container.querySelector<HTMLInputElement>('input[type="time"]');
+
+    if (!time) {
+      throw new Error("no time input");
+    }
+
+    // Act
+    fireEvent.change(time, { target: { value: "" } });
+
+    // Assert
+    expect(lastEvent(onChange).target.value).toBe("2026-12-17T00:00");
+    expect(time).toHaveValue("");
+  });
+
+  it("keeps the latest time after the date is cleared", async () => {
+    // Arrange
+    const Controlled = (): React.ReactElement => {
+      const [value, setValue] = useState("2026-12-17T09:30");
+
+      return (
+        <>
+          <button type="button" onClick={() => setValue("2026-12-17T14:00")}>
+            later
+          </button>
+          <DateInput
+            type="datetime-local"
+            value={value}
+            onChange={event => setValue(event.target.value)}
+          />
+        </>
+      );
+    };
+    const { container } = renderIn(Locale.FA, <Controlled />);
+
+    await userEvent.click(screen.getByRole("button", { name: "later" }));
+
+    // Act
+    await userEvent.clear(textBox());
+
+    // Assert
+    expect(container.querySelector('input[type="time"]')).toHaveValue("14:00");
   });
 
   it("uses midnight when only a date is given for a date and time", async () => {

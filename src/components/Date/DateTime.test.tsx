@@ -81,4 +81,12 @@ describe("DateTime in Persian", () => {
 
     expect(relative.textContent).not.toMatch(/[0-9]/);
   });
+
+  it("shows the browser's wording instead of failing on a date it cannot read", () => {
+    // Arrange & Act
+    render(<DateTime date="not a date" plain />, { wrapper: PersianWrapper });
+
+    // Assert
+    expect(screen.getByText("Invalid date")).toBeInTheDocument();
+  });
 });

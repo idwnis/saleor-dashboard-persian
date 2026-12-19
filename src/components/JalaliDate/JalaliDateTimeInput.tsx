@@ -1,5 +1,5 @@
 import { Input } from "@saleor/macaw-ui-next";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 
 import { createDateInputEvent } from "./dateInputEvent";
@@ -18,18 +18,27 @@ const timeOf = (value: string): string => value.slice(11, 16);
 export const JalaliDateTimeInput = (props: JalaliDateInputProps): React.ReactNode => {
   const { value, onChange, onBlur, name = "", disabled, error, size } = props;
   const intl = useIntl();
+  // The time box shows what was typed in it, which may be empty (midnight is sent then).
   const [time, setTime] = useState(() => timeOf(value));
+  const reported = useRef(value);
   const date = value.slice(0, 10);
-  const shownTime = timeOf(value) || time;
+  const shownTime = time;
+
+  useEffect(
+    function followValueFromOutside() {
+      if (value !== reported.current) {
+        reported.current = value;
+        setTime(timeOf(value));
+      }
+    },
+    [value],
+  );
 
   const report = (nextDate: string, nextTime: string, badInput: boolean): void => {
-    onChange(
-      createDateInputEvent({
-        name,
-        value: nextDate ? `${nextDate}T${nextTime || MIDNIGHT}` : "",
-        validity: { badInput },
-      }),
-    );
+    const next = nextDate ? `${nextDate}T${nextTime || MIDNIGHT}` : "";
+
+    reported.current = next;
+    onChange(createDateInputEvent({ name, value: next, validity: { badInput } }));
   };
 
   return (
