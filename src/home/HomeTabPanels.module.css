@@ -28,3 +28,12 @@
   overflow: auto;
   padding: var(--mu-spacing-6);
 }
+
+/* On phones the page is as tall as its content (see AppLayout), and the panels above do not count
+ * as content: without a height of its own this box would be 0px tall and the home page empty. */
+@media (max-width: 767px) {
+  .panels {
+    flex: none;
+    height: calc(100dvh - var(--app-bar-height, 0px) - 60px);
+  }
+}
